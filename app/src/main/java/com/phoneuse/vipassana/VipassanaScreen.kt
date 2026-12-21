@@ -213,6 +213,17 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
     val soundPlaying = OrganismSound.enabled(context) && !OrganismSound.silentMode(context)
     val silentOn = OrganismSound.silentMode(context)
     val currentScape = OrganismSound.scape(context)
+    var showHeadphonesHint by remember { mutableStateOf(false) }
+    val requiresHeadphones = !silentOn && OrganismSound.SOUNDS[currentScape.coerceIn(0, OrganismSound.SOUNDS.lastIndex)].requiresHeadphones
+    LaunchedEffect(currentScape, silentOn) {
+        if (requiresHeadphones) {
+            showHeadphonesHint = true
+            delay(3500)
+            showHeadphonesHint = false
+        } else {
+            showHeadphonesHint = false
+        }
+    }
     val accent = Color(0xFFF69915)
 
     SceneHost(on = sceneOn, modifier = Modifier.fillMaxSize()) {
@@ -245,7 +256,7 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                         when {
                             // Swipe left / right: switch soundscape & show its exact 1-to-1 matching photo
                             abs(dx) > hThresh && abs(dx) > abs(dy) * 1.35f -> {
-                                val next = OrganismSound.stripStep(OrganismSound.scape(context), dx < 0)
+                                val next = OrganismSound.stripStep(OrganismSound.scape(context), dx < 0, TerhonProManager.isPro.value)
                                 OrganismSound.setSilentMode(context, false)
                                 OrganismSound.setScape(context, next)
                                 if (!OrganismSound.enabled(context)) OrganismSound.setEnabled(context, true)
@@ -417,6 +428,32 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                                     color = ink.copy(alpha = 0.72f),
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Normal,
+                                )
+                            }
+                        }
+
+                        androidx.compose.animation.AnimatedVisibility(
+                            visible = showHeadphonesHint && toastText == null,
+                            enter = fadeIn(tween(350)),
+                            exit = fadeOut(tween(500)),
+                            modifier = Modifier.align(Alignment.TopCenter).padding(top = 12.dp),
+                        ) {
+                            Row(
+                                Modifier
+                                    .clip(RoundedCornerShape(20.dp))
+                                    .glass(RoundedCornerShape(20.dp))
+                                    .background(Color(0x9912100E))
+                                    .clickable { showHeadphonesHint = false }
+                                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                Text("🎧", fontSize = 13.sp)
+                                Text(
+                                    if (ru) "Наденьте наушники" else "Use headphones",
+                                    color = Color.White.copy(alpha = 0.94f),
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Medium,
                                 )
                             }
                         }

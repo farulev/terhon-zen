@@ -94,6 +94,8 @@ object OrganismSound {
         val binaural: Boolean = false,
         val noteEn: String = "",
         val noteRu: String = "",
+        val isProOnly: Boolean = false,
+        val requiresHeadphones: Boolean = binaural,
     )
 
     val SOUNDS = listOf(
@@ -132,22 +134,39 @@ object OrganismSound {
         Scape("Science", "Isochronic Theta 5.5 Hz", Category.BINAURAL, noteEn = "Deep theta pulse (no headphones)", noteRu = "Изохронная тета 5.5 Гц (без наушников)"),
         Scape("Resonance", "174 Hz Grounding", Category.SCIENCE_MEDITATION, noteEn = "Low body-scan grounding drone", noteRu = "Заземление 174 Гц для скана тела"),
         Scape("Resonance", "396 Hz Release", Category.SCIENCE_MEDITATION, noteEn = "Warm tension-release harmonic drone", noteRu = "Освобождение 396 Гц (тёплый дрон)"),
+        // Pro-Exclusive Professional Collection (35..49)
+        Scape("Binaural", "SMR 14 Hz", Category.BINAURAL, binaural = true, noteEn = "220/234 Hz · Calm alert focus (headphones)", noteRu = "220/234 Гц · Спокойный фокус (наушники)", isProOnly = true, requiresHeadphones = true),
+        Scape("Binaural", "Deep Theta 4.5 Hz", Category.BINAURAL, binaural = true, noteEn = "160/164.5 Hz · Deep Vipassana insight (headphones)", noteRu = "160/164.5 Гц · Глубокий инсайт (наушники)", isProOnly = true, requiresHeadphones = true),
+        Scape("Binaural", "Epsilon 0.5 Hz", Category.BINAURAL, binaural = true, noteEn = "120/120.5 Hz · Ultra-deep stillness (headphones)", noteRu = "120/120.5 Гц · Сверхглубокий покой (наушники)", isProOnly = true, requiresHeadphones = true),
+        Scape("Binaural", "40 Hz + Pink Mask", Category.BINAURAL, binaural = true, noteEn = "MIT GENUS 40 Hz + 1/f pink mask (headphones)", noteRu = "MIT 40 Гц + розовая маска 1/f (наушники)", isProOnly = true, requiresHeadphones = true),
+        Scape("Resonance", "285 Hz Restoration", Category.BINAURAL, noteEn = "Warm 285 Hz harmonic overtone drone", noteRu = "Восстановление 285 Гц (гармонический дрон)", isProOnly = true, requiresHeadphones = false),
+        Scape("Resonance", "852 Hz Clarity", Category.BINAURAL, noteEn = "Soft warm crystalline 852 Hz overtone pad", noteRu = "Ясность 852 Гц (мягкий обертоновый пэд)", isProOnly = true, requiresHeadphones = false),
+        Scape("Meditation", "Crystal Bowl", Category.SCIENCE_MEDITATION, noteEn = "Pure quartz singing bowl with lush decay", noteRu = "Кварцевая хрустальная чаша", isProOnly = true, requiresHeadphones = false),
+        Scape("Meditation", "Shakuhachi Breath", Category.SCIENCE_MEDITATION, noteEn = "Zen bamboo flute airy pentatonic drone", noteRu = "Дыхание флейты сякухати", isProOnly = true, requiresHeadphones = false),
+        Scape("Meditation", "Zen Water Drop", Category.SCIENCE_MEDITATION, noteEn = "Resonant cavern water droplets", noteRu = "Капли воды в тихой пещере", isProOnly = true, requiresHeadphones = false),
+        Scape("Meditation", "Deep Tanpura", Category.SCIENCE_MEDITATION, noteEn = "Classic Sa–Pa–Sa–Sa jawari drone", noteRu = "Классический дрон танпуры", isProOnly = true, requiresHeadphones = false),
+        Scape("Nature", "Arctic Aurora", Category.NATURE, noteEn = "Sub-zero stratospheric wind & shimmer", noteRu = "Арктическое сияние и тихий ветер", isProOnly = true, requiresHeadphones = false),
+        Scape("Nature", "Bamboo Rain", Category.NATURE, noteEn = "Crisp rainfall on hollow bamboo leaves", noteRu = "Дождь в бамбуковой роще", isProOnly = true, requiresHeadphones = false),
+        Scape("Nature", "Midnight Ocean", Category.NATURE, noteEn = "Slow heavy deep-bass nocturnal swells", noteRu = "Полуночный глубокий океан", isProOnly = true, requiresHeadphones = false),
+        Scape("Nature", "Alpine Mist", Category.NATURE, noteEn = "High-altitude quiet mountain air", noteRu = "Высокогорный туман и воздух", isProOnly = true, requiresHeadphones = false),
+        Scape("Nature", "Thermal Spring", Category.NATURE, noteEn = "Warm subterranean mineral water flow", noteRu = "Тёплый термальный источник", isProOnly = true, requiresHeadphones = false),
     )
     val SCAPES = SOUNDS.map { it.name }
     const val DSP_FIRST = 13
 
     val STRIP = listOf(
-        21, 13, 31, 32, 14, 15,
-        29, 30, 18, 24, 33, 34, 22, 23, 19, 20, 16, 17, 1, 2, 4, 12,
-        3, 8, 10, 11, 9, 7, 6, 5, 25, 26, 27, 28, 0,
+        21, 13, 31, 32, 14, 15, 35, 36, 37, 38, 39, 40,
+        29, 30, 18, 24, 33, 34, 22, 23, 19, 20, 16, 17, 1, 2, 4, 12, 41, 42, 43, 44,
+        3, 8, 10, 11, 9, 7, 6, 5, 25, 26, 27, 28, 45, 46, 47, 48, 49, 0,
     )
 
     fun indicesForCategory(cat: Category): List<Int> =
         STRIP.filter { SOUNDS[it].category == cat }
 
-    fun stripStep(cur: Int, forward: Boolean): Int {
-        val pos = STRIP.indexOf(cur).let { if (it < 0) 0 else it }
-        return STRIP[(pos + (if (forward) 1 else -1) + STRIP.size) % STRIP.size]
+    fun stripStep(cur: Int, forward: Boolean, isPro: Boolean = true): Int {
+        val pool = if (isPro) STRIP else STRIP.filter { !SOUNDS[it].isProOnly }
+        val pos = pool.indexOf(cur).let { if (it < 0) 0 else it }
+        return pool[(pos + (if (forward) 1 else -1) + pool.size) % pool.size]
     }
 
     private fun ru() = com.phoneuse.i18n.Lang.tag == "ru"
@@ -195,6 +214,21 @@ object OrganismSound {
         "Isochronic Theta 5.5 Hz" -> "Изохронная тета 5.5 Гц"
         "174 Hz Grounding" -> "Заземление 174 Гц"
         "396 Hz Release" -> "Освобождение 396 Гц"
+        "SMR 14 Hz" -> "SMR 14 Гц"
+        "Deep Theta 4.5 Hz" -> "Глубокая тета 4.5 Гц"
+        "Epsilon 0.5 Hz" -> "Эпсилон 0.5 Гц"
+        "40 Hz + Pink Mask" -> "40 Гц + розовая маска"
+        "285 Hz Restoration" -> "Восстановление 285 Гц"
+        "852 Hz Clarity" -> "Ясность 852 Гц"
+        "Crystal Bowl" -> "Хрустальная чаша"
+        "Shakuhachi Breath" -> "Флейта сякухати"
+        "Zen Water Drop" -> "Капли воды дзен"
+        "Deep Tanpura" -> "Глубокая танпура"
+        "Arctic Aurora" -> "Полярное сияние"
+        "Bamboo Rain" -> "Бамбуковый дождь"
+        "Midnight Ocean" -> "Полуночный океан"
+        "Alpine Mist" -> "Альпийский туман"
+        "Thermal Spring" -> "Термальный источник"
         else -> s
     }
 

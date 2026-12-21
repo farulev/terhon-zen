@@ -41,7 +41,22 @@ object ScienceAudioEngine {
         SCHUMANN_783HZ(31, binaural = true),
         ISOCHRONIC_THETA_55HZ(32),
         GROUNDING_174HZ(33),
-        RELEASE_396HZ(34);
+        RELEASE_396HZ(34),
+        PRO_SMR_14HZ(35, binaural = true),
+        PRO_DEEP_THETA_4_5HZ(36, binaural = true),
+        PRO_EPSILON_0_5HZ(37, binaural = true),
+        PRO_GAMMA_PINK(38, binaural = true),
+        PRO_285HZ(39),
+        PRO_852HZ(40),
+        PRO_CRYSTAL_BOWL(41),
+        PRO_SHAKUHACHI(42),
+        PRO_ZEN_DROP(43),
+        PRO_TANPURA(44),
+        PRO_AURORA_WIND(45),
+        PRO_BAMBOO_RAIN(46),
+        PRO_MIDNIGHT_OCEAN(47),
+        PRO_ALPINE_MIST(48),
+        PRO_THERMAL_SPRING(49);
 
         companion object {
             fun fromScape(index: Int): Mode? = entries.firstOrNull { it.id == index }
@@ -458,6 +473,151 @@ object ScienceAudioEngine {
                             val base = 0.16 * sin(2.0 * PI * 198.0 * t)
                             left = breath * (base + 0.15 * sin(2.0 * PI * 396.0 * t) + 0.05 * sin(2.0 * PI * 594.0 * t))
                             right = breath * (base + 0.15 * sin(2.0 * PI * 396.4 * t) + 0.05 * sin(2.0 * PI * 594.5 * t))
+                        }
+                        Mode.PRO_SMR_14HZ -> {
+                            brownL = (brownL + rng.nextDouble(-1.0, 1.0) * 0.015) * 0.996
+                            brownR = (brownR + rng.nextDouble(-1.0, 1.0) * 0.015) * 0.996
+                            val bed = 0.05 * sin(2.0 * PI * 110.0 * t)
+                            left = 0.26 * sin(2.0 * PI * 220.0 * t) + bed + brownL * 0.14
+                            right = 0.26 * sin(2.0 * PI * 234.0 * t) + bed + brownR * 0.14
+                        }
+                        Mode.PRO_DEEP_THETA_4_5HZ -> {
+                            val shimmer = 0.86 + 0.14 * sin(2.0 * PI * 0.045 * t)
+                            val sub = 0.06 * sin(2.0 * PI * 80.0 * t)
+                            left = shimmer * (0.28 * sin(2.0 * PI * 160.0 * t) + 0.04 * sin(2.0 * PI * 320.0 * t)) + sub
+                            right = shimmer * (0.28 * sin(2.0 * PI * 164.5 * t) + 0.04 * sin(2.0 * PI * 329.0 * t)) + sub
+                        }
+                        Mode.PRO_EPSILON_0_5HZ -> {
+                            val warmth = 0.88 + 0.12 * sin(2.0 * PI * 0.03 * t)
+                            val sub = 0.09 * sin(2.0 * PI * 60.0 * t)
+                            left = warmth * (0.27 * sin(2.0 * PI * 120.0 * t) + sub)
+                            right = warmth * (0.27 * sin(2.0 * PI * 120.5 * t) + sub)
+                        }
+                        Mode.PRO_GAMMA_PINK -> {
+                            val wL = rng.nextDouble(-1.0, 1.0)
+                            pb0L = 0.99886 * pb0L + wL * 0.0555179
+                            pb1L = 0.99332 * pb1L + wL * 0.0750759
+                            pb2L = 0.96900 * pb2L + wL * 0.1538520
+                            val pL = (pb0L + pb1L + pb2L + wL * 0.25) * 0.042
+                            val wR = rng.nextDouble(-1.0, 1.0)
+                            pb0R = 0.99886 * pb0R + wR * 0.0555179
+                            pb1R = 0.99332 * pb1R + wR * 0.0750759
+                            pb2R = 0.96900 * pb2R + wR * 0.1538520
+                            val pR = (pb0R + pb1R + pb2R + wR * 0.25) * 0.042
+                            left = 0.20 * sin(2.0 * PI * 200.0 * t) + pL
+                            right = 0.20 * sin(2.0 * PI * 240.0 * t) + pR
+                        }
+                        Mode.PRO_285HZ -> {
+                            val breath = 0.84 + 0.16 * sin(2.0 * PI * 0.05 * t)
+                            val sub = 0.14 * sin(2.0 * PI * 142.5 * t)
+                            left = breath * (sub + 0.18 * sin(2.0 * PI * 285.0 * t) + 0.07 * sin(2.0 * PI * 427.5 * t))
+                            right = breath * (sub + 0.18 * sin(2.0 * PI * 285.3 * t) + 0.07 * sin(2.0 * PI * 427.9 * t))
+                        }
+                        Mode.PRO_852HZ -> {
+                            val swell = 0.85 + 0.15 * sin(2.0 * PI * 0.045 * t)
+                            val padL = 0.16 * sin(2.0 * PI * 213.0 * t) + 0.12 * sin(2.0 * PI * 426.0 * t) + 0.065 * sin(2.0 * PI * 852.0 * t)
+                            val padR = 0.16 * sin(2.0 * PI * 213.25 * t) + 0.12 * sin(2.0 * PI * 426.4 * t) + 0.065 * sin(2.0 * PI * 852.5 * t)
+                            left = swell * padL
+                            right = swell * padR
+                        }
+                        Mode.PRO_CRYSTAL_BOWL -> {
+                            val c = t % 16.0
+                            val strike = (c / 0.06).coerceAtMost(1.0) * exp(-0.26 * c)
+                            val shimmer = 1.0 + 0.10 * sin(2.0 * PI * 1.15 * c)
+                            val bed = 0.07 * sin(2.0 * PI * 256.0 * t) * (0.85 + 0.15 * sin(2.0 * PI * 0.06 * t))
+                            left = bed + strike * shimmer * (0.18 * sin(2.0 * PI * 512.0 * c) + 0.07 * sin(2.0 * PI * 1024.0 * c) + 0.03 * sin(2.0 * PI * 1418.0 * c))
+                            right = bed + strike * shimmer * (0.18 * sin(2.0 * PI * 512.6 * c + 0.3) + 0.07 * sin(2.0 * PI * 1024.8 * c) + 0.03 * sin(2.0 * PI * 1419.2 * c))
+                        }
+                        Mode.PRO_SHAKUHACHI -> {
+                            val wL = rng.nextDouble(-1.0, 1.0)
+                            val wR = rng.nextDouble(-1.0, 1.0)
+                            pb0L = 0.985 * pb0L + wL * 0.06
+                            pb0R = 0.985 * pb0R + wR * 0.06
+                            val phrase = 0.5 - 0.5 * cos(2.0 * PI * 0.065 * t)
+                            val vib = 1.0 + 0.004 * sin(2.0 * PI * 4.2 * t)
+                            val f = (if (((t / 15.38).toInt() % 3) == 0) 293.66 else if (((t / 15.38).toInt() % 3) == 1) 261.63 else 220.0) * vib
+                            val tone = phrase * (0.14 * sin(2.0 * PI * f * t) + 0.05 * sin(2.0 * PI * (f * 2.0) * t))
+                            val breathAir = (0.04 + 0.10 * phrase)
+                            left = tone + pb0L * breathAir
+                            right = tone * 0.96 + pb0R * breathAir
+                        }
+                        Mode.PRO_ZEN_DROP -> {
+                            brownL = (brownL + rng.nextDouble(-1.0, 1.0) * 0.012) * 0.997
+                            brownR = (brownR + rng.nextDouble(-1.0, 1.0) * 0.012) * 0.997
+                            val d1 = t % 4.7
+                            val e1 = if (d1 < 0.45) exp(-11.0 * d1) else 0.0
+                            val f1 = 780.0 + 460.0 * (d1 / 0.45).coerceAtMost(1.0)
+                            val drop1 = 0.18 * e1 * sin(2.0 * PI * f1 * d1)
+                            val d2 = (t + 2.1) % 6.3
+                            val e2 = if (d2 < 0.40) exp(-12.5 * d2) else 0.0
+                            val f2 = 1040.0 + 380.0 * (d2 / 0.40).coerceAtMost(1.0)
+                            val drop2 = 0.13 * e2 * sin(2.0 * PI * f2 * d2)
+                            val echo = 0.04 * sin(2.0 * PI * 72.0 * t)
+                            left = brownL * 0.20 + echo + drop1 * 0.9 + drop2 * 0.45
+                            right = brownR * 0.20 + echo + drop1 * 0.45 + drop2 * 0.9
+                        }
+                        Mode.PRO_TANPURA -> {
+                            val sa = 130.81
+                            val pa = sa * 1.5
+                            val step = t % 8.0
+                            fun pluck(offset: Double, freq: Double): Double {
+                                val dt = (step - offset + 8.0) % 8.0
+                                val env = (dt / 0.08).coerceAtMost(1.0) * exp(-0.48 * dt)
+                                return env * (0.14 * sin(2.0 * PI * freq * dt) + 0.08 * sin(2.0 * PI * freq * 2.0 * dt) + 0.05 * sin(2.0 * PI * freq * 3.0 * dt) + 0.03 * sin(2.0 * PI * freq * 4.0 * dt))
+                            }
+                            val sL = pluck(0.0, pa) + pluck(2.0, sa * 2.0) + pluck(4.0, sa * 2.0) + pluck(6.0, sa)
+                            val sR = pluck(0.03, pa + 0.2) + pluck(2.02, sa * 2.0 + 0.25) + pluck(4.02, sa * 2.0 - 0.2) + pluck(6.03, sa + 0.15)
+                            left = sL
+                            right = sR
+                        }
+                        Mode.PRO_AURORA_WIND -> {
+                            val wL = rng.nextDouble(-1.0, 1.0)
+                            val wR = rng.nextDouble(-1.0, 1.0)
+                            pb0L = 0.995 * pb0L + wL * 0.032
+                            pb0R = 0.995 * pb0R + wR * 0.032
+                            val swell = 0.55 + 0.45 * sin(2.0 * PI * 0.04 * t)
+                            val iceL = 0.035 * swell * sin(2.0 * PI * 528.0 * t) + 0.025 * sin(2.0 * PI * 792.0 * t)
+                            val iceR = 0.035 * swell * sin(2.0 * PI * 528.7 * t) + 0.025 * sin(2.0 * PI * 792.9 * t)
+                            left = pb0L * 0.60 * swell + iceL
+                            right = pb0R * 0.60 * swell + iceR
+                        }
+                        Mode.PRO_BAMBOO_RAIN -> {
+                            val wL = rng.nextDouble(-1.0, 1.0)
+                            val wR = rng.nextDouble(-1.0, 1.0)
+                            pb0L = 0.94 * pb0L + wL * 0.18
+                            pb0R = 0.94 * pb0R + wR * 0.18
+                            val dropL = if (rng.nextDouble() < 0.0018) rng.nextDouble(-0.45, 0.45) else 0.0
+                            val dropR = if (rng.nextDouble() < 0.0018) rng.nextDouble(-0.45, 0.45) else 0.0
+                            left = (pb0L * 0.34 + dropL * 0.45).coerceIn(-0.85, 0.85)
+                            right = (pb0R * 0.34 + dropR * 0.45).coerceIn(-0.85, 0.85)
+                        }
+                        Mode.PRO_MIDNIGHT_OCEAN -> {
+                            brownL = (brownL + rng.nextDouble(-1.0, 1.0) * 0.026) * 0.997
+                            brownR = (brownR + rng.nextDouble(-1.0, 1.0) * 0.026) * 0.997
+                            val swellL = 0.25 + 0.75 * (0.5 - 0.5 * cos(2.0 * PI * 0.075 * t))
+                            val swellR = 0.25 + 0.75 * (0.5 - 0.5 * cos(2.0 * PI * 0.075 * t + 0.55))
+                            val deep = 0.06 * sin(2.0 * PI * 54.0 * t) * swellL
+                            left = brownL.coerceIn(-0.85, 0.85) * 0.62 * swellL + deep
+                            right = brownR.coerceIn(-0.85, 0.85) * 0.62 * swellR + deep
+                        }
+                        Mode.PRO_ALPINE_MIST -> {
+                            val wL = rng.nextDouble(-1.0, 1.0)
+                            val wR = rng.nextDouble(-1.0, 1.0)
+                            pb0L = 0.996 * pb0L + wL * 0.028
+                            pb1L = 0.980 * pb1L + pb0L * 0.05
+                            pb0R = 0.996 * pb0R + wR * 0.028
+                            pb1R = 0.980 * pb1R + pb0R * 0.05
+                            val drift = 0.60 + 0.40 * sin(2.0 * PI * 0.035 * t)
+                            left = pb1L * 0.75 * drift
+                            right = pb1R * 0.75 * (0.60 + 0.40 * sin(2.0 * PI * 0.035 * t + 1.2))
+                        }
+                        Mode.PRO_THERMAL_SPRING -> {
+                            brownL = (brownL + rng.nextDouble(-1.0, 1.0) * 0.022) * 0.994
+                            brownR = (brownR + rng.nextDouble(-1.0, 1.0) * 0.022) * 0.994
+                            val bubbleL = 0.04 * sin(2.0 * PI * 180.0 * t) * (0.5 + 0.5 * sin(2.0 * PI * 1.9 * t))
+                            val bubbleR = 0.04 * sin(2.0 * PI * 195.0 * t) * (0.5 + 0.5 * sin(2.0 * PI * 2.3 * t + 0.8))
+                            left = brownL.coerceIn(-0.8, 0.8) * 0.44 + bubbleL
+                            right = brownR.coerceIn(-0.8, 0.8) * 0.44 + bubbleR
                         }
                     }
 

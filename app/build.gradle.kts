@@ -16,8 +16,8 @@ android {
         minSdk = 30
         targetSdk = 36
         testInstrumentationRunner = "com.phoneuse.voice.WhisperSmoke"
-        versionCode = 9
-        versionName = "1.0.8"
+        versionCode = 10
+        versionName = "1.0.9"
     }
 
     // The release key stays outside the repository: in ~/.openphoneuse/keystore.properties on the maintainer's

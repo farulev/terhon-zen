@@ -59,6 +59,7 @@ fun VipassanaGlassMenu(
         )
     }
     var licenseDialogOpen by remember { mutableStateOf(false) }
+    var proPromptSoundName by remember { mutableStateOf<String?>(null) }
     var licenseInput by remember { mutableStateOf("") }
     var licenseError by remember { mutableStateOf<String?>(null) }
 
@@ -158,6 +159,8 @@ fun VipassanaGlassMenu(
                     val indices = OrganismSound.indicesForCategory(cat)
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         indices.forEach { idx ->
+                            val scape = OrganismSound.SOUNDS[idx]
+                            val locked = scape.isProOnly && !isPro
                             val active = soundOn && !silentOn && currentScape == idx
                             Row(
                                 Modifier
@@ -165,20 +168,38 @@ fun VipassanaGlassMenu(
                                     .clip(RoundedCornerShape(14.dp))
                                     .background(if (active) accent.copy(alpha = 0.14f) else Color.Transparent)
                                     .clickable {
-                                        OrganismSound.setSilentMode(context, false)
-                                        OrganismSound.setScape(context, idx)
-                                        OrganismSound.setEnabled(context, true)
+                                        if (locked) {
+                                            proPromptSoundName = OrganismSound.soundName(idx)
+                                        } else {
+                                            OrganismSound.setSilentMode(context, false)
+                                            OrganismSound.setScape(context, idx)
+                                            OrganismSound.setEnabled(context, true)
+                                        }
                                     }
                                     .padding(horizontal = 12.dp, vertical = 11.dp),
                                 verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
                                 Text(
                                     OrganismSound.soundName(idx),
-                                    color = if (active) accent else ink,
+                                    color = if (active) accent else if (locked) ink.copy(alpha = 0.68f) else ink,
                                     fontSize = 15.sp,
                                     fontWeight = if (active) FontWeight.Medium else FontWeight.Normal,
                                     modifier = Modifier.weight(1f),
                                 )
+                                if (scape.isProOnly) {
+                                    Text(
+                                        if (locked) "PRO · 🔒" else "PRO",
+                                        color = accent.copy(alpha = if (locked) 0.90f else 0.72f),
+                                        fontSize = 10.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        letterSpacing = 0.6.sp,
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .background(accent.copy(alpha = 0.12f))
+                                            .padding(horizontal = 7.dp, vertical = 2.dp),
+                                    )
+                                }
                                 if (active) {
                                     Text("●", color = accent, fontSize = 10.sp)
                                 }
@@ -356,6 +377,76 @@ fun VipassanaGlassMenu(
         }
 
         // Offline License Code Dialog
+        val lockedSound = proPromptSoundName
+        if (lockedSound != null) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(Color(0xA6000000))
+                    .clickable { proPromptSoundName = null },
+                contentAlignment = Alignment.Center,
+            ) {
+                Column(
+                    Modifier
+                        .fillMaxWidth(0.88f)
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(if (darkTheme) Color(0xFF16151B) else Color(0xFFFDFBF7))
+                        .clickable(enabled = false) {}
+                        .padding(22.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    Text(
+                        "Terhon Zen Pro · " + lockedSound,
+                        color = ink,
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    Text(
+                        if (ru) "Бесплатно уже доступны 35 звуков, таймер и безлимитный ИИ. Pro открывает 15+ дополнительных профессиональных звуков и сцен."
+                        else "Free already includes 35 sounds, timer & unlimited AI. Pro unlocks 15+ extra professional sounds & scenes.",
+                        color = inkSub,
+                        fontSize = 13.5.sp,
+                    )
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            if (ru) "Ввести код" else "Enter Code",
+                            color = inkSub,
+                            fontSize = 14.sp,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable {
+                                    proPromptSoundName = null
+                                    licenseError = null
+                                    licenseDialogOpen = true
+                                }
+                                .padding(horizontal = 12.dp, vertical = 8.dp),
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            if (ru) "Купить Pro" else "Buy Pro",
+                            color = accent,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(accent.copy(alpha = 0.16f))
+                                .clickable {
+                                    proPromptSoundName = null
+                                    runCatching {
+                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(TerhonProLicense.CHECKOUT_URL)))
+                                    }
+                                }
+                                .padding(horizontal = 14.dp, vertical = 8.dp),
+                        )
+                    }
+                }
+            }
+        }
+
         if (licenseDialogOpen) {
             Box(
                 Modifier

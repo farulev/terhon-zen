@@ -79,3 +79,20 @@ night sky. The organism uses an aurora for its glowing, organic look.
 - `scene_v8_isochronic.webp` — File:M104 ngc4594 sombrero galaxy hi-res.jpg (Public domain) — https://commons.wikimedia.org/wiki/File:M104_ngc4594_sombrero_galaxy_hi-res.jpg
 - `scene_v8_174hz.webp` — File:Lava wildfire at hawaii.jpg (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Lava_wildfire_at_hawaii.jpg
 - `scene_v8_396hz.webp` — File:Hubble Looks at Orion Nebula (NASA) (463242020).jpg (Public domain) — https://commons.wikimedia.org/wiki/File:Hubble_Looks_at_Orion_Nebula_(NASA)_(463242020).jpg
+
+## 15 Pro-Exclusive Museum-Grade Scenes in v1.0.9
+- `scene_pro_smr_14hz.webp` — File:Messier51 sRGB.jpg (Public domain) — https://commons.wikimedia.org/wiki/File:Messier51_sRGB.jpg
+- `scene_pro_deep_theta.webp` — File:NGC7293 (2004).jpg (Public domain) — https://commons.wikimedia.org/wiki/File:NGC7293_(2004).jpg
+- `scene_pro_epsilon.webp` — File:Webb's First Deep Field (adjusted).jpg (Public domain) — https://commons.wikimedia.org/wiki/File:Webb%27s_First_Deep_Field_(adjusted).jpg
+- `scene_pro_gamma_pink.webp` — File:Crab Nebula (2024 Hubble image) (heic2607a).jpg (CC BY 4.0) — https://commons.wikimedia.org/wiki/File:Crab_Nebula_(2024_Hubble_image)_(heic2607a).jpg
+- `scene_pro_285hz.webp` — File:Lagoon Nebula (Visible-light View) (2018-21-4150).png (Public domain) — https://commons.wikimedia.org/wiki/File:Lagoon_Nebula_(Visible-light_View)_(2018-21-4150).png
+- `scene_pro_852hz.webp` — File:California nebula and the Pleiades (pleiades-ch17-bardon-cc).jpg (CC BY 4.0) — https://commons.wikimedia.org/wiki/File:California_nebula_and_the_Pleiades_(pleiades-ch17-bardon-cc).jpg
+- `scene_pro_crystal_bowl.webp` — File:Blue Ice Cave - Flickr - Eric Kilby.jpg (CC BY-SA 2.0) — https://commons.wikimedia.org/wiki/File:Blue_Ice_Cave_-_Flickr_-_Eric_Kilby.jpg
+- `scene_pro_zen_drop.webp` — File:Black alder twig and water ripples at Wolfsberger Mühle, 2019-06-29.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Black_alder_twig_and_water_ripples_at_Wolfsberger_M%C3%BChle,_2019-06-29.jpg
+- `scene_pro_tanpura.webp` — File:Diwali Lamp village.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Diwali_Lamp_village.jpg
+- `scene_pro_midnight_ocean.webp` — File:Kuakata Sea Beach night surf waves 20261212 005556.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Kuakata_Sea_Beach_night_surf_waves_20261212_005556.jpg
+- `scene_pro_shakuhachi.webp` — File:Arashiyama - Bamboo Forest, Kyoto, Japan3.jpg (CC BY-SA 2.0) — https://commons.wikimedia.org/wiki/File:Arashiyama_-_Bamboo_Forest,_Kyoto,_Japan3.jpg
+- `scene_pro_aurora.webp` — File:Aurora in Abisko near Torneträsk.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Aurora_in_Abisko_near_Tornetr%C3%A4sk.jpg
+- `scene_pro_bamboo_rain.webp` — File:Closeup of the raindrops on the leaf.jpg (CC BY 2.0) — https://commons.wikimedia.org/wiki/File:Closeup_of_the_raindrops_on_the_leaf.jpg
+- `scene_pro_alpine_mist.webp` — File:Foggy Morning on the Blue Mountains Track Mar 2019.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Foggy_Morning_on_the_Blue_Mountains_Track_Mar_2019.jpg
+- `scene_pro_thermal_spring.webp` — File:Solar coronae created by the steam getting out hot springs 2.jpg (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Solar_coronae_created_by_the_steam_getting_out_hot_springs_2.jpg

@@ -34,14 +34,33 @@ class TerhonZenV105Test {
 
     @Test
     fun scientificSounds_allPresentAndMapped() {
-        assertEquals(35, OrganismSound.SOUNDS.size)
-        assertEquals(22, ScienceAudioEngine.Mode.entries.size)
+        assertEquals(50, OrganismSound.SOUNDS.size)
+        assertEquals(37, ScienceAudioEngine.Mode.entries.size)
+        assertEquals(35, OrganismSound.SOUNDS.count { !it.isProOnly })
+        assertEquals(15, OrganismSound.SOUNDS.count { it.isProOnly })
+        for (i in 0 until 35) assertFalse("Sound $i must remain Free", OrganismSound.SOUNDS[i].isProOnly)
+        for (i in 35 until 50) assertTrue("Sound $i must be Pro-only", OrganismSound.SOUNDS[i].isProOnly)
+    }
+
+    @Test
+    fun binauralHeadphonesFlag_accurateForTrueBinauralOnly() {
+        val expectedHeadphones = setOf(
+            "Theta 6 Hz", "Alpha 10 Hz", "Gamma 40 Hz", "Delta 2 Hz", "Schumann 7.83 Hz",
+            "SMR 14 Hz", "Deep Theta 4.5 Hz", "Epsilon 0.5 Hz", "40 Hz + Pink Mask",
+        )
+        for (s in OrganismSound.SOUNDS) {
+            if (s.name in expectedHeadphones) {
+                assertTrue("${s.name} must require headphones", s.requiresHeadphones)
+            } else {
+                assertFalse("${s.name} must NOT require headphones", s.requiresHeadphones)
+            }
+        }
     }
 
     @Test
     fun photos_strictOneToOneUniquePerSoundAndSilent() {
         assertEquals("Every sound must have its own dedicated photo", OrganismSound.SOUNDS.size, SceneImages.SOUND_PHOTOS.size)
         val allRes = SceneImages.SOUND_PHOTOS.toList() + SceneImages.SILENT_PHOTO
-        assertEquals("All 36 photos (35 sounds + Silent) must be 100% unique with ZERO repeats", 36, allRes.toSet().size)
+        assertEquals("All 51 photos (50 sounds + Silent) must be 100% unique with ZERO repeats", 51, allRes.toSet().size)
     }
 }
