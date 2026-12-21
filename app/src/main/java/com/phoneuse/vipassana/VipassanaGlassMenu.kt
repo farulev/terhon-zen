@@ -1,6 +1,7 @@
 package com.phoneuse.vipassana
 
 import android.content.Intent
+import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -234,13 +235,37 @@ fun VipassanaGlassMenu(
                     .padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
                     Column(Modifier.weight(1f)) {
-                        Text(if (ru) "Pro · Всё открыто в этой версии" else "Pro · All Unlocked in This Build", color = accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Terhon Pro", color = accent, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold)
                         Text(
-                            if (ru) "Все 21 научный и природный звук + опциональная история" else "All 21 science & nature sounds + optional chat history",
+                            if (ru) "Все 21 звук и оффлайн-ИИ бесплатны навсегда." else "All 21 sounds & offline AI are free forever.",
                             color = inkSub,
                             fontSize = 11.5.sp,
+                        )
+                    }
+                    Box(
+                        Modifier
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(accent.copy(alpha = 0.18f))
+                            .border(0.8.dp, accent.copy(alpha = 0.7f), RoundedCornerShape(14.dp))
+                            .clickable {
+                                runCatching {
+                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://terhon.com/")))
+                                }
+                            }
+                            .padding(horizontal = 12.dp, vertical = 7.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            if (ru) "Получить Pro" else "Get Pro",
+                            color = accent,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
                         )
                     }
                 }
@@ -332,7 +357,43 @@ fun VipassanaGlassMenu(
                 }
             }
 
-            Spacer(Modifier.height(6.dp))
+            // Subtle creator credit footer below Share APK
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(top = 4.dp, bottom = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(
+                    if (ru) "Создатель: Родион Фарулев" else "Created by Rodion Farulev",
+                    color = inkSub.copy(alpha = 0.78f),
+                    fontSize = 11.5.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        "farulev.com",
+                        color = accent.copy(alpha = 0.85f),
+                        fontSize = 11.5.sp,
+                        modifier = Modifier.clickable {
+                            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://farulev.com"))) }
+                        },
+                    )
+                    Text("·", color = inkSub.copy(alpha = 0.6f), fontSize = 11.5.sp)
+                    Text(
+                        "terhon.com",
+                        color = accent.copy(alpha = 0.85f),
+                        fontSize = 11.5.sp,
+                        modifier = Modifier.clickable {
+                            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://terhon.com"))) }
+                        },
+                    )
+                }
+            }
         }
     }
 }
