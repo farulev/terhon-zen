@@ -14,7 +14,7 @@ night sky. The organism uses an aurora for its glowing, organic look.
 
 | App file | Sound | Commons file | Page | Author | Licence |
 |---|---|---|---|---|---|
-| scene_organism.webp | Terhon organism | Colorful aurora borealis (Unsplash).jpg | https://commons.wikimedia.org/wiki/File:Colorful_aurora_borealis_(Unsplash).jpg | Alan Labisch labisch | CC0 |
+| scene_organism.webp | Organism | Pillars of Creation (NIRCam Image).png | https://commons.wikimedia.org/wiki/File:Pillars_of_Creation_(NIRCam_Image).png | NASA, ESA, CSA, STScI (JWST) | Public domain |
 | scene_bowl.webp | Singing bowl | Lake Oeschinen (Unsplash).jpg | https://commons.wikimedia.org/wiki/File:Lake_Oeschinen_(Unsplash).jpg | Kimon Maritz kimonmaritz | CC0 |
 | scene_bell.webp | Temple bell | Tengboche Monastery, Khumjung, Nepal (Unsplash wRvqoP2QWVg).jpg | https://commons.wikimedia.org/wiki/File:Tengboche_Monastery,_Khumjung,_Nepal_(Unsplash_wRvqoP2QWVg).jpg | Martin Jernberg martinjphoto | CC0 |
 | scene_rain.webp | Rain | It's raining (Unsplash).jpg | https://commons.wikimedia.org/wiki/File:It's_raining_(Unsplash).jpg | Gabriele Diwald gabrielediwald | CC0 |

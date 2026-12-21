@@ -143,15 +143,6 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
             toastText = null
         }
     }
-    var cueTick by remember { mutableIntStateOf(0) }
-    var showPlayPauseCue by remember { mutableStateOf(false) }
-    LaunchedEffect(cueTick) {
-        if (cueTick > 0) {
-            showPlayPauseCue = true
-            delay(1100)
-            showPlayPauseCue = false
-        }
-    }
 
     // Inline dictation mic
     var dictating by remember { mutableStateOf(false) }
@@ -386,7 +377,6 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                                         indication = null,
                                     ) {
                                         val nowOn = OrganismSound.toggle(context)
-                                        cueTick++
                                         val sc = OrganismSound.scape(context)
                                         toastText = Triple(
                                             if (nowOn) OrganismSound.loc2("Sound on") else OrganismSound.loc2("Sound off"),
@@ -411,31 +401,6 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                                 }
                                 HeartbeatLogo(phase = if (soundPlaying) "thinking" else "idle", modifier = Modifier.size(120.dp))
 
-                                androidx.compose.animation.AnimatedVisibility(visible = showPlayPauseCue, enter = fadeIn(), exit = fadeOut()) {
-                                    Box(
-                                        Modifier
-                                            .size(48.dp)
-                                            .clip(CircleShape)
-                                            .background(Color(0x99000000)),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        Canvas(Modifier.size(20.dp)) {
-                                            if (soundPlaying) {
-                                                val barW = size.width * 0.24f
-                                                drawRoundRect(Color.White, Offset(size.width * 0.18f, 0f), Size(barW, size.height), CornerRadius(4f))
-                                                drawRoundRect(Color.White, Offset(size.width * 0.58f, 0f), Size(barW, size.height), CornerRadius(4f))
-                                            } else {
-                                                val p = Path().apply {
-                                                    moveTo(size.width * 0.22f, 0f)
-                                                    lineTo(size.width * 0.90f, size.height * 0.5f)
-                                                    lineTo(size.width * 0.22f, size.height)
-                                                    close()
-                                                }
-                                                drawPath(p, Color.White)
-                                            }
-                                        }
-                                    }
-                                }
                             }
 
                             if (isBreathPacer && ScienceAudioEngine.breathPhaseLabel.value.isNotEmpty()) {
