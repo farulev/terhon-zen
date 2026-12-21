@@ -16,8 +16,8 @@ android {
         minSdk = 30
         targetSdk = 36
         testInstrumentationRunner = "com.phoneuse.voice.WhisperSmoke"
-        versionCode = 4
-        versionName = "1.0.3"
+        versionCode = 5
+        versionName = "1.0.4"
     }
 
     // The release key stays outside the repository: in ~/.openphoneuse/keystore.properties on the maintainer's
@@ -38,13 +38,16 @@ android {
             storePassword = releaseKeys.getProperty("storePassword")
             keyAlias = releaseKeys.getProperty("keyAlias")
             keyPassword = releaseKeys.getProperty("keyPassword")
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
         }
     }
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            isDebuggable = false
+            isMinifyEnabled = false
+            isShrinkResources = false
             signingConfig = signingConfigs.findByName("release")
         }
     }
