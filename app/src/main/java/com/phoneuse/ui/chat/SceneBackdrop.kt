@@ -43,111 +43,57 @@ import com.phoneuse.ui.theme.pu
 import com.phoneuse.ui.voice.OrganismSound
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlin.random.Random
 
 /**
- * Pure Fisher-Yates bag shuffle over [count] unique items:
- * cycles through EVERY single unique photo before ever repeating, and never repeats the last
- * photo across bag reshuffles.
+ * Strict 1-to-1 photo-to-sound mapping (25 sounds + 1 dedicated Silent/No Sound scene = 26 unique photos).
+ * Zero duplicates, zero random mismatches: every sound always shows its own curated matching scene.
  */
-class ScenePhotoBag(private val count: Int, private val rng: Random = Random.Default) {
-    private val bag = ArrayDeque<Int>(count)
-    private var lastShown = -1
-
-    fun next(): Int {
-        if (count <= 1) return 0
-        if (bag.isEmpty()) refill()
-        val picked = bag.removeFirst()
-        lastShown = picked
-        return picked
-    }
-
-    private fun refill() {
-        val arr = IntArray(count) { it }
-        for (i in count - 1 downTo 1) {
-            val j = rng.nextInt(i + 1)
-            val tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp
-        }
-        if (count > 1 && arr[0] == lastShown) {
-            val swap = 1 + rng.nextInt(count - 1)
-            val tmp = arr[0]; arr[0] = arr[swap]; arr[swap] = tmp
-        }
-        bag.clear()
-        for (v in arr) bag.addLast(v)
-    }
-}
-
-/** 35 unique curated serene nature & zen scenes (CC0 / CC-BY / CC-BY-SA, see LICENSES/images.md). Zero duplicates. */
 object SceneImages {
-    val ALL_PHOTOS = intArrayOf(
-        R.drawable.scene_organism,
-        R.drawable.scene_bowl,
-        R.drawable.scene_bell,
-        R.drawable.scene_rain,
-        R.drawable.scene_pink,
-        R.drawable.scene_white,
-        R.drawable.scene_cafe,
-        R.drawable.scene_storm,
-        R.drawable.scene_ocean,
-        R.drawable.scene_fire,
-        R.drawable.scene_forest,
-        R.drawable.scene_stream,
-        R.drawable.scene_brown,
-        R.drawable.scene_moon,
-        R.drawable.scene_fjord,
-        R.drawable.scene_cosmos,
-        R.drawable.scene_pine_fog,
-        R.drawable.scene_canyon,
-        R.drawable.scene_lantern,
-        R.drawable.scene_bamboo,
-        R.drawable.scene_sand_zen,
-        R.drawable.scene_aurora,
-        R.drawable.scene_lotus,
-        R.drawable.scene_blossom,
-        R.drawable.scene_mist_lake,
-        R.drawable.scene_clouds,
-        R.drawable.scene_desert_dusk,
-        R.drawable.scene_glacier,
-        R.drawable.scene_meadow,
-        R.drawable.scene_moss,
-        R.drawable.scene_pagoda,
-        R.drawable.scene_river_autumn,
-        R.drawable.scene_sunset_sea,
-        R.drawable.scene_waterfall,
-        R.drawable.scene_zen_tea,
+    val SILENT_PHOTO = R.drawable.scene_zen_tea
+
+    /** Exact 1-to-1 order matching OrganismSound.SOUNDS (indices 0..24). */
+    val SOUND_PHOTOS = intArrayOf(
+        R.drawable.scene_organism,      // 0: Organism (aurora over calm lake)
+        R.drawable.scene_bowl,          // 1: Singing bowl (mirror alpine lake)
+        R.drawable.scene_bell,          // 2: Temple bell (Himalayan monastery under Milky Way)
+        R.drawable.scene_rain,          // 3: Rain (raindrops on glass)
+        R.drawable.scene_pink,          // 4: Pink noise (minimalist sand dunes)
+        R.drawable.scene_white,         // 5: White noise (misty pine fog)
+        R.drawable.scene_cafe,          // 6: Café (warm sunlit café window)
+        R.drawable.scene_storm,         // 7: Thunderstorm (dramatic lightning sky)
+        R.drawable.scene_ocean,         // 8: Ocean waves (deep blue curling wave)
+        R.drawable.scene_fire,          // 9: Fireplace (warm hearth flames)
+        R.drawable.scene_forest,        // 10: Forest birds (sunbeams through morning forest)
+        R.drawable.scene_stream,        // 11: Stream (mountain brook)
+        R.drawable.scene_brown,         // 12: Brown noise (warm golden starry night)
+        R.drawable.scene_sunset_sea,    // 13: Theta 6 Hz (twilight pagoda mirror lake)
+        R.drawable.scene_sand_zen,      // 14: Alpha 10 Hz (Kyoto Ryōan-ji Zen rock garden)
+        R.drawable.scene_cosmos,        // 15: Gamma 40 Hz (deep space luminous nebula)
+        R.drawable.scene_pine_fog,      // 16: Pink Noise 1/f (minimalist misty canal)
+        R.drawable.scene_waterfall,     // 17: Brown Noise 1/f² (emerald forest waterfall)
+        R.drawable.scene_tibetan_bowl,  // 18: Tibetan Singing Bowls (golden meditating Buddha)
+        R.drawable.scene_pagoda,        // 19: 4-7-8 Breathing (golden dawn sailboat horizon)
+        R.drawable.scene_glacier,       // 20: Box Breathing (crisp alpine snow peak)
+        R.drawable.scene_moon,          // 21: Delta 2 Hz (deep Milky Way over dark night lake)
+        R.drawable.scene_desert_dusk,   // 22: 432 Hz Harmonic (golden sunset water reflection)
+        R.drawable.scene_blossom,       // 23: 528 Hz Solfeggio (delicate cherry blossoms)
+        R.drawable.scene_sacred_om,     // 24: Sacred Om 136.1 Hz (golden dawn mountain peak)
     )
 
-    val photoCount: Int get() = ALL_PHOTOS.size
+    fun resFor(scapeIndex: Int, silent: Boolean): Int =
+        if (silent) SILENT_PHOTO else SOUND_PHOTOS[scapeIndex.coerceIn(0, SOUND_PHOTOS.lastIndex)]
 
-    private val bag = ScenePhotoBag(ALL_PHOTOS.size)
-    val activePhotoIndex = mutableIntStateOf(-1)
-
-    fun currentPhotoIndex(defaultIdx: Int = 0): Int {
-        if (activePhotoIndex.intValue < 0) {
-            activePhotoIndex.intValue = bag.next()
-        }
-        return activePhotoIndex.intValue.coerceIn(0, ALL_PHOTOS.lastIndex)
-    }
-
-    /** Advances to the next unique photo in the Fisher-Yates bag (zero repeats until all 35 have appeared). */
-    fun nextUniquePhoto(): Int {
-        val next = bag.next()
-        activePhotoIndex.intValue = next
-        return next
-    }
-
-    fun res(i: Int) = ALL_PHOTOS[i.coerceIn(0, ALL_PHOTOS.lastIndex)]
     private val cache = object : android.util.LruCache<Int, ImageBitmap>(6) {}
 
-    fun blurred(c: Context, i: Int): ImageBitmap? {
-        cache.get(i)?.let { return it }
+    fun blurred(c: Context, drawableRes: Int): ImageBitmap? {
+        cache.get(drawableRes)?.let { return it }
         val opts = BitmapFactory.Options().apply { inSampleSize = 8; inPreferredConfig = Bitmap.Config.ARGB_8888 }
-        val src = runCatching { BitmapFactory.decodeResource(c.resources, res(i), opts) }.getOrNull() ?: return null
+        val src = runCatching { BitmapFactory.decodeResource(c.resources, drawableRes, opts) }.getOrNull() ?: return null
         val w = src.width; val h = src.height
         val px = IntArray(w * h); src.getPixels(px, 0, w, 0, 0, w, h)
         repeat(3) { boxBlur(px, w, h, 6) }
         val out = Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888).asImageBitmap()
-        cache.put(i, out); return out
+        cache.put(drawableRes, out); return out
     }
 
     private fun boxBlur(p: IntArray, w: Int, h: Int, r: Int) {
@@ -207,19 +153,21 @@ fun Modifier.glass(shape: Shape): Modifier = composed {
 @Composable
 fun SceneHost(on: Boolean, modifier: Modifier, content: @Composable () -> Unit) {
     val context = LocalContext.current
-    val photoIdx = SceneImages.currentPhotoIndex(OrganismSound.scape(context))
-    var last by remember { mutableStateOf(photoIdx) }
-    if (on) last = photoIdx
+    val silent = OrganismSound.silentMode(context)
+    val scapeIdx = OrganismSound.scape(context)
+    val targetRes = SceneImages.resFor(scapeIdx, silent)
+    var lastRes by remember { mutableStateOf(targetRes) }
+    if (on) lastRes = targetRes
     var origin by remember { mutableStateOf(Offset.Zero) }
     var size by remember { mutableStateOf(IntSize.Zero) }
-    val blurred by produceState<ImageBitmap?>(null, last, on) {
-        if (on) value = withContext(Dispatchers.Default) { SceneImages.blurred(context.applicationContext, last) }
+    val blurred by produceState<ImageBitmap?>(null, lastRes, on) {
+        if (on) value = withContext(Dispatchers.Default) { SceneImages.blurred(context.applicationContext, lastRes) }
     }
     val alpha by animateFloatAsState(if (on) 1f else 0f, tween(650), label = "scene")
     Box(modifier.onGloballyPositioned { origin = it.positionInRoot(); size = it.size }) {
         if (alpha > 0.001f) {
-            Crossfade(targetState = last, animationSpec = tween(900), modifier = Modifier.fillMaxSize().graphicsLayer { this.alpha = alpha }, label = "sceneFade") { i ->
-                Image(painterResource(SceneImages.res(i)), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+            Crossfade(targetState = lastRes, animationSpec = tween(850), modifier = Modifier.fillMaxSize().graphicsLayer { this.alpha = alpha }, label = "sceneFade") { resId ->
+                Image(painterResource(resId), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
             }
             Box(Modifier.fillMaxSize().graphicsLayer { this.alpha = alpha }.background(Brush.verticalGradient(
                 0f to Color(0xA6000000), 0.3f to Color(0x4D000000), 0.6f to Color(0x40000000), 1f to Color(0xBF000000))))

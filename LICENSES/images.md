@@ -52,3 +52,7 @@ night sky. The organism uses an aurora for its glowing, organic look.
 - `scene_waterfall.webp` — File:Gütenbach, Teichschlucht -- 2025 -- 7673-5.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:G%C3%BCtenbach,_Teichschlucht_--_2025_--_7673-5.jpg
 - `scene_zen_tea.webp` — File:2016 Kampot, Zachód słońca nad rzeką Praek Tuek Chhu (03).jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:2016_Kampot,_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_rzek%C4%85_Praek_Tuek_Chhu_(03).jpg
 - `scene_pagoda.webp` — File:004 2015 06 08 Segelboote und Großsegler.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:004_2015_06_08_Segelboote_und_Gro%C3%9Fsegler.jpg
+
+## Curated 1-to-1 replacements in v1.0.6
+- `scene_tibetan_bowl.webp` — File:Amitabha Buddha - Gyalwa Gyamtso statue, on shrine holding begging bowl with wish fulfulling crystal, mica finish, light floral silk fabric background, Greenwood district, Seattle, Washington, USA - Flickr - Wonderlane.jpg (CC BY 2.0) — https://commons.wikimedia.org/wiki/File:Amitabha_Buddha_-_Gyalwa_Gyamtso_statue,_on_shrine_holding_begging_bowl_with_wish_fulfulling_crystal,_mica_finish,_light_floral_silk_fabric_background,_Greenwood_district,_Seattle,_Washington,_USA_-_Flickr_-_Wonderlane.jpg
+- `scene_sacred_om.webp` — File:Batok, view from Bromo volcano, Java, Indonesia, 20220820 0539 9409.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Batok,_view_from_Bromo_volcano,_Java,_Indonesia,_20220820_0539_9409.jpg
