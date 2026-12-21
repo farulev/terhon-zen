@@ -9,8 +9,15 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.FileOutputStream
+import java.net.HttpURLConnection
+import java.net.URL
+import java.security.MessageDigest
 
 /**
  * 100% Offline Vipassana & Meditation AI engine.
@@ -23,7 +30,13 @@ object VipassanaOfflineAi {
     private const val TAG = "VipassanaOfflineAi"
     private const val ASSET_MODEL = "models/Qwen2.5-0.5B-Instruct_multi-prefill-seq_q8_ekv1280.task"
     private const val MODEL_NAME = "Qwen2.5-0.5B-Instruct_multi-prefill-seq_q8_ekv1280.task"
-    private const val EXPECTED_BYTES = 546660344L
+    const val EXPECTED_BYTES = 546660344L
+    const val MODEL_DOWNLOAD_URL =
+        "https://github.com/farulev/terhon-zen/releases/download/v1.0.9/Qwen2.5-0.5B-Instruct_multi-prefill-seq_q8_ekv1280.task"
+    const val MODEL_SHA256 =
+        "e608953f169aeb1bd7b9155fec2559825e08453fc209b84eda3a781ed0452fd2"
+    val isLiteBuild: Boolean
+        get() = !com.phoneuse.BuildConfig.BUNDLED_OFFLINE_MODEL
 
     enum class RamTier(val labelEn: String, val labelRu: String, val maxTokens: Int, val historyTurns: Int, val kbSnippets: Int) {
         LITE("Lite (<4 GB RAM)", "Лайт (<4 ГБ ОЗУ)", 512, 1, 1),
@@ -47,7 +60,13 @@ object VipassanaOfflineAi {
     data class EngineState(
         val ready: Boolean = false,
         val unpacking: Boolean = false,
+        val downloading: Boolean = false,
+        val needsDownload: Boolean = false,
+        val downloadedBytes: Long = 0L,
+        val totalBytes: Long = EXPECTED_BYTES,
         val progressPercent: Int = 0,
+        val errorEn: String? = null,
+        val errorRu: String? = null,
         val statusEn: String = "Preparing offline model...",
         val statusRu: String = "Подготовка оффлайн-модели...",
     )
@@ -61,6 +80,7 @@ object VipassanaOfflineAi {
     private val inferMutex = Mutex()
     @Volatile private var cachedEngine: LlmInference? = null
     @Volatile private var cachedMaxTokens: Int = 0
+    @Volatile private var cancelDownloadFlag: Boolean = false
 
     fun detectProfile(context: Context): DeviceProfile {
         val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
@@ -77,13 +97,38 @@ object VipassanaOfflineAi {
     }
 
     private fun modelFile(context: Context): File = File(File(context.filesDir, "offline-model"), MODEL_NAME)
+    private fun partFile(context: Context): File = File(File(context.filesDir, "offline-model"), "$MODEL_NAME.part")
+
+    fun cancelDownload() {
+        cancelDownloadFlag = true
+    }
 
     suspend fun ensureReady(context: Context): Boolean = withContext(Dispatchers.IO) {
         unpackMutex.withLock {
             val out = modelFile(context)
             if (out.isFile && out.length() == EXPECTED_BYTES) {
-                _state.value = EngineState(ready = true, progressPercent = 100, statusEn = "Offline AI ready", statusRu = "Оффлайн-ИИ готов")
+                _state.value = EngineState(
+                    ready = true,
+                    needsDownload = false,
+                    downloadedBytes = EXPECTED_BYTES,
+                    progressPercent = 100,
+                    statusEn = "Offline AI ready",
+                    statusRu = "Оффлайн-ИИ готов",
+                )
                 return@withLock true
+            }
+            if (isLiteBuild) {
+                val existing = partFile(context).let { if (it.isFile) it.length().coerceIn(0L, EXPECTED_BYTES) else 0L }
+                val pct = ((existing * 100L) / EXPECTED_BYTES).toInt().coerceIn(0, 99)
+                _state.value = EngineState(
+                    ready = false,
+                    needsDownload = true,
+                    downloadedBytes = existing,
+                    progressPercent = pct,
+                    statusEn = "Download Offline AI model (521 MB)",
+                    statusRu = "Скачайте модель оффлайн-ИИ (521 МБ)",
+                )
+                return@withLock false
             }
             _state.value = EngineState(ready = false, unpacking = true, progressPercent = 1, statusEn = "Unpacking offline AI...", statusRu = "Распаковка оффлайн-ИИ...")
             try {
@@ -124,6 +169,208 @@ object VipassanaOfflineAi {
                 false
             }
         }
+    }
+
+    suspend fun downloadModel(context: Context): Boolean = withContext(Dispatchers.IO) {
+        cancelDownloadFlag = false
+        unpackMutex.withLock {
+            val out = modelFile(context)
+            if (out.isFile && out.length() == EXPECTED_BYTES) {
+                _state.value = EngineState(
+                    ready = true,
+                    needsDownload = false,
+                    downloadedBytes = EXPECTED_BYTES,
+                    progressPercent = 100,
+                    statusEn = "Offline AI ready",
+                    statusRu = "Оффлайн-ИИ готов",
+                )
+                return@withLock true
+            }
+            val dir = out.parentFile ?: context.filesDir
+            dir.mkdirs()
+            val part = partFile(context)
+            var existing = if (part.isFile) part.length() else 0L
+            if (existing > EXPECTED_BYTES) {
+                part.delete()
+                existing = 0L
+            }
+            val remaining = EXPECTED_BYTES - existing
+            if (dir.usableSpace < remaining + 48L * 1024L * 1024L) {
+                _state.value = EngineState(
+                    ready = false,
+                    needsDownload = true,
+                    downloadedBytes = existing,
+                    progressPercent = ((existing * 100L) / EXPECTED_BYTES).toInt().coerceIn(0, 99),
+                    errorEn = "Not enough storage space (~570 MB required).",
+                    errorRu = "Недостаточно свободной памяти (нужно ~570 МБ).",
+                    statusEn = "Insufficient storage",
+                    statusRu = "Недостаточно памяти",
+                )
+                return@withLock false
+            }
+
+            _state.value = EngineState(
+                ready = false,
+                downloading = true,
+                needsDownload = true,
+                downloadedBytes = existing,
+                progressPercent = ((existing * 100L) / EXPECTED_BYTES).toInt().coerceIn(0, 99),
+                statusEn = "Connecting...",
+                statusRu = "Подключение...",
+            )
+
+            var conn: HttpURLConnection? = null
+            try {
+                if (existing < EXPECTED_BYTES) {
+                    conn = openFollowingRedirects(MODEL_DOWNLOAD_URL, existing)
+                    val code = conn.responseCode
+                    val append = (code == HttpURLConnection.HTTP_PARTIAL && existing > 0L)
+                    if (code != HttpURLConnection.HTTP_OK && code != HttpURLConnection.HTTP_PARTIAL) {
+                        throw IllegalStateException("HTTP " + code)
+                    }
+                    if (!append) {
+                        existing = 0L
+                    }
+                    var downloaded = existing
+                    var lastReportedBytes = downloaded
+                    conn.inputStream.buffered(128 * 1024).use { input ->
+                        FileOutputStream(part, append).buffered(128 * 1024).use { output ->
+                            val buf = ByteArray(128 * 1024)
+                            while (true) {
+                                currentCoroutineContext().ensureActive()
+                                if (cancelDownloadFlag) {
+                                    throw CancellationException("Download cancelled by user")
+                                }
+                                val n = input.read(buf)
+                                if (n < 0) break
+                                output.write(buf, 0, n)
+                                downloaded += n
+                                if (downloaded - lastReportedBytes >= 512 * 1024 || downloaded >= EXPECTED_BYTES) {
+                                    lastReportedBytes = downloaded
+                                    val pct = ((downloaded * 100L) / EXPECTED_BYTES).toInt().coerceIn(0, 99)
+                                    val mbDone = downloaded / (1024 * 1024)
+                                    val mbTotal = EXPECTED_BYTES / (1024 * 1024)
+                                    _state.value = EngineState(
+                                        ready = false,
+                                        downloading = true,
+                                        needsDownload = true,
+                                        downloadedBytes = downloaded,
+                                        progressPercent = pct,
+                                        statusEn = "Downloading AI: " + mbDone + " / " + mbTotal + " MB (" + pct + "%)",
+                                        statusRu = "Загрузка ИИ: " + mbDone + " / " + mbTotal + " МБ (" + pct + "%)",
+                                    )
+                                }
+                            }
+                            output.flush()
+                        }
+                    }
+                }
+
+                if (part.length() != EXPECTED_BYTES) {
+                    throw IllegalStateException("Incomplete download: " + part.length() + " / " + EXPECTED_BYTES)
+                }
+
+                _state.value = EngineState(
+                    ready = false,
+                    downloading = true,
+                    needsDownload = true,
+                    downloadedBytes = EXPECTED_BYTES,
+                    progressPercent = 99,
+                    statusEn = "Verifying SHA-256...",
+                    statusRu = "Проверка SHA-256...",
+                )
+                val sha = computeSha256(part)
+                if (!sha.equals(MODEL_SHA256, ignoreCase = true)) {
+                    part.delete()
+                    throw IllegalStateException("Checksum mismatch")
+                }
+
+                if (out.exists()) out.delete()
+                check(part.renameTo(out)) { "Failed to finalize downloaded model" }
+                _state.value = EngineState(
+                    ready = true,
+                    downloading = false,
+                    needsDownload = false,
+                    downloadedBytes = EXPECTED_BYTES,
+                    progressPercent = 100,
+                    statusEn = "Offline AI ready",
+                    statusRu = "Оффлайн-ИИ готов",
+                )
+                true
+            } catch (e: CancellationException) {
+                val cur = if (part.isFile) part.length().coerceIn(0L, EXPECTED_BYTES) else 0L
+                val pct = ((cur * 100L) / EXPECTED_BYTES).toInt().coerceIn(0, 99)
+                _state.value = EngineState(
+                    ready = false,
+                    downloading = false,
+                    needsDownload = true,
+                    downloadedBytes = cur,
+                    progressPercent = pct,
+                    statusEn = "Download paused (" + pct + "%)",
+                    statusRu = "Загрузка приостановлена (" + pct + "%)",
+                )
+                if (!cancelDownloadFlag) throw e
+                false
+            } catch (e: Throwable) {
+                Log.w(TAG, "Offline AI model download failed", e)
+                val cur = if (part.isFile) part.length().coerceIn(0L, EXPECTED_BYTES) else 0L
+                val pct = ((cur * 100L) / EXPECTED_BYTES).toInt().coerceIn(0, 99)
+                _state.value = EngineState(
+                    ready = false,
+                    downloading = false,
+                    needsDownload = true,
+                    downloadedBytes = cur,
+                    progressPercent = pct,
+                    errorEn = "Download interrupted (" + (e.message ?: "network error") + "). Tap Retry to resume.",
+                    errorRu = "Ошибка загрузки (" + (e.message ?: "сеть") + "). Нажмите «Повторить» для докачки.",
+                    statusEn = "Download failed",
+                    statusRu = "Ошибка загрузки",
+                )
+                false
+            } finally {
+                runCatching { conn?.disconnect() }
+            }
+        }
+    }
+
+    private fun openFollowingRedirects(startUrl: String, rangeStart: Long): HttpURLConnection {
+        var urlStr = startUrl
+        repeat(8) {
+            val c = (URL(urlStr).openConnection() as HttpURLConnection).apply {
+                instanceFollowRedirects = false
+                connectTimeout = 20_000
+                readTimeout = 30_000
+                setRequestProperty("User-Agent", "TerhonZen/1.0.9")
+                if (rangeStart > 0L) {
+                    setRequestProperty("Range", "bytes=" + rangeStart + "-")
+                }
+            }
+            val code = c.responseCode
+            if (code in listOf(301, 302, 303, 307, 308)) {
+                val loc = c.getHeaderField("Location")
+                c.disconnect()
+                if (loc.isNullOrBlank()) throw IllegalStateException("Redirect without Location")
+                urlStr = URL(URL(urlStr), loc).toString()
+            } else {
+                return c
+            }
+        }
+        throw IllegalStateException("Too many redirects")
+    }
+
+    private suspend fun computeSha256(file: File): String {
+        val md = MessageDigest.getInstance("SHA-256")
+        file.inputStream().buffered(256 * 1024).use { input ->
+            val buf = ByteArray(256 * 1024)
+            while (true) {
+                currentCoroutineContext().ensureActive()
+                if (cancelDownloadFlag) throw CancellationException("Cancelled during verification")
+                val n = input.read(buf)
+                if (n < 0) break
+                md.update(buf, 0, n)
+            }
+        }
+        return md.digest().joinToString("") { "%02x".format(it.toInt() and 0xff) }
     }
 
     fun releaseEngine() {

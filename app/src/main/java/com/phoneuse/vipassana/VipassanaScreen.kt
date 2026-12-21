@@ -91,6 +91,9 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
     }
 
     var immersive by remember { mutableStateOf(false) }
+    val aiState by VipassanaOfflineAi.state.collectAsState()
+    var aiDownloadDismissed by remember { mutableStateOf(false) }
+    var lastAskedPrompt by remember { mutableStateOf<String?>(null) }
     var glassMenuOpen by remember { mutableStateOf(false) }
     var voiceOpen by remember { mutableStateOf(false) }
     var plusMenuOpen by remember { mutableStateOf(false) }
@@ -187,6 +190,7 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
     fun sendPrompt(rawText: String) {
         val q = rawText.trim()
         if (q.isBlank() || thinking) return
+        lastAskedPrompt = q
         input = ""
         immersive = false
         plusMenuOpen = false
@@ -517,6 +521,103 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                                         fontSize = 12.5.sp,
                                         modifier = Modifier.padding(start = 6.dp, top = 4.dp),
                                     )
+                                }
+                            }
+                            if (VipassanaOfflineAi.isLiteBuild && !aiState.ready && !aiDownloadDismissed && (aiState.needsDownload || aiState.downloading || aiState.errorEn != null)) {
+                                item(key = "offline_ai_download_card") {
+                                    Column(
+                                        Modifier
+                                            .fillMaxWidth()
+                                            .clip(RoundedCornerShape(20.dp))
+                                            .background(if (sceneOn || darkTheme) Color(0xCC181410) else Color(0xEEFFFFFF))
+                                            .border(0.8.dp, accent.copy(alpha = 0.45f), RoundedCornerShape(20.dp))
+                                            .padding(14.dp),
+                                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                                    ) {
+                                        Text(
+                                            if (ru) "Локальная ИИ-модель (521 МБ)" else "Offline AI Model (521 MB)",
+                                            color = ink,
+                                            fontSize = 14.sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                        )
+                                        Text(
+                                            if (aiState.downloading) {
+                                                if (ru) aiState.statusRu else aiState.statusEn
+                                            } else if (aiState.errorEn != null) {
+                                                if (ru) (aiState.errorRu ?: aiState.errorEn!!) else aiState.errorEn!!
+                                            } else {
+                                                if (ru) "Скачайте Qwen 2.5 один раз по Wi-Fi — далее нейросеть работает 100% оффлайн."
+                                                else "Download Qwen 2.5 once over Wi-Fi for full neural answers, 100% offline forever."
+                                            },
+                                            color = if (aiState.errorEn != null && !aiState.downloading) Color(0xFFFF8A80) else inkSub,
+                                            fontSize = 12.5.sp,
+                                            lineHeight = 18.sp,
+                                        )
+                                        if (aiState.downloading || aiState.downloadedBytes > 0L) {
+                                            Box(
+                                                Modifier
+                                                    .fillMaxWidth()
+                                                    .height(5.dp)
+                                                    .clip(RoundedCornerShape(3.dp))
+                                                    .background(ink.copy(alpha = 0.14f)),
+                                            ) {
+                                                Box(
+                                                    Modifier
+                                                        .fillMaxWidth((aiState.progressPercent.coerceIn(0, 100) / 100f))
+                                                        .fillMaxHeight()
+                                                        .clip(RoundedCornerShape(3.dp))
+                                                        .background(accent),
+                                                )
+                                            }
+                                        }
+                                        Row(
+                                            Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                        ) {
+                                            if (aiState.downloading) {
+                                                MiniGlassBtn(if (ru) "Отмена" else "Cancel", accent, ink) {
+                                                    VipassanaOfflineAi.cancelDownload()
+                                                }
+                                            } else {
+                                                MiniGlassBtn(
+                                                    if (aiState.errorEn != null || aiState.downloadedBytes > 0L) {
+                                                        if (ru) "Продолжить" else "Resume"
+                                                    } else {
+                                                        if (ru) "Скачать модель" else "Download AI"
+                                                    },
+                                                    accent,
+                                                    ink,
+                                                ) {
+                                                    scope.launch {
+                                                        val ok = VipassanaOfflineAi.downloadModel(context.applicationContext)
+                                                        val pending = lastAskedPrompt
+                                                        if (ok && !pending.isNullOrBlank() && !thinking) {
+                                                            thinking = true
+                                                            try {
+                                                                val turns = messages.dropLast(1).map { VipassanaOfflineAi.ChatTurn(it.user, it.text) }
+                                                                val reply = VipassanaOfflineAi.ask(context, pending, turns, "brain")
+                                                                val updated = messages + VipassanaMsg(System.nanoTime(), false, reply)
+                                                                messages = updated
+                                                                if (updated.isNotEmpty()) listState.animateScrollToItem(updated.lastIndex)
+                                                            } finally {
+                                                                thinking = false
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                                Text(
+                                                    if (ru) "Позже" else "Later",
+                                                    color = inkSub,
+                                                    fontSize = 12.5.sp,
+                                                    modifier = Modifier
+                                                        .clip(RoundedCornerShape(12.dp))
+                                                        .clickable { aiDownloadDismissed = true }
+                                                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                                                )
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }

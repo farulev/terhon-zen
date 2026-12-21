@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phoneuse.ui.chat.glass
 import com.phoneuse.ui.voice.OrganismSound
+import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 @Composable
@@ -44,6 +45,8 @@ fun VipassanaGlassMenu(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val aiState by VipassanaOfflineAi.state.collectAsState()
     val ru = com.phoneuse.i18n.Lang.tag == "ru"
     val currentScape = OrganismSound.scape(context)
     val soundOn = OrganismSound.enabled(context)
@@ -349,6 +352,82 @@ fun VipassanaGlassMenu(
                             }
                             .padding(horizontal = 12.dp, vertical = 6.dp),
                     )
+                }
+            }
+
+            if (VipassanaOfflineAi.isLiteBuild) {
+                HorizontalDivider(color = divider)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Text(
+                            when {
+                                aiState.ready -> if (ru) "Оффлайн-ИИ · Готов" else "Offline AI · Ready"
+                                aiState.downloading -> if (ru) aiState.statusRu else aiState.statusEn
+                                else -> if (ru) "Оффлайн-ИИ (521 МБ)" else "Offline AI (521 MB)"
+                            },
+                            color = if (aiState.ready) accent else ink,
+                            fontSize = 13.5.sp,
+                            fontWeight = FontWeight.Medium,
+                            modifier = Modifier.weight(1f),
+                        )
+                        if (!aiState.ready) {
+                            if (aiState.downloading) {
+                                Text(
+                                    if (ru) "Отмена" else "Cancel",
+                                    color = inkSub,
+                                    fontSize = 13.sp,
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .clickable { VipassanaOfflineAi.cancelDownload() }
+                                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                                )
+                            } else {
+                                Text(
+                                    if (aiState.downloadedBytes > 0L) (if (ru) "Докачать" else "Resume") else (if (ru) "Скачать" else "Download"),
+                                    color = accent,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .background(accent.copy(alpha = 0.14f))
+                                        .clickable {
+                                            scope.launch {
+                                                VipassanaOfflineAi.downloadModel(context.applicationContext)
+                                            }
+                                        }
+                                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                                )
+                            }
+                        }
+                    }
+                    if (aiState.downloading || (aiState.downloadedBytes > 0L && !aiState.ready)) {
+                        Box(
+                            Modifier
+                                .fillMaxWidth()
+                                .height(4.dp)
+                                .clip(RoundedCornerShape(2.dp))
+                                .background(ink.copy(alpha = 0.12f)),
+                        ) {
+                            Box(
+                                Modifier
+                                    .fillMaxWidth((aiState.progressPercent.coerceIn(0, 100) / 100f))
+                                    .fillMaxHeight()
+                                    .clip(RoundedCornerShape(2.dp))
+                                    .background(accent),
+                            )
+                        }
+                    }
+                    if (!aiState.downloading && aiState.errorEn != null) {
+                        Text(
+                            if (ru) (aiState.errorRu ?: aiState.errorEn!!) else aiState.errorEn!!,
+                            color = Color(0xFFFF8A80),
+                            fontSize = 11.5.sp,
+                        )
+                    }
                 }
             }
 

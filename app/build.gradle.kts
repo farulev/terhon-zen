@@ -43,6 +43,22 @@ android {
             enableV3Signing = true
         }
     }
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("full") {
+            isDefault = true
+            dimension = "distribution"
+            buildConfigField("boolean", "BUNDLED_OFFLINE_MODEL", "true")
+        }
+        create("lite") {
+            dimension = "distribution"
+            buildConfigField("boolean", "BUNDLED_OFFLINE_MODEL", "false")
+            ndk {
+                abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isDebuggable = false
@@ -83,6 +99,12 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+    }
+}
+
+androidComponents {
+    onVariants(selector().withFlavor("distribution" to "lite")) { variant ->
+        variant.androidResources.ignoreAssetsPatterns.addAll("*.task", "*.bin")
     }
 }
 
