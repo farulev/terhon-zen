@@ -83,7 +83,7 @@ jobs:
           RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
-        run: ./gradlew testDebugUnitTest lintRelease assembleRelease --console=plain
+        run: ./gradlew testLiteDebugUnitTest lintLiteRelease assembleLiteRelease --console=plain
 
       - name: Remove the signing key
         if: always()
@@ -91,7 +91,7 @@ jobs:
 
       - name: Check the signature and version
         run: |
-          apk=app/build/outputs/apk/release/app-release.apk
+          apk=app/build/outputs/apk/lite/release/app-lite-release.apk
           tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
           "$tools/apksigner" verify --print-certs "$apk" > "$RUNNER_TEMP/certs.txt" 2>&1
           cat "$RUNNER_TEMP/certs.txt"

@@ -29,14 +29,14 @@ jobs:
 
       # lintRelease catches checks that only fail in a release build; it needs no signing key.
       - name: Unit tests, lint and debug build
-        run: ./gradlew testDebugUnitTest lintDebug lintRelease assembleDebug --console=plain
+        run: ./gradlew testLiteDebugUnitTest lintLiteDebug lintLiteRelease assembleLiteDebug --console=plain
 
       - name: Upload unit test report
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: unit-test-report
-          path: app/build/reports/tests/testDebugUnitTest/
+          path: app/build/reports/tests/testLiteDebugUnitTest/
           if-no-files-found: ignore
 
       - name: Upload lint report
@@ -45,6 +45,6 @@ jobs:
         with:
           name: lint-report
           path: |
-            app/build/reports/lint-results-debug.html
-            app/build/reports/lint-results-release.html
+            app/build/reports/lint-results-liteDebug.html
+            app/build/reports/lint-results-liteRelease.html
           if-no-files-found: ignore
