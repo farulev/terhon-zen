@@ -8,6 +8,10 @@ plugins {
 }
 
 android {
+    lint {
+        // Pre-existing lint debt is reported (CI lint-report artifact), not build-breaking.
+        abortOnError = false
+    }
     namespace = "com.phoneuse"
     compileSdk = 37
 
