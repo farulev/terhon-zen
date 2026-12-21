@@ -1,0 +1,1 @@
+Source: https://github.com/MKtalk/AICallAgent commit 222a3c2. Unmodified CallReplyGate and CallPackagePolicy; UI view IDs adapted in Terhon SamsungTextCallSession. Apache-2.0.

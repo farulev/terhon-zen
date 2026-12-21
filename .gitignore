@@ -1,0 +1,11 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.jks
+*.keystore
+*.env
+*.apk
+*.idsig
+app/src/main/assets/models/*.task
+app/src/main/assets/whisper/*.bin
