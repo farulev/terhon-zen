@@ -13,7 +13,7 @@ android {
 
     defaultConfig {
         applicationId = "com.terhon.vipassana"
-        minSdk = 30
+        minSdk = 26
         targetSdk = 36
         testInstrumentationRunner = "com.phoneuse.voice.WhisperSmoke"
         versionCode = 10

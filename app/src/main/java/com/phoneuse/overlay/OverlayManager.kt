@@ -452,9 +452,16 @@ class OverlayManager(private val service: PhoneUseAccessibilityService) : Overla
         if (handoffId == null) return
         val v = dock ?: return
         val p = dockParams ?: return
-        val metrics = wm.currentWindowMetrics
-        val display = metrics.bounds
-        val insets = metrics.windowInsets.getInsetsIgnoringVisibility(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+        val display: android.graphics.Rect
+        val insets: android.graphics.Insets
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+            val metrics = wm.currentWindowMetrics
+            display = metrics.bounds
+            insets = metrics.windowInsets.getInsetsIgnoringVisibility(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+        } else {
+            display = run { val pt = android.graphics.Point(); @Suppress("DEPRECATION") (wm).defaultDisplay.getRealSize(pt); android.graphics.Rect(0, 0, pt.x, pt.y) }
+            insets = android.graphics.Insets.NONE
+        }
         val area = Bounds(
             display.left + insets.left, display.top + insets.top,
             display.right - insets.right, display.bottom - insets.bottom,

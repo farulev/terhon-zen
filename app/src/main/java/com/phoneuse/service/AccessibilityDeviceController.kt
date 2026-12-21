@@ -72,8 +72,10 @@ class AccessibilityDeviceController(
     private suspend fun <T> passThrough(starts: List<Pair<Int, Int>>, block: suspend () -> T): T =
         overlay.let { o -> if (o != null) o.passThrough(starts, block) else block() }
 
-    private fun displayBounds(s: PhoneUseAccessibilityService): Rect =
-        (s.getSystemService(Context.WINDOW_SERVICE) as WindowManager).currentWindowMetrics.bounds
+    private fun displayBounds(s: PhoneUseAccessibilityService): Rect {
+        val w = s.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+        return if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) w.currentWindowMetrics.bounds else run { val pt = android.graphics.Point(); @Suppress("DEPRECATION") (w).defaultDisplay.getRealSize(pt); android.graphics.Rect(0, 0, pt.x, pt.y) }
+    }
 
     /**
      * A screen read: when it started and finished (uptime ms) and what it saw ([snap] may be truncated); its
@@ -363,7 +365,13 @@ class AccessibilityDeviceController(
     }
 
     /** The screen and its system gesture strips, at least [EDGE_SIDE_DP] / [EDGE_TOP_DP] / [EDGE_BOTTOM_DP] wide. */
+    @android.annotation.SuppressLint("NewApi")
     private fun edges(s: PhoneUseAccessibilityService): EdgeGuard.Edges {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.R) {
+            val b = displayBounds(s)
+            val d = s.resources.displayMetrics.density
+            return EdgeGuard.Edges(b.width(), b.height(), (EDGE_SIDE_DP * d).toInt(), (EDGE_TOP_DP * d).toInt(), (EDGE_BOTTOM_DP * d).toInt())
+        }
         val metrics = (s.getSystemService(Context.WINDOW_SERVICE) as WindowManager).currentWindowMetrics
         val gestures = metrics.windowInsets.getInsets(WindowInsets.Type.systemGestures())
         val density = s.resources.displayMetrics.density
