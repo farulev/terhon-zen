@@ -1,0 +1,10 @@
+Terhon Zen is a minimalist meditation companion with a built-in Vipassana AI guide that runs 100% offline on your device.
+
+• 100% Offline AI Vipassana Guide — ask about Anapana breathing, body scan, anicca, equanimity, posture, or wandering mind. Runs locally on-device via MediaPipe Qwen 2.5 (bundled in the full APK or downloaded on demand with resumable HTTP Range + SHA-256 check in the ~66 MB Store-Lite edition). No account, nothing leaves your phone.
+• 50 Sounds & 51 Museum-Grade Dark Scenes — 35 free sounds + 15 Pro-exclusive stereo 44.1 kHz DSP tracks: nature ambiences, theta 6 Hz / alpha 10 Hz / gamma 40 Hz binaural beats, pink and brown noise, Tibetan singing bowls, 4-7-8 and box breathing paced by the living Organism emblem.
+• Vipassana Timer — 10 / 20 / 30 / 60-minute sessions with a gentle singing-bowl bell and silent mode.
+• Pure Immersive Design — tap anywhere to hide all UI, swipe to switch sounds, tap the Organism emblem to play/pause. Light & dark themes, voice chat.
+• Zero Ads, Zero Tracking — works on Android 8.0+ and HarmonyOS 2.0+.
+
+Created by cellist and composer Rodion Farulev (farulev.com / terhon.com).
+Open source: https://github.com/farulev/terhon-zen

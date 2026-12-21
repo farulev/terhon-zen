@@ -1,0 +1,5 @@
+v1.0.9:
+• Lowered minSdk to 26 (Android 8.0+ and HarmonyOS 2.0 tablets/phones).
+• Added ~66 MB Store-Lite build with one-tap resumable offline AI model download and SHA-256 verification.
+• Expanded library to 50 sounds (35 Free + 15 Pro stereo DSP tracks) and 51 museum-grade dark scenes.
+• Cleaner home screen and binaural headphones hint.
