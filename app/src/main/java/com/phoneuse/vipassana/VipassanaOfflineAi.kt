@@ -26,9 +26,9 @@ object VipassanaOfflineAi {
     private const val EXPECTED_BYTES = 546660344L
 
     enum class RamTier(val labelEn: String, val labelRu: String, val maxTokens: Int, val historyTurns: Int, val kbSnippets: Int) {
-        LITE("Lite (<4 GB RAM)", "Лайт (<4 ГБ ОЗУ)", 384, 1, 1),
-        BALANCED("Balanced (4-7 GB RAM)", "Баланс (4-7 ГБ ОЗУ)", 640, 2, 1),
-        FULL("Full (8+ GB RAM)", "Полный (8+ ГБ ОЗУ)", 1024, 4, 2),
+        LITE("Lite (<4 GB RAM)", "Лайт (<4 ГБ ОЗУ)", 512, 1, 1),
+        BALANCED("Balanced (4-7 GB RAM)", "Баланс (4-7 ГБ ОЗУ)", 896, 2, 1),
+        FULL("Full (8+ GB RAM)", "Полный (8+ ГБ ОЗУ)", 1280, 3, 2),
     }
 
     data class DeviceProfile(
@@ -184,22 +184,22 @@ object VipassanaOfflineAi {
         companionMode: String,
     ): String {
         val modeHint = when (companionMode) {
-            "organism" -> if (ru) "Фокус на телесных ощущениях, дыхании и мягком присутствии." else "Focus on somatic presence, natural breath, and calm awareness."
-            "swarm" -> if (ru) "Давай ясный, многогранный взгляд: практика, нейронаука и бережный совет." else "Offer a clear, multi-angle perspective: practice, neuroscience, and gentle advice."
-            else -> if (ru) "Ты спокойный, тёплый наставник по випассане и научной медитации." else "You are a calm, warm Vipassana and science-backed meditation guide."
+            "organism" -> if (ru) "Фокус на телесных ощущениях, естественном дыхании и спокойном присутствии." else "Focus on somatic presence, natural breath, and calm awareness."
+            "swarm" -> if (ru) "Давай ясный взгляд: практика випассаны, нейронаука и бережный совет." else "Offer a clear perspective: Vipassana practice, neuroscience, and gentle advice."
+            else -> if (ru) "Ты спокойный, точный наставник по випассане и научной медитации." else "You are a calm, accurate Vipassana and science-backed meditation guide."
         }
         val sys = buildString {
             if (ru) {
                 append("Ты — Terhon Zen, оффлайн-помощник по випассане и осознанной медитации. ")
                 append(modeHint)
-                append(" Отвечай на русском языке, коротко, ясно, тепло и без нравоучений (3-6 предложений).")
+                append(" Помни точно: Анапана — это наблюдение естественного дыхания у ноздрей и верхней губы; сканирование тела — последовательное наблюдение ощущений с макушки до кончиков пальцев ног с уравновешенностью (Упеккха) и осознанием непостоянства (Аничча). Отвечай на русском языке, коротко (3-5 пунктов или 3-5 предложений), всегда завершай последнюю фразу, без лишнего форматирования.")
             } else {
                 append("You are Terhon Zen, an offline Vipassana and mindfulness meditation companion. ")
                 append(modeHint)
-                append(" Respond in English, concisely, warmly, and without preachiness (3-6 sentences).")
+                append(" Keep facts accurate: Anapana is observing natural breath at the nostrils and upper lip (not the top of the head); Vipassana body scanning moves attention part by part from the crown of the head to the tips of the toes, observing sensations with equanimity (Upekkha) and impermanence (Anicca). Reply concisely in 3-5 short steps or sentences, and always finish your final sentence.")
             }
             if (kbHits.isNotEmpty()) {
-                append("\n\nReference knowledge:\n")
+                append("\n\nReference:\n")
                 for (k in kbHits) {
                     append("- ").append(if (ru) k.ru else k.en).append("\n")
                 }
@@ -209,19 +209,36 @@ object VipassanaOfflineAi {
             append("<|im_start|>system\n").append(sys).append("<|im_end|>\n")
             for (turn in recent) {
                 val role = if (turn.user) "user" else "assistant"
-                append("<|im_start|>").append(role).append("\n").append(turn.text.take(260)).append("<|im_end|>\n")
+                append("<|im_start|>").append(role).append("\n").append(turn.text.take(240)).append("<|im_end|>\n")
             }
-            append("<|im_start|>user\n").append(userMessage.take(600)).append("<|im_end|>\n")
+            append("<|im_start|>user\n").append(userMessage.take(500)).append("<|im_end|>\n")
             append("<|im_start|>assistant\n")
         }
     }
 
     private fun cleanResponse(raw: String): String {
-        return raw
+        var s = raw
             .replace("<|im_end|>", "")
             .replace("<|endoftext|>", "")
             .replace("<|im_start|>assistant", "")
+            .replace("\\n", "\n")
+            .replace("\\r", "")
+            .replace("\r", "")
             .trim()
+        // Strip any stray leading literal "n\" or "\n"
+        while (s.startsWith("\\n") || s.startsWith("n\\")) {
+            s = s.substring(2).trimStart()
+        }
+        // Collapse 3+ consecutive newlines
+        s = s.replace(Regex("\n{3,}"), "\n\n").trim()
+        // Trim mid-sentence cutoff if the model hit maxTokens without terminal punctuation
+        if (s.length > 80 && s.last() !in charArrayOf('.', '!', '?', ':', ')', '»', '"', '…')) {
+            val lastEnd = maxOf(s.lastIndexOf('.'), s.lastIndexOf('!'), s.lastIndexOf('?'))
+            if (lastEnd >= s.length * 0.45) {
+                s = s.substring(0, lastEnd + 1).trimEnd()
+            }
+        }
+        return s
     }
 
     private fun isRussian(text: String): Boolean {

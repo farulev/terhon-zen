@@ -51,7 +51,12 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
@@ -472,7 +477,7 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                                             )
                                             .padding(horizontal = 14.dp, vertical = 10.dp),
                                     ) {
-                                        Text(msg.text, color = ink, fontSize = 14.5.sp, lineHeight = 20.sp)
+                                        Text(if (msg.user) AnnotatedString(msg.text) else renderZenMarkdown(msg.text), color = ink, fontSize = 14.5.sp, lineHeight = 21.sp)
                                     }
                                 }
                             }
@@ -697,4 +702,56 @@ private fun loadSavedSessions(prefs: android.content.SharedPreferences): List<Pa
             }
         }
     }.getOrDefault(emptyList())
+}
+
+private fun renderZenMarkdown(raw: String): AnnotatedString {
+    val clean = raw.replace("\\n", "\n").trim()
+    return buildAnnotatedString {
+        val lines = clean.split("\n")
+        lines.forEachIndexed { lineIdx, origLine ->
+            var line = origLine
+            var isHeading = false
+            val headingMatch = Regex("^#{1,6}\\s+(.*)$").find(line)
+            if (headingMatch != null) {
+                isHeading = true
+                line = headingMatch.groupValues[1]
+            }
+            if (isHeading) {
+                withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                    append(line.replace("**", "").replace("*", ""))
+                }
+            } else {
+                var i = 0
+                while (i < line.length) {
+                    if (i + 1 < line.length && line[i] == '*' && line[i + 1] == '*') {
+                        val end = line.indexOf("**", i + 2)
+                        if (end > i + 2) {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                append(line.substring(i + 2, end))
+                            }
+                            i = end + 2
+                            continue
+                        } else {
+                            // Stray unclosed ** — skip it cleanly
+                            i += 2
+                            continue
+                        }
+                    }
+                    if (line[i] == '*' && (i + 1 < line.length && line[i + 1] != ' ')) {
+                        val end = line.indexOf('*', i + 1)
+                        if (end > i + 1) {
+                            withStyle(SpanStyle(fontStyle = FontStyle.Italic)) {
+                                append(line.substring(i + 1, end))
+                            }
+                            i = end + 1
+                            continue
+                        }
+                    }
+                    append(line[i])
+                    i++
+                }
+            }
+            if (lineIdx < lines.lastIndex) append("\n")
+        }
+    }
 }
