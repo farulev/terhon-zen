@@ -77,7 +77,17 @@ object SceneImages {
         R.drawable.scene_moon,          // 21: Delta 2 Hz (deep Milky Way over dark night lake)
         R.drawable.scene_desert_dusk,   // 22: 432 Hz Harmonic (golden sunset water reflection)
         R.drawable.scene_blossom,       // 23: 528 Hz Solfeggio (delicate cherry blossoms)
-        R.drawable.scene_sacred_om,     // 24: Sacred Om 136.1 Hz (golden dawn mountain peak)
+        R.drawable.scene_sacred_om,     // 24: Sacred Om 136.1 Hz (ESO Carina Nebula deep space)
+        R.drawable.scene_v8_crickets,   // 25: Night crickets (fireflies in night trees)
+        R.drawable.scene_v8_pine_wind,  // 26: Pine wind (moody dark pine canopy)
+        R.drawable.scene_v8_winter,     // 27: Winter silence (twilight foggy winter silhouette)
+        R.drawable.scene_v8_cave,       // 28: Deep cave (dark basalt sea cave)
+        R.drawable.scene_v8_gong,       // 29: Monastery gong (incense smoke on deep shadow)
+        R.drawable.scene_v8_anapana,    // 30: Anapana breath (serene twilight misty lake)
+        R.drawable.scene_v8_schumann,   // 31: Schumann 7.83 Hz (ISS Earth airglow horizon)
+        R.drawable.scene_v8_isochronic, // 32: Isochronic Theta 5.5 Hz (NASA Hubble Sombrero Galaxy)
+        R.drawable.scene_v8_174hz,      // 33: 174 Hz Grounding (dark volcanic basalt earth)
+        R.drawable.scene_v8_396hz,      // 34: 396 Hz Release (NASA Hubble Orion Nebula)
     )
 
     fun resFor(scapeIndex: Int, silent: Boolean): Int =

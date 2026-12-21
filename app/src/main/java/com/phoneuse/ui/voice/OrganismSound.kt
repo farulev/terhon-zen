@@ -122,14 +122,24 @@ object OrganismSound {
         Scape("Resonance", "432 Hz Harmonic", Category.SCIENCE_MEDITATION, noteEn = "Warm 432 Hz acoustic drone (no headphones)", noteRu = "Тёплый дрон 432 Гц (без наушников)"),
         Scape("Resonance", "528 Hz Solfeggio", Category.SCIENCE_MEDITATION, noteEn = "528 Hz harmonic resonance (no headphones)", noteRu = "Резонанс 528 Гц (без наушников)"),
         Scape("Resonance", "Sacred Om 136.1 Hz", Category.SCIENCE_MEDITATION, noteEn = "Warm tanpura Om drone (no headphones)", noteRu = "Тёплый дрон Ом 136.1 Гц (танпура)"),
+        Scape("Nature", "Night crickets", Category.NATURE, noteEn = "Gentle nocturnal cricket chorus", noteRu = "Тёплый ночной хор сверчков"),
+        Scape("Nature", "Pine wind", Category.NATURE, noteEn = "Soft wind through pine canopy", noteRu = "Мягкий ветер в кронах сосен"),
+        Scape("Nature", "Winter silence", Category.NATURE, noteEn = "Muffled winter snowfall hush", noteRu = "Приглушённая зимняя тишина"),
+        Scape("Nature", "Deep cave", Category.NATURE, noteEn = "Subterranean acoustic resonance", noteRu = "Глубокий резонанс пещеры"),
+        Scape("Meditation", "Monastery gong", Category.SCIENCE_MEDITATION, noteEn = "Deep bronze Vipassana gong", noteRu = "Глубокий бронзовый гонг випассаны"),
+        Scape("Breath", "Anapana breath", Category.SCIENCE_MEDITATION, noteEn = "Gentle nostril-breath acoustic pacer", noteRu = "Мягкий ритм дыхания Анапана"),
+        Scape("Binaural", "Schumann 7.83 Hz", Category.BINAURAL, binaural = true, noteEn = "Earth ELF resonance (headphones)", noteRu = "Резонанс Шумана 7.83 Гц (наушники)"),
+        Scape("Science", "Isochronic Theta 5.5 Hz", Category.BINAURAL, noteEn = "Deep theta pulse (no headphones)", noteRu = "Изохронная тета 5.5 Гц (без наушников)"),
+        Scape("Resonance", "174 Hz Grounding", Category.SCIENCE_MEDITATION, noteEn = "Low body-scan grounding drone", noteRu = "Заземление 174 Гц для скана тела"),
+        Scape("Resonance", "396 Hz Release", Category.SCIENCE_MEDITATION, noteEn = "Warm tension-release harmonic drone", noteRu = "Освобождение 396 Гц (тёплый дрон)"),
     )
     val SCAPES = SOUNDS.map { it.name }
     const val DSP_FIRST = 13
 
     val STRIP = listOf(
-        21, 13, 14, 15,
-        22, 23, 24, 18, 19, 20, 16, 17,
-        1, 2, 3, 8, 10, 11, 9, 7, 6, 4, 5, 12, 0,
+        21, 13, 31, 32, 14, 15,
+        29, 30, 18, 24, 33, 34, 22, 23, 19, 20, 16, 17, 1, 2, 4, 12,
+        3, 8, 10, 11, 9, 7, 6, 5, 25, 26, 27, 28, 0,
     )
 
     fun indicesForCategory(cat: Category): List<Int> =
@@ -175,6 +185,16 @@ object OrganismSound {
         "432 Hz Harmonic" -> "Гармония 432 Гц"
         "528 Hz Solfeggio" -> "Сольфеджио 528 Гц"
         "Sacred Om 136.1 Hz" -> "Ом 136.1 Гц"
+        "Night crickets" -> "Ночные сверчки"
+        "Pine wind" -> "Ветер в соснах"
+        "Winter silence" -> "Зимняя тишина"
+        "Deep cave" -> "Глубокая пещера"
+        "Monastery gong" -> "Монастырский гонг"
+        "Anapana breath" -> "Дыхание Анапана"
+        "Schumann 7.83 Hz" -> "Шуман 7.83 Гц"
+        "Isochronic Theta 5.5 Hz" -> "Изохронная тета 5.5 Гц"
+        "174 Hz Grounding" -> "Заземление 174 Гц"
+        "396 Hz Release" -> "Освобождение 396 Гц"
         else -> s
     }
 

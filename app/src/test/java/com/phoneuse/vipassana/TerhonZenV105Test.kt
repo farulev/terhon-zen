@@ -34,14 +34,14 @@ class TerhonZenV105Test {
 
     @Test
     fun scientificSounds_allPresentAndMapped() {
-        assertEquals(25, OrganismSound.SOUNDS.size)
-        assertEquals(12, ScienceAudioEngine.Mode.entries.size)
+        assertEquals(35, OrganismSound.SOUNDS.size)
+        assertEquals(22, ScienceAudioEngine.Mode.entries.size)
     }
 
     @Test
     fun photos_strictOneToOneUniquePerSoundAndSilent() {
         assertEquals("Every sound must have its own dedicated photo", OrganismSound.SOUNDS.size, SceneImages.SOUND_PHOTOS.size)
         val allRes = SceneImages.SOUND_PHOTOS.toList() + SceneImages.SILENT_PHOTO
-        assertEquals("All 26 photos (25 sounds + Silent) must be 100% unique with ZERO repeats", 26, allRes.toSet().size)
+        assertEquals("All 36 photos (35 sounds + Silent) must be 100% unique with ZERO repeats", 36, allRes.toSet().size)
     }
 }

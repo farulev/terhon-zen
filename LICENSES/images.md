@@ -56,3 +56,26 @@ night sky. The organism uses an aurora for its glowing, organic look.
 ## Curated 1-to-1 replacements in v1.0.6
 - `scene_tibetan_bowl.webp` — File:Amitabha Buddha - Gyalwa Gyamtso statue, on shrine holding begging bowl with wish fulfulling crystal, mica finish, light floral silk fabric background, Greenwood district, Seattle, Washington, USA - Flickr - Wonderlane.jpg (CC BY 2.0) — https://commons.wikimedia.org/wiki/File:Amitabha_Buddha_-_Gyalwa_Gyamtso_statue,_on_shrine_holding_begging_bowl_with_wish_fulfulling_crystal,_mica_finish,_light_floral_silk_fabric_background,_Greenwood_district,_Seattle,_Washington,_USA_-_Flickr_-_Wonderlane.jpg
 - `scene_sacred_om.webp` — File:Batok, view from Bromo volcano, Java, Indonesia, 20220820 0539 9409.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Batok,_view_from_Bromo_volcano,_Java,_Indonesia,_20220820_0539_9409.jpg
+
+## Curated dark/moody replacements & 10 new scenes in v1.0.8
+- `scene_bell.webp` — File:Candle flame.jpg (CC/PD) — https://commons.wikimedia.org/wiki/File:Candle_flame.jpg
+- `scene_cafe.webp` — File:Crema (35790706).jpeg (CC BY 3.0) — https://commons.wikimedia.org/wiki/File:Crema_(35790706).jpeg
+- `scene_sunset_sea.webp` — File:Andromeda Galaxy 560mm FL.jpg (CC/PD) — https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_560mm_FL.jpg
+- `scene_sand_zen.webp` — File:(Photograph of a zen garden at Tofukuji Temple, Japan) - DPLA - 72af5e7537037e6252901188f775ad1c.jpg (CC BY 4.0) — https://commons.wikimedia.org/wiki/File:(Photograph_of_a_zen_garden_at_Tofukuji_Temple,_Japan)_-_DPLA_-_72af5e7537037e6252901188f775ad1c.jpg
+- `scene_waterfall.webp` — File:SvartifossSummer.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:SvartifossSummer.jpg
+- `scene_tibetan_bowl.webp` — File:Singing Bowl from Nepal.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Singing_Bowl_from_Nepal.jpg
+- `scene_pagoda.webp` — File:Dark Cloud Sunset WTR-CL-10.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Dark_Cloud_Sunset_WTR-CL-10.jpg
+- `scene_glacier.webp` — File:Misty ridge - geograph.org.uk - 2017970.jpg (CC BY-SA 2.0) — https://commons.wikimedia.org/wiki/File:Misty_ridge_-_geograph.org.uk_-_2017970.jpg
+- `scene_desert_dusk.webp` — File:Twilight at Sea.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Twilight_at_Sea.jpg
+- `scene_blossom.webp` — File:Moss forest Mt Tapulao.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Moss_forest_Mt_Tapulao.jpg
+- `scene_sacred_om.webp` — File:ESO - The Carina Nebula (by).jpg (CC BY 4.0) — https://commons.wikimedia.org/wiki/File:ESO_-_The_Carina_Nebula_(by).jpg
+- `scene_v8_crickets.webp` — File:Fireflies (Pteroptyx mcdermotti) Bohol.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Fireflies_(Pteroptyx_mcdermotti)_Bohol.jpg
+- `scene_v8_pine_wind.webp` — File:Wasson Lake, Devil's Staircase Wilderness (49229526146).jpg (Public domain) — https://commons.wikimedia.org/wiki/File:Wasson_Lake,_Devil%27s_Staircase_Wilderness_(49229526146).jpg
+- `scene_v8_winter.webp` — File:Hornisgrinde-Winter-190-Nebelsee-2009-gje.jpg (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Hornisgrinde-Winter-190-Nebelsee-2009-gje.jpg
+- `scene_v8_cave.webp` — File:Rockfall inside a sea cave on Ilha do Cabo Frio, Arraial do Cabo, Brazil.jpg (CC0) — https://commons.wikimedia.org/wiki/File:Rockfall_inside_a_sea_cave_on_Ilha_do_Cabo_Frio,_Arraial_do_Cabo,_Brazil.jpg
+- `scene_v8_gong.webp` — File:Colored smoke (2558138190).jpg (CC BY-SA 2.0) — https://commons.wikimedia.org/wiki/File:Colored_smoke_(2558138190).jpg
+- `scene_v8_anapana.webp` — File:Foggy Sweden (110514601).jpeg (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Foggy_Sweden_(110514601).jpeg
+- `scene_v8_schumann.webp` — File:A red-yellow airglow blankets Earth as the last rays of an orbital sunset illuminate the atmosphere (iss073e0982783).jpg (Public domain) — https://commons.wikimedia.org/wiki/File:A_red-yellow_airglow_blankets_Earth_as_the_last_rays_of_an_orbital_sunset_illuminate_the_atmosphere_(iss073e0982783).jpg
+- `scene_v8_isochronic.webp` — File:M104 ngc4594 sombrero galaxy hi-res.jpg (Public domain) — https://commons.wikimedia.org/wiki/File:M104_ngc4594_sombrero_galaxy_hi-res.jpg
+- `scene_v8_174hz.webp` — File:Lava wildfire at hawaii.jpg (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:Lava_wildfire_at_hawaii.jpg
+- `scene_v8_396hz.webp` — File:Hubble Looks at Orion Nebula (NASA) (463242020).jpg (Public domain) — https://commons.wikimedia.org/wiki/File:Hubble_Looks_at_Orion_Nebula_(NASA)_(463242020).jpg
