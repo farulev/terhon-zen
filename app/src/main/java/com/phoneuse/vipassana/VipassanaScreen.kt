@@ -21,17 +21,21 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -56,17 +60,17 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.phoneuse.app.AppGraph
 import com.phoneuse.app.ThemeMode
-import com.phoneuse.ui.chat.LocalScene
 import com.phoneuse.ui.chat.SceneHost
+import com.phoneuse.ui.chat.SceneImages
 import com.phoneuse.ui.chat.TerhonNavIcon
 import com.phoneuse.ui.chat.glass
 import com.phoneuse.ui.theme.PuIcons
@@ -89,15 +93,21 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
     val ru = com.phoneuse.i18n.Lang.tag == "ru"
     val prefs = remember(context) { context.getSharedPreferences("terhon_vipassana_prefs", Context.MODE_PRIVATE) }
 
-    // Kick off background unpacking of bundled Qwen2.5-0.5B .task model on first launch
-    LaunchedEffect(Unit) { VipassanaOfflineAi.ensureReady(context.applicationContext) }
+    LaunchedEffect(Unit) {
+        TerhonProManager.ensureLoaded(context.applicationContext)
+        OrganismSound.volume(context.applicationContext)
+        VipassanaOfflineAi.ensureReady(context.applicationContext)
+    }
 
     var immersive by remember { mutableStateOf(false) }
     var glassMenuOpen by remember { mutableStateOf(false) }
+    var timerDialogOpen by remember { mutableStateOf(false) }
     var voiceOpen by remember { mutableStateOf(false) }
     var plusMenuOpen by remember { mutableStateOf(false) }
     var companionMode by remember { mutableStateOf(prefs.getString("companion_mode", "brain") ?: "brain") }
     var historyEnabled by remember { mutableStateOf(prefs.getBoolean("history_enabled", false)) }
+    var bellEnabled by remember { mutableStateOf(prefs.getBoolean("timer_bell_enabled", true)) }
+    var customTimerMin by remember { mutableIntStateOf(15) }
 
     // Chat state
     var messages by remember { mutableStateOf<List<VipassanaMsg>>(emptyList()) }
@@ -105,21 +115,39 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
     var thinking by remember { mutableStateOf(false) }
     val listState = rememberLazyListState()
 
-    // Optional Pro History sessions (only stored when historyEnabled == true)
     var savedSessions by remember { mutableStateOf<List<Pair<String, List<VipassanaMsg>>>>(loadSavedSessions(prefs)) }
 
-    // Meditation timer state
+    // Meditation timer state (works with ANY sound AND in No Sound mode!)
     var timerTotalMin by remember { mutableIntStateOf(0) }
     var timerRemainingSec by remember { mutableIntStateOf(0) }
+
+    fun applyTimer(mins: Int) {
+        timerTotalMin = mins
+        timerRemainingSec = mins * 60
+        if (mins > 0 && bellEnabled) {
+            ScienceAudioEngine.playIntervalBell()
+        }
+    }
+
     LaunchedEffect(timerTotalMin, timerRemainingSec) {
         if (timerTotalMin > 0 && timerRemainingSec > 0) {
             delay(1000)
             timerRemainingSec -= 1
             if (timerRemainingSec == 0) {
-                ScienceAudioEngine.playIntervalBell()
-                OrganismSound.setEnabled(context, false)
+                OrganismSound.fadeOutAndDisable(context) {
+                    if (bellEnabled) ScienceAudioEngine.playIntervalBell()
+                }
                 timerTotalMin = 0
             }
+        }
+    }
+
+    // Pro activation banner auto-dismiss
+    val proBanner = TerhonProManager.activationBanner.value
+    LaunchedEffect(proBanner) {
+        if (proBanner != null) {
+            delay(4000)
+            TerhonProManager.clearBanner()
         }
     }
 
@@ -169,7 +197,7 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                 dictating = false
                 OrganismSound.recording.value = false
                 val spoken = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.trim().orEmpty()
-                if (spoken.isNotBlank()) input = if (input.isBlank()) spoken else "$input $spoken"
+                if (spoken.isNotBlank()) input = if (input.isBlank()) spoken else input + " " + spoken
             }
             override fun onPartialResults(partialResults: Bundle?) {}
             override fun onEvent(eventType: Int, params: Bundle?) {}
@@ -217,18 +245,17 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
     }
 
     val sceneOn = OrganismSound.scene(context)
-    val soundPlaying = OrganismSound.enabled(context)
+    val soundPlaying = OrganismSound.enabled(context) && !OrganismSound.silentMode(context)
+    val silentOn = OrganismSound.silentMode(context)
     val currentScape = OrganismSound.scape(context)
     val accent = Color(0xFFF69915)
 
     SceneHost(on = sceneOn, modifier = Modifier.fillMaxSize()) {
-        val c = pu
         val bg = if (sceneOn) Color.Transparent else if (darkTheme) Color(0xFF000000) else Color(0xFFF7F4EF)
         val ink = if (sceneOn || darkTheme) Color.White else Color(0xFF1A1612)
         val inkSub = if (sceneOn || darkTheme) Color(0xFFBBA894) else Color(0xFF6B5E50)
         val hThresh = with(LocalDensity.current) { 64.dp.toPx() }
         val vThresh = with(LocalDensity.current) { 80.dp.toPx() }
-        val tapSlop = with(LocalDensity.current) { 18.dp.toPx() }
 
         Box(
             Modifier
@@ -237,31 +264,31 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                 .statusBarsPadding()
                 .navigationBarsPadding()
                 .imePadding()
-                .pointerInput(messages.isEmpty(), sceneOn, glassMenuOpen) {
-                    if (messages.isNotEmpty()) return@pointerInput
+                .pointerInput(messages.isEmpty(), sceneOn, glassMenuOpen, timerDialogOpen) {
+                    if (messages.isNotEmpty() || timerDialogOpen) return@pointerInput
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
                         var dx = 0f
                         var dy = 0f
-                        var maxMove = 0f
                         while (true) {
                             val ev = awaitPointerEvent(PointerEventPass.Initial)
                             val ch = ev.changes.firstOrNull { it.id == down.id } ?: break
                             dx = ch.position.x - down.position.x
                             dy = ch.position.y - down.position.y
-                            maxMove = maxOf(maxMove, abs(dx), abs(dy))
                             if (!ch.pressed) break
                         }
                         when {
-                            // Swipe left / right: switch soundscape & visual (works in normal AND immersive mode!)
+                            // Swipe left / right: switch soundscape & advance to next unique photo (zero repeats!)
                             abs(dx) > hThresh && abs(dx) > abs(dy) * 1.35f -> {
                                 val next = OrganismSound.stripStep(OrganismSound.scape(context), dx < 0)
+                                OrganismSound.setSilentMode(context, false)
                                 OrganismSound.setScape(context, next)
                                 if (!OrganismSound.enabled(context)) OrganismSound.setEnabled(context, true)
+                                SceneImages.nextUniquePhoto()
                                 toastText = Triple(OrganismSound.header(next), OrganismSound.soundName(next), OrganismSound.note(next))
                                 toastTick++
                             }
-                            // Swipe up: first turns ON scene backdrop (v121), second swipe up opens Glass Menu!
+                            // Swipe up: first turns ON scene backdrop, second swipe up opens Glass Menu
                             dy < -vThresh && abs(dy) > abs(dx) * 1.4f -> {
                                 if (!OrganismSound.scene(context)) {
                                     OrganismSound.setScene(context, true)
@@ -273,7 +300,7 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                                     glassMenuOpen = true
                                 }
                             }
-                            // Swipe down: turns OFF scene backdrop back to pure dark/light
+                            // Swipe down: closes Glass Menu or turns OFF scene backdrop
                             dy > vThresh && abs(dy) > abs(dx) * 1.4f -> {
                                 if (glassMenuOpen) {
                                     glassMenuOpen = false
@@ -288,7 +315,7 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                     }
                 },
         ) {
-            // Tap on open screen toggles Immersive Mode (hides all glass UI overlays)
+            // Tap on open screen toggles Immersive Mode
             if (messages.isEmpty()) {
                 Box(
                     Modifier
@@ -304,7 +331,7 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
             }
 
             Column(Modifier.fillMaxSize()) {
-                // ULTRA-CLEAN TOP BAR: ONLY the top-right voice waveform icon (and back arrow only when in chat)
+                // TOP BAR
                 AnimatedVisibility(visible = !immersive, enter = fadeIn(), exit = fadeOut()) {
                     Row(
                         Modifier
@@ -323,6 +350,16 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                             ) {
                                 Text(if (ru) "← Медитация" else "← Meditate", color = ink, fontSize = 13.sp)
                             }
+                        } else if (TerhonProManager.isPro.value) {
+                            Box(
+                                Modifier
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(accent.copy(alpha = 0.2f))
+                                    .border(0.7.dp, accent.copy(alpha = 0.7f), RoundedCornerShape(14.dp))
+                                    .padding(horizontal = 9.dp, vertical = 4.dp),
+                            ) {
+                                Text("PRO", color = accent, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
+                            }
                         }
                         Spacer(Modifier.weight(1f))
                         TerhonNavIcon("voice", if (ru) "Голосовой чат" else "Voice chat") {
@@ -332,7 +369,25 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                     }
                 }
 
-                // CENTER AREA: either Immersive Golden Organism Canvas OR Clean Offline Chat Stream
+                // Pro Activation Confirmation Banner
+                AnimatedVisibility(visible = proBanner != null, enter = fadeIn(), exit = fadeOut()) {
+                    proBanner?.let { bannerMsg ->
+                        Box(
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 18.dp, vertical = 4.dp)
+                                .clip(RoundedCornerShape(18.dp))
+                                .background(accent.copy(alpha = 0.24f))
+                                .border(1.dp, accent, RoundedCornerShape(18.dp))
+                                .padding(horizontal = 14.dp, vertical = 9.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(bannerMsg, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                }
+
+                // CENTER AREA
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     if (messages.isEmpty()) {
                         val pulse = rememberInfiniteTransition(label = "orgPulse")
@@ -350,7 +405,7 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(14.dp),
                         ) {
-                            // Central Golden Organism Emblem = Play / Pause control!
+                            // Central Golden Organism Emblem = Play / Pause control
                             Box(
                                 Modifier
                                     .size(152.dp)
@@ -372,89 +427,105 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                                     },
                                 contentAlignment = Alignment.Center,
                             ) {
-                                // Subtle Vipassana timer ring when timer is active
                                 if (timerTotalMin > 0 && timerRemainingSec > 0) {
-                                    val frac = timerRemainingSec.toFloat() / (timerTotalMin * 60f)
+                                    val progress = timerRemainingSec.toFloat() / (timerTotalMin * 60f)
                                     Canvas(Modifier.fillMaxSize()) {
                                         drawArc(
-                                            color = accent.copy(alpha = 0.18f),
+                                            color = accent.copy(alpha = 0.55f),
                                             startAngle = -90f,
-                                            sweepAngle = 360f,
+                                            sweepAngle = 360f * progress,
                                             useCenter = false,
-                                            style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round),
-                                        )
-                                        drawArc(
-                                            color = accent.copy(alpha = 0.75f),
-                                            startAngle = -90f,
-                                            sweepAngle = 360f * frac,
-                                            useCenter = false,
-                                            style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round),
+                                            style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round),
                                         )
                                     }
                                 }
+                                HeartbeatLogo(phase = if (soundPlaying) "thinking" else "idle", modifier = Modifier.size(120.dp))
 
-                                HeartbeatLogo(
-                                    if (soundPlaying) "Idle" else "Unavailable",
-                                    modifier = Modifier.size(126.dp),
-                                )
-
-                                                            }
-
-                            // Breathing pacer phase cue (when 4-7-8 or Box Breathing is playing)
-                            if (isBreathPacer && ScienceAudioEngine.breathPhaseLabel.value.isNotBlank()) {
-                                Text(
-                                    ScienceAudioEngine.breathPhaseLabel.value,
-                                    color = Color(0xFFFFD89B).copy(alpha = 0.85f),
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    letterSpacing = 1.sp,
-                                )
+                                androidx.compose.animation.AnimatedVisibility(visible = showPlayPauseCue, enter = fadeIn(), exit = fadeOut()) {
+                                    Box(
+                                        Modifier
+                                            .size(48.dp)
+                                            .clip(CircleShape)
+                                            .background(Color(0x99000000)),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Canvas(Modifier.size(20.dp)) {
+                                            if (soundPlaying) {
+                                                val barW = size.width * 0.24f
+                                                drawRoundRect(Color.White, Offset(size.width * 0.18f, 0f), Size(barW, size.height), CornerRadius(4f))
+                                                drawRoundRect(Color.White, Offset(size.width * 0.58f, 0f), Size(barW, size.height), CornerRadius(4f))
+                                            } else {
+                                                val p = Path().apply {
+                                                    moveTo(size.width * 0.22f, 0f)
+                                                    lineTo(size.width * 0.90f, size.height * 0.5f)
+                                                    lineTo(size.width * 0.22f, size.height)
+                                                    close()
+                                                }
+                                                drawPath(p, Color.White)
+                                            }
+                                        }
+                                    }
+                                }
                             }
 
-                            // Active timer countdown (subtle)
-                            if (timerTotalMin > 0 && timerRemainingSec > 0) {
+                            // Subtle Breath Pacer phase OR live Meditation Timer countdown
+                            if (isBreathPacer && ScienceAudioEngine.breathPhaseLabel.value.isNotEmpty()) {
+                                Text(
+                                    ScienceAudioEngine.breathPhaseLabel.value,
+                                    color = ink,
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    modifier = Modifier.alpha(0.92f),
+                                )
+                            } else if (timerTotalMin > 0 && timerRemainingSec > 0) {
                                 val mm = timerRemainingSec / 60
                                 val ss = timerRemainingSec % 60
                                 Text(
-                                    String.format("%02d:%02d", mm, ss),
-                                    color = inkSub.copy(alpha = 0.78f),
+                                    String.format("%02d:%02d", mm, ss) + (if (silentOn) (if (ru) " · Тишина" else " · Silent") else ""),
+                                    color = accent,
+                                    fontSize = 16.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.clickable { timerDialogOpen = true },
+                                )
+                            } else if (silentOn) {
+                                Text(
+                                    if (ru) "Режим без звука" else "No Sound mode",
+                                    color = inkSub,
                                     fontSize = 13.sp,
-                                    letterSpacing = 1.5.sp,
                                 )
                             }
                         }
 
-                        // Soundscape switch toast banner (clean glass pill at bottom of canvas)
+                        // Temporary 2s Soundscape Toast Banner on swipe / play
                         androidx.compose.animation.AnimatedVisibility(
                             visible = toastText != null,
-                            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 14.dp),
                             enter = fadeIn(),
                             exit = fadeOut(),
+                            modifier = Modifier.align(Alignment.TopCenter).padding(top = 12.dp),
                         ) {
-                            val t = toastText
-                            if (t != null) {
+                            toastText?.let { (hdr, title, note) ->
                                 Column(
                                     Modifier
                                         .clip(RoundedCornerShape(22.dp))
                                         .glass(RoundedCornerShape(22.dp))
-                                        .background(Color(if (LocalScene.current != null) 0x662A1405 else 0xDD1A1108))
-                                        .padding(horizontal = 22.dp, vertical = 12.dp),
+                                        .background(Color(0x9912100E))
+                                        .padding(horizontal = 18.dp, vertical = 10.dp),
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                 ) {
-                                    Text(t.first.uppercase(), color = accent, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.8.sp)
-                                    Text(t.second, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
-                                    if (t.third.isNotBlank()) {
-                                        Text(t.third, color = Color(0xFFD0C0AE), fontSize = 11.5.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 3.dp))
+                                    Text(hdr.uppercase(), color = accent, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp)
+                                    Text(title, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                                    if (note.isNotEmpty()) {
+                                        Text(note, color = Color(0xFFD8CFC4), fontSize = 11.5.sp, textAlign = TextAlign.Center)
                                     }
                                 }
                             }
                         }
                     } else {
-                        // Clean Offline Vipassana AI Chat Stream
+                        // Offline Chat Stream
                         LazyColumn(
                             state = listState,
-                            modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp),
-                            contentPadding = PaddingValues(vertical = 8.dp),
+                            modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
+                            contentPadding = PaddingValues(top = 8.dp, bottom = 14.dp),
                             verticalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
                             items(messages, key = { it.id }) { msg ->
@@ -495,13 +566,73 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                     }
                 }
 
-                // BOTTOM COMPOSER AREA (fades out completely in Immersive Mode)
+                // BOTTOM CONTROLS (Quick Meditation Bar + Composer; hides cleanly in Immersive Mode)
                 AnimatedVisibility(visible = !immersive, enter = fadeIn(), exit = fadeOut()) {
                     Column(
                         Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        // Compact "+" popup: Generate image (optional FAL AI) + Glass Menu + Vipassana Quick-Start
+                        // First-class Quick Meditation Controls right on the main screen: No Sound | Timer | Next Photo | Menu
+                        if (messages.isEmpty()) {
+                            Row(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                QuickPill(
+                                    label = if (silentOn) (if (ru) "Без звука ✓" else "No Sound ✓") else (if (ru) "Без звука" else "No Sound"),
+                                    active = silentOn,
+                                    accent = accent,
+                                    ink = ink,
+                                ) {
+                                    val nextSilent = !silentOn
+                                    OrganismSound.setSilentMode(context, nextSilent)
+                                    toastText = Triple(
+                                        OrganismSound.loc2("Silent meditation"),
+                                        if (nextSilent) OrganismSound.loc2("No Sound") else OrganismSound.soundName(currentScape),
+                                        if (nextSilent) (if (ru) "Тишина активна" else "Complete silence active") else "",
+                                    )
+                                    toastTick++
+                                }
+
+                                val timerLabel = if (timerTotalMin > 0 && timerRemainingSec > 0) {
+                                    String.format("%02d:%02d", timerRemainingSec / 60, timerRemainingSec % 60)
+                                } else {
+                                    if (ru) "Таймер" else "Timer"
+                                }
+                                QuickPill(
+                                    label = timerLabel,
+                                    active = timerTotalMin > 0 && timerRemainingSec > 0,
+                                    accent = accent,
+                                    ink = ink,
+                                ) {
+                                    timerDialogOpen = true
+                                }
+
+                                QuickPill(
+                                    label = if (ru) "Фото" else "Photo",
+                                    active = false,
+                                    accent = accent,
+                                    ink = ink,
+                                ) {
+                                    OrganismSound.setScene(context, true)
+                                    SceneImages.nextUniquePhoto()
+                                }
+
+                                QuickPill(
+                                    label = if (ru) "Звуки и меню" else "Sounds & Menu",
+                                    active = false,
+                                    accent = accent,
+                                    ink = ink,
+                                ) {
+                                    glassMenuOpen = true
+                                }
+                            }
+                        }
+
+                        // Compact "+" popup
                         AnimatedVisibility(visible = plusMenuOpen, enter = fadeIn(), exit = fadeOut()) {
                             Row(
                                 Modifier
@@ -520,15 +651,14 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                                 MiniGlassBtn(if (ru) "Випассана" else "Vipassana", accent, ink) {
                                     sendPrompt(if (ru) "Проведи короткую сессию випассаны: анапана и сканирование тела." else "Guide me through a brief Vipassana session: Anapana and body scan.")
                                 }
-                                MiniGlassBtn(if (ru) "Изображение" else "Generate image", accent, ink) {
+                                MiniGlassBtn(if (ru) "Таймер" else "Timer", accent, ink) {
                                     plusMenuOpen = false
-                                    input = if (ru) "Создай спокойный образ для медитации: " else "Generate calm meditation image: "
-                                    Toast.makeText(context, if (ru) "Генерация изображений (FAL AI) требует интернет; чат работает оффлайн" else "Image generation (FAL AI) uses online API; chat stays 100% offline", Toast.LENGTH_SHORT).show()
+                                    timerDialogOpen = true
                                 }
                             }
                         }
 
-                        // Clean bottom input pill: + | Ask anything | Mic | Send
+                        // Clean bottom input pill
                         Row(
                             Modifier
                                 .fillMaxWidth()
@@ -597,6 +727,102 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                 }
             }
 
+            // Dedicated Meditation Timer Dialog reachable directly from main screen
+            if (timerDialogOpen) {
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .background(Color(0xA6000000))
+                        .clickable { timerDialogOpen = false },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Column(
+                        Modifier
+                            .fillMaxWidth(0.9f)
+                            .clip(RoundedCornerShape(26.dp))
+                            .glass(RoundedCornerShape(26.dp))
+                            .background(if (darkTheme) Color(0xF012100E) else Color(0xF5F7F4EF))
+                            .border(0.9.dp, accent.copy(alpha = 0.45f), RoundedCornerShape(26.dp))
+                            .clickable(enabled = false) {}
+                            .padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(14.dp),
+                    ) {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                if (ru) "Таймер медитации" else "Meditation Timer",
+                                color = ink,
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.weight(1f),
+                            )
+                            if (timerTotalMin > 0 && timerRemainingSec > 0) {
+                                Text(
+                                    String.format("%02d:%02d", timerRemainingSec / 60, timerRemainingSec % 60),
+                                    color = accent,
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
+                        }
+                        // Presets: 5m, 10m, 15m, 20m, 30m, 45m, 60m, ∞
+                        val row1 = listOf(5 to "5m", 10 to "10m", 15 to "15m", 20 to "20m")
+                        val row2 = listOf(30 to "30m", 45 to "45m", 60 to "60m", 0 to "∞")
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            row1.forEach { (m, lbl) ->
+                                QuickPill(lbl, timerTotalMin == m, accent, ink, Modifier.weight(1f)) {
+                                    applyTimer(m)
+                                    timerDialogOpen = false
+                                }
+                            }
+                        }
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            row2.forEach { (m, lbl) ->
+                                QuickPill(lbl, timerTotalMin == m, accent, ink, Modifier.weight(1f)) {
+                                    applyTimer(m)
+                                    timerDialogOpen = false
+                                }
+                            }
+                        }
+                        // Custom minutes stepper
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Text(if (ru) "Своё время:" else "Custom:", color = inkSub, fontSize = 13.sp)
+                            QuickPill("−1", false, accent, ink) { customTimerMin = (customTimerMin - 1).coerceAtLeast(1) }
+                            Text(
+                                customTimerMin.toString() + (if (ru) " мин" else " min"),
+                                color = ink,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                            QuickPill("+1", false, accent, ink) { customTimerMin = (customTimerMin + 1).coerceAtMost(180) }
+                            Spacer(Modifier.weight(1f))
+                            QuickPill(if (ru) "Старт" else "Start", true, accent, ink) {
+                                applyTimer(customTimerMin)
+                                timerDialogOpen = false
+                            }
+                        }
+                        // Singing bowl bell toggle
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text(if (ru) "Тибетский колокол" else "Singing Bowl Bell", color = ink, fontSize = 13.5.sp)
+                                Text(if (ru) "Мягкий удар в начале и конце" else "Gentle chime at start & finish", color = inkSub, fontSize = 11.5.sp)
+                            }
+                            Switch(
+                                checked = bellEnabled,
+                                onCheckedChange = {
+                                    bellEnabled = it
+                                    prefs.edit().putBoolean("timer_bell_enabled", it).apply()
+                                },
+                                colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = accent),
+                            )
+                        }
+                    }
+                }
+            }
+
             // Swipe-up Glass Menu Overlay
             if (glassMenuOpen) {
                 VipassanaGlassMenu(
@@ -612,14 +838,12 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                         prefs.edit().putString("companion_mode", it).apply()
                     },
                     selectedTimerMinutes = timerTotalMin,
-                    onSelectTimerMinutes = { mins ->
-                        timerTotalMin = mins
-                        timerRemainingSec = mins * 60
-                        if (mins > 0) {
-                            ScienceAudioEngine.playIntervalBell()
-                            if (!OrganismSound.enabled(context)) OrganismSound.setEnabled(context, true)
-                        }
+                    bellEnabled = bellEnabled,
+                    onToggleBell = {
+                        bellEnabled = it
+                        prefs.edit().putBoolean("timer_bell_enabled", it).apply()
                     },
+                    onSelectTimerMinutes = { mins -> applyTimer(mins) },
                     historyEnabled = historyEnabled,
                     onToggleHistory = { enabled ->
                         historyEnabled = enabled
@@ -638,7 +862,7 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                 )
             }
 
-            // Top-right Voice Waveform Overlay (100% offline voice meditation chat)
+            // Offline Voice Overlay
             if (voiceOpen) {
                 VipassanaVoiceOverlay(
                     companionMode = companionMode,
@@ -651,6 +875,35 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun QuickPill(
+    label: String,
+    active: Boolean,
+    accent: Color,
+    ink: Color,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    Box(
+        modifier
+            .clip(RoundedCornerShape(18.dp))
+            .glass(RoundedCornerShape(18.dp))
+            .background(if (active) accent.copy(alpha = 0.28f) else Color(0x6612100E))
+            .border(if (active) 1.dp else 0.7.dp, if (active) accent else ink.copy(alpha = 0.26f), RoundedCornerShape(18.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 13.dp, vertical = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            label,
+            color = if (active) accent else Color.White,
+            fontSize = 12.5.sp,
+            fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
+            maxLines = 1,
+        )
     }
 }
 
@@ -732,7 +985,6 @@ private fun renderZenMarkdown(raw: String): AnnotatedString {
                             i = end + 2
                             continue
                         } else {
-                            // Stray unclosed ** — skip it cleanly
                             i += 2
                             continue
                         }

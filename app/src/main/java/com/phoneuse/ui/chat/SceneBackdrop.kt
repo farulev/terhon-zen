@@ -43,24 +43,102 @@ import com.phoneuse.ui.theme.pu
 import com.phoneuse.ui.voice.OrganismSound
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlin.random.Random
 
-/** alpha117 (GB-91): nature scenes behind the Brain home, one per ambient sound (CC0, see LICENSES/images.md).
- *  Swipe up on the Brain home shows the scene, swipe down returns to the dark look; the choice is remembered. */
+/**
+ * Pure Fisher-Yates bag shuffle over [count] unique items:
+ * cycles through EVERY single unique photo before ever repeating, and never repeats the last
+ * photo across bag reshuffles.
+ */
+class ScenePhotoBag(private val count: Int, private val rng: Random = Random.Default) {
+    private val bag = ArrayDeque<Int>(count)
+    private var lastShown = -1
+
+    fun next(): Int {
+        if (count <= 1) return 0
+        if (bag.isEmpty()) refill()
+        val picked = bag.removeFirst()
+        lastShown = picked
+        return picked
+    }
+
+    private fun refill() {
+        val arr = IntArray(count) { it }
+        for (i in count - 1 downTo 1) {
+            val j = rng.nextInt(i + 1)
+            val tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp
+        }
+        if (count > 1 && arr[0] == lastShown) {
+            val swap = 1 + rng.nextInt(count - 1)
+            val tmp = arr[0]; arr[0] = arr[swap]; arr[swap] = tmp
+        }
+        bag.clear()
+        for (v in arr) bag.addLast(v)
+    }
+}
+
+/** 35 unique curated serene nature & zen scenes (CC0 / CC-BY / CC-BY-SA, see LICENSES/images.md). Zero duplicates. */
 object SceneImages {
-    /** Same order as OrganismSound.SOUNDS. */
-    val RES = intArrayOf(
-        R.drawable.scene_organism, R.drawable.scene_bowl, R.drawable.scene_bell, R.drawable.scene_rain,
-        R.drawable.scene_pink, R.drawable.scene_white, R.drawable.scene_cafe, R.drawable.scene_storm,
-        R.drawable.scene_ocean, R.drawable.scene_fire, R.drawable.scene_forest, R.drawable.scene_stream, R.drawable.scene_brown,
-        // 13..20: Science-backed DSP soundscapes paired with fitting meditative visuals
-        R.drawable.scene_organism, R.drawable.scene_stream, R.drawable.scene_bell, R.drawable.scene_pink,
-        R.drawable.scene_brown, R.drawable.scene_bowl, R.drawable.scene_ocean, R.drawable.scene_forest)
-    fun res(i: Int) = RES[i.coerceIn(0, RES.size - 1)]
-    private val cache = object : android.util.LruCache<Int, ImageBitmap>(4) {}
+    val ALL_PHOTOS = intArrayOf(
+        R.drawable.scene_organism,
+        R.drawable.scene_bowl,
+        R.drawable.scene_bell,
+        R.drawable.scene_rain,
+        R.drawable.scene_pink,
+        R.drawable.scene_white,
+        R.drawable.scene_cafe,
+        R.drawable.scene_storm,
+        R.drawable.scene_ocean,
+        R.drawable.scene_fire,
+        R.drawable.scene_forest,
+        R.drawable.scene_stream,
+        R.drawable.scene_brown,
+        R.drawable.scene_moon,
+        R.drawable.scene_fjord,
+        R.drawable.scene_cosmos,
+        R.drawable.scene_pine_fog,
+        R.drawable.scene_canyon,
+        R.drawable.scene_lantern,
+        R.drawable.scene_bamboo,
+        R.drawable.scene_sand_zen,
+        R.drawable.scene_aurora,
+        R.drawable.scene_lotus,
+        R.drawable.scene_blossom,
+        R.drawable.scene_mist_lake,
+        R.drawable.scene_clouds,
+        R.drawable.scene_desert_dusk,
+        R.drawable.scene_glacier,
+        R.drawable.scene_meadow,
+        R.drawable.scene_moss,
+        R.drawable.scene_pagoda,
+        R.drawable.scene_river_autumn,
+        R.drawable.scene_sunset_sea,
+        R.drawable.scene_waterfall,
+        R.drawable.scene_zen_tea,
+    )
 
-    /** A small, strongly blurred copy of a scene (decoded at 1/8 and box-blurred three times), drawn scaled up under the
-     *  frosted-glass elements. Done once per scene on a background thread, so the glass costs nothing per frame and
-     *  looks the same on every Android version. */
+    val photoCount: Int get() = ALL_PHOTOS.size
+
+    private val bag = ScenePhotoBag(ALL_PHOTOS.size)
+    val activePhotoIndex = mutableIntStateOf(-1)
+
+    fun currentPhotoIndex(defaultIdx: Int = 0): Int {
+        if (activePhotoIndex.intValue < 0) {
+            activePhotoIndex.intValue = bag.next()
+        }
+        return activePhotoIndex.intValue.coerceIn(0, ALL_PHOTOS.lastIndex)
+    }
+
+    /** Advances to the next unique photo in the Fisher-Yates bag (zero repeats until all 35 have appeared). */
+    fun nextUniquePhoto(): Int {
+        val next = bag.next()
+        activePhotoIndex.intValue = next
+        return next
+    }
+
+    fun res(i: Int) = ALL_PHOTOS[i.coerceIn(0, ALL_PHOTOS.lastIndex)]
+    private val cache = object : android.util.LruCache<Int, ImageBitmap>(6) {}
+
     fun blurred(c: Context, i: Int): ImageBitmap? {
         cache.get(i)?.let { return it }
         val opts = BitmapFactory.Options().apply { inSampleSize = 8; inPreferredConfig = Bitmap.Config.ARGB_8888 }
@@ -93,11 +171,9 @@ object SceneImages {
     }
 }
 
-/** What the glass needs: the blurred scene and where the scene box sits on screen. Null = normal dark look. */
 class SceneState(val blurred: ImageBitmap?, val origin: Offset, val size: IntSize)
 val LocalScene = compositionLocalOf<SceneState?> { null }
 
-/** Palette while a scene is shown: dark text colours, see-through surfaces. */
 val GlassPu = DarkPu.copy(
     bg = Color.Transparent, surface = Color(0x1FFFFFFF), line = Color(0x52FFFFFF), lineSoft = Color(0x33FFFFFF),
     inputBorder = Color(0x5CFFFFFF), bubble = Color(0x40000000), primary = Color(0x40FFFFFF), chip = Color(0x26FFFFFF),
@@ -115,8 +191,6 @@ private fun DrawScope.drawCover(img: ImageBitmap, box: IntSize, shift: Offset) {
         dstSize = IntSize(dw, dh), filterQuality = FilterQuality.Low)
 }
 
-/** Frosted glass: the blurred scene behind this element, a dark-and-light tint for contrast and a thin light rim.
- *  Without a scene it changes nothing. */
 fun Modifier.glass(shape: Shape): Modifier = composed {
     val s = LocalScene.current ?: return@composed this
     var pos by remember { mutableStateOf(Offset.Zero) }
@@ -130,13 +204,12 @@ fun Modifier.glass(shape: Shape): Modifier = composed {
         .border(0.8.dp, Color(0x47FFFFFF), shape)
 }
 
-/** Hosts the Brain screen: the crossfading scene and scrim behind it when [on], and the glass palette for its content. */
 @Composable
 fun SceneHost(on: Boolean, modifier: Modifier, content: @Composable () -> Unit) {
     val context = LocalContext.current
-    val idx = OrganismSound.scape(context)
-    var last by remember { mutableStateOf(idx) }
-    if (on) last = idx
+    val photoIdx = SceneImages.currentPhotoIndex(OrganismSound.scape(context))
+    var last by remember { mutableStateOf(photoIdx) }
+    if (on) last = photoIdx
     var origin by remember { mutableStateOf(Offset.Zero) }
     var size by remember { mutableStateOf(IntSize.Zero) }
     val blurred by produceState<ImageBitmap?>(null, last, on) {
@@ -148,11 +221,9 @@ fun SceneHost(on: Boolean, modifier: Modifier, content: @Composable () -> Unit) 
             Crossfade(targetState = last, animationSpec = tween(900), modifier = Modifier.fillMaxSize().graphicsLayer { this.alpha = alpha }, label = "sceneFade") { i ->
                 Image(painterResource(SceneImages.res(i)), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
             }
-            // Scrim: darker at the top (status, tabs) and the bottom (chips, input) so white text stays readable.
             Box(Modifier.fillMaxSize().graphicsLayer { this.alpha = alpha }.background(Brush.verticalGradient(
                 0f to Color(0xA6000000), 0.3f to Color(0x4D000000), 0.6f to Color(0x40000000), 1f to Color(0xBF000000))))
         }
-        // One call path for both looks, so the content keeps its state when the scene is switched on or off.
         val state = if (on) SceneState(blurred, origin, size) else null
         val palette = if (on) GlassPu else pu
         val ink = if (on) Color.White else LocalContentColor.current

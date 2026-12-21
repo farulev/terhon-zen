@@ -145,6 +145,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         // Terhon Vipassana: standalone offline meditation & AI app
+        com.phoneuse.vipassana.TerhonProManager.ensureLoaded(this)
         handleTerhonAuth(intent)
         if (savedInstanceState == null) openRequest = conversationOf(intent)
         if (savedInstanceState == null) nudgeRequest = nudgeOf(intent)
@@ -196,6 +197,15 @@ class MainActivity : ComponentActivity() {
 
     private fun handleTerhonAuth(intent: Intent?) {
         val uri = intent?.data ?: return
+        if (com.phoneuse.vipassana.TerhonProManager.activateFromUri(this, uri)) {
+            val ru = com.phoneuse.i18n.Lang.tag == "ru"
+            android.widget.Toast.makeText(
+                this,
+                if (ru) "Terhon Zen Pro активирован!" else "Terhon Zen Pro activated!",
+                android.widget.Toast.LENGTH_LONG,
+            ).show()
+            return
+        }
         if (uri.scheme == "terhon" && uri.host == "auth") {
             lifecycleScope.launch { com.phoneuse.organism.TerhonAccount.complete(this@MainActivity, uri) }
         }

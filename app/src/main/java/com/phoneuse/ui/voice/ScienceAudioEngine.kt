@@ -13,9 +13,6 @@ import kotlin.random.Random
 
 /**
  * Real-time stereo 44.1 kHz DSP synthesizer for science-backed meditation & focus soundscapes.
- * Supports true stereo binaural beats (Theta 6 Hz, Alpha 10 Hz, Gamma 40 Hz), calibrated 1/f Pink
- * and 1/f^2 Brown noise, harmonic Tibetan Singing Bowl drone, and Box / 4-7-8 Breathing Pacers
- * synced to the central Organism animation via [breathLevel] and [breathPhaseLabel].
  */
 object ScienceAudioEngine {
     enum class Mode(
@@ -30,7 +27,11 @@ object ScienceAudioEngine {
         BROWN_1F2(17),
         TIBETAN_DRONE(18),
         BREATH_478(19, isBreathPacer = true),
-        BREATH_BOX(20, isBreathPacer = true);
+        BREATH_BOX(20, isBreathPacer = true),
+        DELTA_2HZ(21, binaural = true),
+        DRONE_432HZ(22),
+        SOLFEGGIO_528HZ(23),
+        OM_136HZ(24);
 
         companion object {
             fun fromScape(index: Int): Mode? = entries.firstOrNull { it.id == index }
@@ -44,11 +45,19 @@ object ScienceAudioEngine {
     private const val FRAMES_PER_BUF = 2048
 
     @Volatile private var running = false
+    @Volatile private var targetVolume = OrganismSound.DEFAULT_VOLUME
+    @Volatile private var fadingOut = false
     private var worker: Thread? = null
     private var bellThread: Thread? = null
 
-    fun start(mode: Mode) {
+    fun setMasterVolume(vol: Float) {
+        targetVolume = vol.coerceIn(0f, 1f)
+    }
+
+    fun start(mode: Mode, masterVolume: Float = targetVolume) {
         stop()
+        targetVolume = masterVolume.coerceIn(0f, 1f)
+        fadingOut = false
         running = true
         worker = Thread({ renderLoop(mode) }, "ScienceAudioEngine-" + mode.name).apply {
             priority = Thread.MAX_PRIORITY
@@ -57,8 +66,22 @@ object ScienceAudioEngine {
         }
     }
 
+    fun fadeOutAndStop(onDone: (() -> Unit)? = null) {
+        if (!running) {
+            onDone?.invoke()
+            return
+        }
+        fadingOut = true
+        Thread({
+            runCatching { Thread.sleep(1900) }
+            stop()
+            onDone?.invoke()
+        }, "ScienceAudioEngine-FadeOut").apply { isDaemon = true; start() }
+    }
+
     fun stop() {
         running = false
+        fadingOut = false
         worker?.let { t -> runCatching { t.join(250) } }
         worker = null
         breathLevel.floatValue = 0f
@@ -66,10 +89,10 @@ object ScienceAudioEngine {
     }
 
     /** Plays a single warm harmonic Vipassana singing-bowl / temple bell strike (non-blocking). */
-    fun playIntervalBell() {
+    fun playIntervalBell(volumeScale: Float = targetVolume.coerceIn(0.30f, 1f)) {
         bellThread?.interrupt()
         bellThread = Thread({
-            val durationSec = 4.2
+            val durationSec = 4.5
             val totalFrames = (SAMPLE_RATE * durationSec).toInt()
             val minBuf = AudioTrack.getMinBufferSize(
                 SAMPLE_RATE,
@@ -103,15 +126,16 @@ object ScienceAudioEngine {
                 val partials = doubleArrayOf(216.0, 588.0, 1084.0, 1692.0)
                 val amps = doubleArrayOf(0.45, 0.25, 0.14, 0.08)
                 val decays = doubleArrayOf(0.85, 1.35, 2.0, 2.9)
+                val gain = volumeScale.coerceIn(0.25f, 1f).toDouble()
                 while (frame < totalFrames && !Thread.currentThread().isInterrupted) {
                     val chunk = minOf(FRAMES_PER_BUF, totalFrames - frame)
                     for (i in 0 until chunk) {
                         val t = (frame + i).toDouble() / SAMPLE_RATE
-                        val attack = (t / 0.015).coerceAtMost(1.0)
+                        val attack = (t / 0.018).coerceAtMost(1.0)
                         var l = 0.0
                         var r = 0.0
                         for (p in partials.indices) {
-                            val env = attack * exp(-decays[p] * t) * amps[p]
+                            val env = attack * exp(-decays[p] * t) * amps[p] * gain
                             val w = 2.0 * PI * partials[p] * t
                             val beat = 1.0 + 0.08 * sin(2.0 * PI * (1.2 + p * 0.4) * t)
                             l += env * beat * sin(w)
@@ -128,10 +152,7 @@ object ScienceAudioEngine {
                 runCatching { track.stop() }
                 runCatching { track.release() }
             }
-        }, "VipassanaBell").apply {
-            isDaemon = true
-            start()
-        }
+        }, "VipassanaBell").apply { isDaemon = true; start() }
     }
 
     private fun renderLoop(mode: Mode) {
@@ -163,85 +184,127 @@ object ScienceAudioEngine {
 
         val buf = ShortArray(FRAMES_PER_BUF * 2)
         val rng = Random(System.nanoTime())
-
-        var b0L = 0.0; var b1L = 0.0; var b2L = 0.0; var b3L = 0.0; var b4L = 0.0; var b5L = 0.0; var b6L = 0.0
-        var b0R = 0.0; var b1R = 0.0; var b2R = 0.0; var b3R = 0.0; var b4R = 0.0; var b5R = 0.0; var b6R = 0.0
-        var brownL = 0.0
-        var brownR = 0.0
-
         var sampleIndex = 0L
-        val fadeSamples = (SAMPLE_RATE * 1.5).toDouble()
+
+        var pb0L = 0.0; var pb1L = 0.0; var pb2L = 0.0; var pb3L = 0.0; var pb4L = 0.0; var pb5L = 0.0; var pb6L = 0.0
+        var pb0R = 0.0; var pb1R = 0.0; var pb2R = 0.0; var pb3R = 0.0; var pb4R = 0.0; var pb5R = 0.0; var pb6R = 0.0
+        var brownL = 0.0; var brownR = 0.0
+
+        var smoothVol = targetVolume.toDouble()
+        var fadeOutEnv = 1.0
+        val fadeInSamples = SAMPLE_RATE * 1.5
+        val fadeOutStep = 1.0 / (SAMPLE_RATE * 1.8)
 
         try {
             track.play()
             while (running) {
+                val desiredVol = targetVolume.toDouble()
+                val isFadingOut = fadingOut
                 for (i in 0 until FRAMES_PER_BUF) {
                     val t = sampleIndex.toDouble() / SAMPLE_RATE
-                    val fade = (sampleIndex.toDouble() / fadeSamples).coerceIn(0.0, 1.0)
+                    val fadeIn = (sampleIndex.toDouble() / fadeInSamples).coerceIn(0.0, 1.0)
+                    smoothVol += (desiredVol - smoothVol) * 0.0005
+                    if (isFadingOut) {
+                        fadeOutEnv = (fadeOutEnv - fadeOutStep).coerceAtLeast(0.0)
+                    }
+                    val masterGain = fadeIn * fadeOutEnv * smoothVol
+
                     var left = 0.0
                     var right = 0.0
 
                     when (mode) {
+                        Mode.DELTA_2HZ -> {
+                            val bed = 0.06 * sin(2.0 * PI * 68.05 * t) * (0.85 + 0.15 * sin(2.0 * PI * 0.06 * t))
+                            left = 0.30 * sin(2.0 * PI * 136.1 * t) + bed
+                            right = 0.30 * sin(2.0 * PI * 138.1 * t) + bed
+                        }
                         Mode.THETA_6HZ -> {
-                            val pad = 0.08 * sin(2.0 * PI * 100.0 * t) * (0.85 + 0.15 * sin(2.0 * PI * 0.08 * t))
-                            left = 0.28 * sin(2.0 * PI * 200.0 * t) + pad
-                            right = 0.28 * sin(2.0 * PI * 206.0 * t) + pad
+                            val bed = 0.06 * sin(2.0 * PI * 87.0 * t) * (0.85 + 0.15 * sin(2.0 * PI * 0.07 * t))
+                            left = 0.30 * sin(2.0 * PI * 174.0 * t) + bed
+                            right = 0.30 * sin(2.0 * PI * 180.0 * t) + bed
                         }
                         Mode.ALPHA_10HZ -> {
-                            val pad = 0.07 * sin(2.0 * PI * 110.0 * t) * (0.9 + 0.1 * sin(2.0 * PI * 0.1 * t))
-                            left = 0.26 * sin(2.0 * PI * 220.0 * t) + pad
-                            right = 0.26 * sin(2.0 * PI * 230.0 * t) + pad
+                            val bed = 0.05 * sin(2.0 * PI * 108.0 * t) * (0.88 + 0.12 * sin(2.0 * PI * 0.08 * t))
+                            left = 0.28 * sin(2.0 * PI * 216.0 * t) + bed
+                            right = 0.28 * sin(2.0 * PI * 226.0 * t) + bed
                         }
                         Mode.GAMMA_40HZ -> {
-                            val pad = 0.07 * sin(2.0 * PI * 125.0 * t)
-                            left = 0.23 * sin(2.0 * PI * 250.0 * t) + pad
-                            right = 0.23 * sin(2.0 * PI * 290.0 * t) + pad
+                            val bed = 0.05 * sin(2.0 * PI * 128.0 * t)
+                            left = 0.24 * sin(2.0 * PI * 256.0 * t) + bed
+                            right = 0.24 * sin(2.0 * PI * 296.0 * t) + bed
+                        }
+                        Mode.DRONE_432HZ -> {
+                            val breath = 0.86 + 0.14 * sin(2.0 * PI * 0.055 * t)
+                            val shimmerL = 0.88 + 0.12 * sin(2.0 * PI * 0.19 * t)
+                            val shimmerR = 0.88 + 0.12 * sin(2.0 * PI * 0.23 * t + 0.7)
+                            val base = 0.18 * sin(2.0 * PI * 108.0 * t) + 0.16 * sin(2.0 * PI * 216.0 * t)
+                            left = breath * (base + 0.12 * shimmerL * sin(2.0 * PI * 432.0 * t) + 0.04 * sin(2.0 * PI * 648.0 * t))
+                            right = breath * (base + 0.12 * shimmerR * sin(2.0 * PI * 432.4 * t) + 0.04 * sin(2.0 * PI * 648.3 * t))
+                        }
+                        Mode.SOLFEGGIO_528HZ -> {
+                            val swell = 0.85 + 0.15 * sin(2.0 * PI * 0.06 * t)
+                            val pad = 0.15 * sin(2.0 * PI * 132.0 * t) + 0.15 * sin(2.0 * PI * 264.0 * t)
+                            val bellCycle = t % 14.0
+                            val chime = (bellCycle / 0.04).coerceAtMost(1.0) * exp(-0.42 * bellCycle) * 0.12
+                            left = swell * (pad + 0.11 * sin(2.0 * PI * 528.0 * t)) + chime * sin(2.0 * PI * 528.0 * t)
+                            right = swell * (pad + 0.11 * sin(2.0 * PI * 528.5 * t)) + chime * sin(2.0 * PI * 528.3 * t + 0.3)
+                        }
+                        Mode.OM_136HZ -> {
+                            val cycle = 0.84 + 0.16 * sin(2.0 * PI * 0.045 * t)
+                            val pluck = (t % 6.0).let { p -> (p / 0.12).coerceAtMost(1.0) * exp(-0.45 * p) }
+                            val f0 = 136.1
+                            val droneL = 0.22 * sin(2.0 * PI * f0 * t) +
+                                0.11 * sin(2.0 * PI * (f0 * 1.5) * t) +
+                                0.09 * sin(2.0 * PI * (f0 * 2.0) * t) +
+                                0.05 * pluck * sin(2.0 * PI * (f0 * 3.0) * t)
+                            val droneR = 0.22 * sin(2.0 * PI * (f0 + 0.25) * t) +
+                                0.11 * sin(2.0 * PI * (f0 * 1.5 - 0.2) * t) +
+                                0.09 * sin(2.0 * PI * (f0 * 2.0 + 0.3) * t) +
+                                0.05 * pluck * sin(2.0 * PI * (f0 * 3.0 + 0.4) * t)
+                            left = cycle * droneL
+                            right = cycle * droneR
                         }
                         Mode.PINK_1F -> {
                             val wL = rng.nextDouble(-1.0, 1.0)
+                            pb0L = 0.99886 * pb0L + wL * 0.0555179
+                            pb1L = 0.99332 * pb1L + wL * 0.0750759
+                            pb2L = 0.96900 * pb2L + wL * 0.1538520
+                            pb3L = 0.86650 * pb3L + wL * 0.3104856
+                            pb4L = 0.55000 * pb4L + wL * 0.5329522
+                            pb5L = -0.7616 * pb5L - wL * 0.0168980
+                            val pL = (pb0L + pb1L + pb2L + pb3L + pb4L + pb5L + pb6L + wL * 0.5362) * 0.055
+                            pb6L = wL * 0.115926
+
                             val wR = rng.nextDouble(-1.0, 1.0)
-                            b0L = 0.99886 * b0L + wL * 0.0555179
-                            b1L = 0.99332 * b1L + wL * 0.0750759
-                            b2L = 0.96900 * b2L + wL * 0.1538520
-                            b3L = 0.86650 * b3L + wL * 0.3104856
-                            b4L = 0.55000 * b4L + wL * 0.5329522
-                            b5L = -0.7616 * b5L - wL * 0.0168980
-                            val pL = (b0L + b1L + b2L + b3L + b4L + b5L + b6L + wL * 0.5362) * 0.055
-                            b6L = wL * 0.115926
-                            b0R = 0.99886 * b0R + wR * 0.0555179
-                            b1R = 0.99332 * b1R + wR * 0.0750759
-                            b2R = 0.96900 * b2R + wR * 0.1538520
-                            b3R = 0.86650 * b3R + wR * 0.3104856
-                            b4R = 0.55000 * b4R + wR * 0.5329522
-                            b5R = -0.7616 * b5R - wR * 0.0168980
-                            val pR = (b0R + b1R + b2R + b3R + b4R + b5R + b6R + wR * 0.5362) * 0.055
-                            b6R = wR * 0.115926
-                            left = pL * 0.85 + pR * 0.15
-                            right = pR * 0.85 + pL * 0.15
+                            pb0R = 0.99886 * pb0R + wR * 0.0555179
+                            pb1R = 0.99332 * pb1R + wR * 0.0750759
+                            pb2R = 0.96900 * pb2R + wR * 0.1538520
+                            pb3R = 0.86650 * pb3R + wR * 0.3104856
+                            pb4R = 0.55000 * pb4R + wR * 0.5329522
+                            pb5R = -0.7616 * pb5R - wR * 0.0168980
+                            val pR = (pb0R + pb1R + pb2R + pb3R + pb4R + pb5R + pb6R + wR * 0.5362) * 0.055
+                            pb6R = wR * 0.115926
+
+                            left = pL
+                            right = pR
                         }
                         Mode.BROWN_1F2 -> {
-                            val wL = rng.nextDouble(-1.0, 1.0)
-                            val wR = rng.nextDouble(-1.0, 1.0)
-                            brownL = (brownL + 0.02 * wL) / 1.02
-                            brownR = (brownR + 0.02 * wR) / 1.02
-                            val gL = (brownL * 2.6).coerceIn(-0.65, 0.65)
-                            val gR = (brownR * 2.6).coerceIn(-0.65, 0.65)
-                            left = gL * 0.82 + gR * 0.18
-                            right = gR * 0.82 + gL * 0.18
+                            brownL = (brownL + rng.nextDouble(-1.0, 1.0) * 0.025) * 0.996
+                            brownR = (brownR + rng.nextDouble(-1.0, 1.0) * 0.025) * 0.996
+                            left = brownL.coerceIn(-0.85, 0.85) * 0.55
+                            right = brownR.coerceIn(-0.85, 0.85) * 0.55
                         }
                         Mode.TIBETAN_DRONE -> {
-                            val slow = 0.78 + 0.22 * sin(2.0 * PI * 0.09 * t)
-                            val baseL = 0.20 * sin(2.0 * PI * 136.1 * t) +
-                                0.11 * sin(2.0 * PI * 272.2 * t + 0.3 * sin(2.0 * PI * 0.25 * t)) +
-                                0.06 * sin(2.0 * PI * 408.8 * t)
-                            val baseR = 0.20 * sin(2.0 * PI * 136.8 * t) +
-                                0.11 * sin(2.0 * PI * 273.0 * t + 0.3 * sin(2.0 * PI * 0.27 * t)) +
-                                0.06 * sin(2.0 * PI * 409.5 * t)
-                            val cycleT = t % 18.0
-                            val chimeEnv = if (cycleT < 5.5) (cycleT / 0.02).coerceAtMost(1.0) * exp(-0.75 * cycleT) else 0.0
-                            val chime = chimeEnv * (0.16 * sin(2.0 * PI * 544.4 * t) + 0.09 * sin(2.0 * PI * 816.6 * t))
-                            left = baseL * slow + chime
-                            right = baseR * slow + chime * 0.95
+                            val swell = 0.82 + 0.18 * sin(2.0 * PI * 0.07 * t)
+                            val droneL = swell * (0.16 * sin(2.0 * PI * 136.1 * t) + 0.08 * sin(2.0 * PI * 272.2 * t) + 0.04 * sin(2.0 * PI * 408.3 * t))
+                            val droneR = swell * (0.16 * sin(2.0 * PI * 136.6 * t) + 0.08 * sin(2.0 * PI * 272.6 * t) + 0.04 * sin(2.0 * PI * 408.8 * t))
+                            val b = t % 18.0
+                            val strikeEnv = (b / 0.025).coerceAtMost(1.0) * exp(-0.34 * b)
+                            val beating = 1.0 + 0.12 * sin(2.0 * PI * 1.45 * b)
+                            val bowlL = strikeEnv * beating * (0.20 * sin(2.0 * PI * 216.0 * b) + 0.11 * sin(2.0 * PI * 588.0 * b) + 0.06 * sin(2.0 * PI * 1084.0 * b))
+                            val bowlR = strikeEnv * beating * (0.20 * sin(2.0 * PI * 216.4 * b + 0.2) + 0.11 * sin(2.0 * PI * 588.6 * b + 0.4) + 0.06 * sin(2.0 * PI * 1084.8 * b))
+                            left = droneL + bowlL
+                            right = droneR + bowlR
                         }
                         Mode.BREATH_478 -> {
                             val c = t % 19.0
@@ -261,8 +324,8 @@ object ScienceAudioEngine {
                             }
                             val freq = 148.0 + 44.0 * level
                             val amp = 0.10 + 0.20 * level
-                            left = amp * (0.75 * sin(2.0 * PI * freq * t) + 0.25 * sin(2.0 * PI * (freq * 1.5) * t))
-                            right = amp * (0.75 * sin(2.0 * PI * (freq + 0.8) * t) + 0.25 * sin(2.0 * PI * (freq * 1.5 + 0.5) * t))
+                            left = amp * (0.72 * sin(2.0 * PI * freq * t) + 0.28 * sin(2.0 * PI * (freq * 1.5) * t))
+                            right = amp * (0.72 * sin(2.0 * PI * (freq + 0.6) * t) + 0.28 * sin(2.0 * PI * (freq * 1.5 + 0.4) * t))
                         }
                         Mode.BREATH_BOX -> {
                             val c = t % 16.0
@@ -289,12 +352,13 @@ object ScienceAudioEngine {
                         }
                     }
 
-                    buf[i * 2] = ((left * fade).coerceIn(-0.92, 0.92) * 32767.0).toInt().toShort()
-                    buf[i * 2 + 1] = ((right * fade).coerceIn(-0.92, 0.92) * 32767.0).toInt().toShort()
+                    buf[i * 2] = ((left * masterGain).coerceIn(-0.92, 0.92) * 32767.0).toInt().toShort()
+                    buf[i * 2 + 1] = ((right * masterGain).coerceIn(-0.92, 0.92) * 32767.0).toInt().toShort()
                     sampleIndex++
                 }
                 if (!running) break
                 track.write(buf, 0, buf.size)
+                if (isFadingOut && fadeOutEnv <= 0.0001) break
             }
         } catch (_: Throwable) {
         } finally {

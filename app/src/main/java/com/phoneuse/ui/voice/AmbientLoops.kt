@@ -10,16 +10,35 @@ import com.phoneuse.R
 /** Real recorded soundscapes (CC0 / public domain, see LICENSES/sounds.md), looped gaplessly by chaining two
  *  MediaPlayers with setNextMediaPlayer. Index 1..12 of OrganismSound.SOUNDS; 0 is the branded WebView sound. */
 object AmbientLoops {
-    private val RES = intArrayOf(0, R.raw.ambient_bowl, R.raw.ambient_bell, R.raw.ambient_rain, R.raw.ambient_pink, R.raw.ambient_white, R.raw.ambient_cafe,
-        R.raw.ambient_storm, R.raw.ambient_ocean, R.raw.ambient_fire, R.raw.ambient_forest, R.raw.ambient_stream, R.raw.ambient_brown)
+    private val RES = intArrayOf(
+        0, R.raw.ambient_bowl, R.raw.ambient_bell, R.raw.ambient_rain, R.raw.ambient_pink,
+        R.raw.ambient_white, R.raw.ambient_cafe, R.raw.ambient_storm, R.raw.ambient_ocean,
+        R.raw.ambient_fire, R.raw.ambient_forest, R.raw.ambient_stream, R.raw.ambient_brown,
+    )
     private val main = Handler(Looper.getMainLooper())
     private var current: MediaPlayer? = null
     private var next: MediaPlayer? = null
     private var kind = 0
-    private var volume = 0f
-    private var app: Context? = null
+    private var currentGain = 0f
+    @Volatile private var targetVolume = OrganismSound.DEFAULT_VOLUME
+    private var fadingOut = false
 
-    private val attrs = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
+    private val attrs = AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_MEDIA)
+        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+        .build()
+
+    fun setMasterVolume(vol: Float) {
+        val v = vol.coerceIn(0f, 1f)
+        targetVolume = v
+        main.post {
+            if (!fadingOut && current != null) {
+                currentGain = v
+                runCatching { current?.setVolume(v, v) }
+                runCatching { next?.setVolume(v, v) }
+            }
+        }
+    }
 
     private fun create(c: Context, k: Int): MediaPlayer? = runCatching {
         val afd = c.resources.openRawResourceFd(RES[k]) ?: return null
@@ -27,7 +46,7 @@ object AmbientLoops {
             setAudioAttributes(attrs)
             afd.use { setDataSource(it.fileDescriptor, it.startOffset, it.length) }
             prepare()
-            setVolume(volume, volume)
+            setVolume(currentGain, currentGain)
         }
     }.getOrNull()
 
@@ -44,31 +63,75 @@ object AmbientLoops {
         }
     }
 
-    private val fade = object : Runnable {
+    private val fadeIn = object : Runnable {
         override fun run() {
-            if (current == null) return
-            volume = (volume + 0.04f).coerceAtMost(1f)
-            current?.setVolume(volume, volume); next?.setVolume(volume, volume)
-            if (volume < 1f) main.postDelayed(this, 60)
+            if (current == null || fadingOut) return
+            val step = (targetVolume / 25f).coerceAtLeast(0.01f)
+            currentGain = (currentGain + step).coerceAtMost(targetVolume)
+            runCatching { current?.setVolume(currentGain, currentGain) }
+            runCatching { next?.setVolume(currentGain, currentGain) }
+            if (currentGain < targetVolume - 0.001f) main.postDelayed(this, 60)
         }
     }
 
-    fun start(c: Context, k: Int) {
+    private var onFadeOutDone: (() -> Unit)? = null
+    private val fadeOut = object : Runnable {
+        override fun run() {
+            if (current == null) {
+                fadingOut = false
+                onFadeOutDone?.invoke()
+                onFadeOutDone = null
+                return
+            }
+            val step = (targetVolume / 30f).coerceAtLeast(0.015f)
+            currentGain = (currentGain - step).coerceAtLeast(0f)
+            runCatching { current?.setVolume(currentGain, currentGain) }
+            runCatching { next?.setVolume(currentGain, currentGain) }
+            if (currentGain > 0.001f) {
+                main.postDelayed(this, 60)
+            } else {
+                val cb = onFadeOutDone
+                onFadeOutDone = null
+                stop()
+                cb?.invoke()
+            }
+        }
+    }
+
+    fun start(c: Context, k: Int, masterVolume: Float = targetVolume) {
         if (k !in 1 until RES.size) return
         stop()
+        targetVolume = masterVolume.coerceIn(0f, 1f)
+        fadingOut = false
         val ctx = c.applicationContext
-        app = ctx; kind = k; volume = 0f
+        kind = k
+        currentGain = 0f
         val p = create(ctx, k) ?: return
         current = p
         p.start()
         chain(ctx, p)
-        main.post(fade)
+        main.post(fadeIn)
+    }
+
+    fun fadeOutAndStop(onDone: (() -> Unit)? = null) {
+        if (current == null) {
+            onDone?.invoke()
+            return
+        }
+        main.removeCallbacks(fadeIn)
+        fadingOut = true
+        onFadeOutDone = onDone
+        main.post(fadeOut)
     }
 
     fun stop() {
-        main.removeCallbacks(fade)
+        main.removeCallbacks(fadeIn)
+        main.removeCallbacks(fadeOut)
+        fadingOut = false
+        onFadeOutDone = null
         current?.let { runCatching { it.setOnCompletionListener(null); it.stop() }; it.release() }
         next?.let { runCatching { it.release() } }
-        current = null; next = null
+        current = null
+        next = null
     }
 }

@@ -19,11 +19,15 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 
 object OrganismSound {
+    /** Comfortable 40% default playback gain on first launch — never blasts at 100%. */
+    const val DEFAULT_VOLUME = 0.40f
+
     val recording = mutableStateOf(false)
     val working = mutableStateOf(false)
     val suppressed = mutableStateOf(false)
     private var webViewGateOpen = false
     private const val WEBVIEW_START_DELAY_MS = 4_000L
+
     private val enabled = mutableStateOf(false)
     private var initialized = false
     fun enabled(c: Context): Boolean {
@@ -34,108 +38,171 @@ object OrganismSound {
         return enabled.value
     }
 
-    data class Scape(val group: String, val name: String, val binaural: Boolean = false, val noteEn: String = "", val noteRu: String = "")
+    /** First-class Silent / No Sound meditation mode. When true, zero ambient audio plays. */
+    private val silentModeState = mutableStateOf(false)
+    private var silentLoaded = false
+    fun silentMode(c: Context): Boolean {
+        if (!silentLoaded) {
+            silentModeState.value = c.getSharedPreferences("organism_sound", 0).getBoolean("silent_mode_v5", false)
+            silentLoaded = true
+        }
+        return silentModeState.value
+    }
+    fun setSilentMode(c: Context, silent: Boolean) {
+        c.getSharedPreferences("organism_sound", 0).edit().putBoolean("silent_mode_v5", silent).apply()
+        silentLoaded = true
+        silentModeState.value = silent
+        if (silent) {
+            setEnabled(c, false)
+            AmbientLoops.stop()
+            ScienceAudioEngine.stop()
+        }
+    }
 
-    /** 0..12 = all original Terhon sounds preserved verbatim. 13..20 = new science-backed DSP soundscapes. */
+    /** Master in-app playback volume (0.0f..1.0f), defaults to comfortable 40%. */
+    private val volumeState = mutableFloatStateOf(DEFAULT_VOLUME)
+    private var volumeLoaded = false
+    fun volume(c: Context): Float {
+        if (!volumeLoaded) {
+            val v = c.getSharedPreferences("organism_sound", 0).getFloat("master_volume_v5", DEFAULT_VOLUME).coerceIn(0f, 1f)
+            volumeState.floatValue = v
+            AmbientLoops.setMasterVolume(v)
+            ScienceAudioEngine.setMasterVolume(v)
+            volumeLoaded = true
+        }
+        return volumeState.floatValue
+    }
+    fun setVolume(c: Context, vol: Float) {
+        val v = vol.coerceIn(0f, 1f)
+        c.getSharedPreferences("organism_sound", 0).edit().putFloat("master_volume_v5", v).apply()
+        volumeLoaded = true
+        volumeState.floatValue = v
+        AmbientLoops.setMasterVolume(v)
+        ScienceAudioEngine.setMasterVolume(v)
+    }
+
+    enum class Category(val labelEn: String, val labelRu: String) {
+        BINAURAL("Binaural", "Бинауральные"),
+        SCIENCE_MEDITATION("Meditation & Science", "Наука и медитация"),
+        NATURE("Nature", "Природа"),
+    }
+
+    data class Scape(
+        val group: String,
+        val name: String,
+        val category: Category,
+        val binaural: Boolean = false,
+        val noteEn: String = "",
+        val noteRu: String = "",
+    )
+
     val SOUNDS = listOf(
-        Scape("Terhon", "Organism", noteEn = "Living generative harmonic", noteRu = "Живая генеративная гармония"),
-        Scape("Meditation", "Singing bowl", noteEn = "Warm resonant bowl", noteRu = "Резонансная поющая чаша"),
-        Scape("Meditation", "Temple bell", noteEn = "Gentle Vipassana bell", noteRu = "Колокол випассаны"),
-        Scape("Focus", "Rain", noteEn = "Steady natural rainfall", noteRu = "Ровный дождь для фокуса"),
-        Scape("Focus", "Pink noise", noteEn = "Recorded 1/f noise", noteRu = "Записанный розовый шум"),
-        Scape("Focus", "White noise", noteEn = "Full-spectrum masking", noteRu = "Белый шум для маскировки"),
-        Scape("Focus", "Café", noteEn = "Soft ambient murmur", noteRu = "Мягкий фон кафе"),
-        Scape("Popular", "Thunderstorm", noteEn = "Distant rolling thunder", noteRu = "Далёкая гроза"),
-        Scape("Popular", "Ocean waves", noteEn = "Rhythmic coastal surf", noteRu = "Ритм океанских волн"),
-        Scape("Popular", "Fireplace", noteEn = "Crackling hearth warmth", noteRu = "Потрескивание камина"),
-        Scape("Popular", "Forest birds", noteEn = "Dawn woodland chorus", noteRu = "Утренний лес и птицы"),
-        Scape("Popular", "Stream", noteEn = "Flowing mountain brook", noteRu = "Горный ручей"),
-        Scape("Popular", "Brown noise", noteEn = "Recorded deep rumble", noteRu = "Записанный коричневый шум"),
-        // Science-backed real-time stereo DSP soundscapes
-        Scape("Vipassana", "Theta 6 Hz", binaural = true, noteEn = "200/206 Hz binaural · Deep meditation", noteRu = "200/206 Гц бинауральный · Глубокая випассана"),
-        Scape("Focus", "Alpha 10 Hz", binaural = true, noteEn = "220/230 Hz binaural · Calm alertness", noteRu = "220/230 Гц бинауральный · Спокойный фокус"),
-        Scape("Clarity", "Gamma 40 Hz", binaural = true, noteEn = "250/290 Hz binaural · Sustained attention", noteRu = "250/290 Гц бинауральный · Ясность внимания"),
-        Scape("Science", "Pink Noise 1/f", noteEn = "Calibrated stereo 1/f · Nervous system calm", noteRu = "Калиброванный стерео 1/f · Снятие напряжения"),
-        Scape("Science", "Brown Noise 1/f²", noteEn = "Deep stereo grounding · Anxiety relief", noteRu = "Глубокий стерео 1/f² · Заземление и покой"),
-        Scape("Vipassana", "Tibetan Bowl & Bell", noteEn = "136.1 Hz harmonic drone + interval chime", noteRu = "Гармонический дрон 136.1 Гц + колокол"),
-        Scape("Breath", "4-7-8 Breathing", noteEn = "4s inhale · 7s hold · 8s exhale pacer", noteRu = "Вдох 4 с · Задержка 7 с · Выдох 8 с"),
-        Scape("Breath", "Box Breathing", noteEn = "4-4-4-4 rhythmic nervous system reset", noteRu = "Квадратное дыхание 4-4-4-4"),
+        Scape("Terhon", "Organism", Category.NATURE, noteEn = "Living generative harmonic", noteRu = "Живая генеративная гармония"),
+        Scape("Meditation", "Singing bowl", Category.SCIENCE_MEDITATION, noteEn = "Warm resonant bowl", noteRu = "Резонансная поющая чаша"),
+        Scape("Meditation", "Temple bell", Category.SCIENCE_MEDITATION, noteEn = "Gentle Vipassana bell", noteRu = "Колокол випассаны"),
+        Scape("Nature", "Rain", Category.NATURE, noteEn = "Steady natural rainfall", noteRu = "Ровный дождь для фокуса"),
+        Scape("Science", "Pink noise", Category.SCIENCE_MEDITATION, noteEn = "Recorded 1/f noise", noteRu = "Записанный розовый шум"),
+        Scape("Nature", "White noise", Category.NATURE, noteEn = "Full-spectrum masking", noteRu = "Белый шум для маскировки"),
+        Scape("Nature", "Café", Category.NATURE, noteEn = "Soft ambient murmur", noteRu = "Мягкий фон кафе"),
+        Scape("Nature", "Thunderstorm", Category.NATURE, noteEn = "Distant rolling thunder", noteRu = "Далёкая гроза"),
+        Scape("Nature", "Ocean waves", Category.NATURE, noteEn = "Rhythmic coastal surf", noteRu = "Ритм океанских волн"),
+        Scape("Nature", "Fireplace", Category.NATURE, noteEn = "Crackling hearth warmth", noteRu = "Потрескивание камина"),
+        Scape("Nature", "Forest birds", Category.NATURE, noteEn = "Dawn woodland chorus", noteRu = "Утренний лес и птицы"),
+        Scape("Nature", "Stream", Category.NATURE, noteEn = "Flowing mountain brook", noteRu = "Горный ручей"),
+        Scape("Science", "Brown noise", Category.SCIENCE_MEDITATION, noteEn = "Recorded deep rumble", noteRu = "Записанный коричневый шум"),
+        Scape("Binaural", "Theta 6 Hz", Category.BINAURAL, binaural = true, noteEn = "174/180 Hz · Deep Vipassana (headphones)", noteRu = "174/180 Гц · Глубокая випассана (наушники)"),
+        Scape("Binaural", "Alpha 10 Hz", Category.BINAURAL, binaural = true, noteEn = "216/226 Hz · Calm focus (headphones)", noteRu = "216/226 Гц · Спокойный фокус (наушники)"),
+        Scape("Binaural", "Gamma 40 Hz", Category.BINAURAL, binaural = true, noteEn = "256/296 Hz · Cognitive clarity (headphones)", noteRu = "256/296 Гц · Ясность внимания (наушники)"),
+        Scape("Science", "Pink Noise 1/f", Category.SCIENCE_MEDITATION, noteEn = "Calibrated stereo 1/f · Sleep & focus", noteRu = "Калиброванный 1/f · Сон и фокус"),
+        Scape("Science", "Brown Noise 1/f²", Category.SCIENCE_MEDITATION, noteEn = "Deep warm 1/f² · Calming & grounding", noteRu = "Глубокий тёплый 1/f² · Спокойствие"),
+        Scape("Meditation", "Tibetan Singing Bowls", Category.SCIENCE_MEDITATION, noteEn = "Multi-partial overtones + slow strikes", noteRu = "Обертоны поющих чаш + мягкие удары"),
+        Scape("Breath", "4-7-8 Breathing", Category.SCIENCE_MEDITATION, noteEn = "4s inhale · 7s hold · 8s exhale guide", noteRu = "Вдох 4 с · Задержка 7 с · Выдох 8 с"),
+        Scape("Breath", "Box Breathing", Category.SCIENCE_MEDITATION, noteEn = "4-4-4-4 rhythmic breath reset", noteRu = "Квадратное дыхание 4-4-4-4"),
+        Scape("Binaural", "Delta 2 Hz", Category.BINAURAL, binaural = true, noteEn = "136.1/138.1 Hz Om · Deep sleep (headphones)", noteRu = "136.1/138.1 Гц · Глубокий сон (наушники)"),
+        Scape("Resonance", "432 Hz Harmonic", Category.SCIENCE_MEDITATION, noteEn = "Warm 432 Hz acoustic drone (no headphones)", noteRu = "Тёплый дрон 432 Гц (без наушников)"),
+        Scape("Resonance", "528 Hz Solfeggio", Category.SCIENCE_MEDITATION, noteEn = "528 Hz harmonic resonance (no headphones)", noteRu = "Резонанс 528 Гц (без наушников)"),
+        Scape("Resonance", "Sacred Om 136.1 Hz", Category.SCIENCE_MEDITATION, noteEn = "Warm tanpura Om drone (no headphones)", noteRu = "Тёплый дрон Ом 136.1 Гц (танпура)"),
     )
     val SCAPES = SOUNDS.map { it.name }
-    const val SCIENCE_FIRST = 1
-    const val SCIENCE_LAST = 6
-    const val POPULAR_FIRST = 7
-    const val POPULAR_LAST = 12
     const val DSP_FIRST = 13
-    const val DSP_LAST = 20
 
-    /** Smooth circular swipe order across all 21 soundscapes. */
-    val STRIP = listOf(0, 13, 14, 15, 18, 19, 20, 16, 17, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
+    val STRIP = listOf(
+        21, 13, 14, 15,
+        22, 23, 24, 18, 19, 20, 16, 17,
+        1, 2, 3, 8, 10, 11, 9, 7, 6, 4, 5, 12, 0,
+    )
 
-    fun side(i: Int) = if (i == 0) 0 else if (i >= DSP_FIRST || i <= SCIENCE_LAST) 1 else -1
-    fun stripStep(i: Int, nextForward: Boolean): Int {
-        val p = STRIP.indexOf(i).coerceAtLeast(0)
-        val nextIdx = (p + if (nextForward) 1 else -1 + STRIP.size) % STRIP.size
-        return STRIP[nextIdx]
+    fun indicesForCategory(cat: Category): List<Int> =
+        STRIP.filter { SOUNDS[it].category == cat }
+
+    fun stripStep(cur: Int, forward: Boolean): Int {
+        val pos = STRIP.indexOf(cur).let { if (it < 0) 0 else it }
+        return STRIP[(pos + (if (forward) 1 else -1) + STRIP.size) % STRIP.size]
     }
 
     private fun ru() = com.phoneuse.i18n.Lang.tag == "ru"
-    private val RU = mapOf(
-        "Organism" to "Организм",
-        "Singing bowl" to "Поющая чаша",
-        "Temple bell" to "Храмовый колокол",
-        "Rain" to "Дождь",
-        "Pink noise" to "Розовый шум",
-        "White noise" to "Белый шум",
-        "Café" to "Кафе",
-        "Thunderstorm" to "Гроза",
-        "Ocean waves" to "Океан",
-        "Fireplace" to "Камин",
-        "Forest birds" to "Лес и птицы",
-        "Stream" to "Ручей",
-        "Brown noise" to "Коричневый шум",
-        "Theta 6 Hz" to "Тета 6 Гц",
-        "Alpha 10 Hz" to "Альфа 10 Гц",
-        "Gamma 40 Hz" to "Гамма 40 Гц",
-        "Pink Noise 1/f" to "Розовый шум 1/f",
-        "Brown Noise 1/f²" to "Коричневый шум 1/f²",
-        "Tibetan Bowl & Bell" to "Тибетская чаша и колокол",
-        "4-7-8 Breathing" to "Дыхание 4-7-8",
-        "Box Breathing" to "Квадратное дыхание",
-        "Vipassana" to "Випассана",
-        "Clarity" to "Ясность",
-        "Breath" to "Дыхание",
-        "Meditation" to "Медитация",
-        "Focus" to "Фокус",
-        "Science" to "Наука",
-        "Popular" to "Природа",
-        "Terhon" to "Terhon",
-        "Scene" to "Сцена",
-    )
-    fun loc2(en: String) = if (ru()) mapOf("Sound on" to "Звук включён", "Sound off" to "Звук выключен")[en] ?: en else en
-    fun loc(en: String) = if (ru()) RU[en] ?: en else en
+
+    fun loc(s: String): String = if (!ru()) s else when (s) {
+        "Terhon" -> "Terhon"
+        "Meditation" -> "Медитация"
+        "Nature" -> "Природа"
+        "Binaural" -> "Бинауральные"
+        "Science" -> "Наука"
+        "Resonance" -> "Резонанс"
+        "Breath" -> "Дыхание"
+        "Organism" -> "Организм"
+        "Singing bowl" -> "Поющая чаша"
+        "Temple bell" -> "Храмовый колокол"
+        "Rain" -> "Дождь"
+        "Pink noise" -> "Розовый шум"
+        "White noise" -> "Белый шум"
+        "Café" -> "Кафе"
+        "Thunderstorm" -> "Гроза"
+        "Ocean waves" -> "Океан"
+        "Fireplace" -> "Камин"
+        "Forest birds" -> "Лес и птицы"
+        "Stream" -> "Горный ручей"
+        "Brown noise" -> "Коричневый шум"
+        "Delta 2 Hz" -> "Дельта 2 Гц"
+        "Theta 6 Hz" -> "Тета 6 Гц"
+        "Alpha 10 Hz" -> "Альфа 10 Гц"
+        "Gamma 40 Hz" -> "Гамма 40 Гц"
+        "Pink Noise 1/f" -> "Розовый шум 1/f"
+        "Brown Noise 1/f²" -> "Коричневый шум 1/f²"
+        "Tibetan Singing Bowls" -> "Тибетские чаши"
+        "4-7-8 Breathing" -> "Дыхание 4-7-8"
+        "Box Breathing" -> "Квадрат 4-4-4-4"
+        "432 Hz Harmonic" -> "Гармония 432 Гц"
+        "528 Hz Solfeggio" -> "Сольфеджио 528 Гц"
+        "Sacred Om 136.1 Hz" -> "Ом 136.1 Гц"
+        else -> s
+    }
+
+    fun loc2(s: String): String = if (!ru()) s else when (s) {
+        "Sound on" -> "Звук включён"
+        "Sound off" -> "Звук выключен"
+        "No Sound" -> "Без звука"
+        "Silent meditation" -> "Тихая медитация"
+        else -> s
+    }
+
     fun soundName(i: Int) = loc(SOUNDS[i.coerceIn(0, SOUNDS.lastIndex)].name)
     fun note(i: Int): String {
         val s = SOUNDS[i.coerceIn(0, SOUNDS.lastIndex)]
-        val base = if (ru()) s.noteRu else s.noteEn
-        return if (s.binaural) (if (ru()) "🎧 Наушники · " else "🎧 Headphones · ") + base else base
+        return if (ru()) s.noteRu else s.noteEn
     }
+    fun title(i: Int): String = header(i) + " · " + soundName(i)
+    fun hint() = if (ru()) "← Свайп звуков →   ↑ Сцена и меню" else "← Swipe sounds →   ↑ Scene & menu"
     fun header(i: Int): String {
         val s = SOUNDS[i.coerceIn(0, SOUNDS.lastIndex)]
-        return when {
-            i == 0 -> loc("Terhon")
-            i >= DSP_FIRST -> loc("Science") + " · " + loc(s.group)
-            i <= SCIENCE_LAST -> loc(s.group)
-            else -> loc("Popular")
-        }
+        return if (ru()) s.category.labelRu else s.category.labelEn
     }
-    fun hint() = if (ru()) "← Свайп звуков →   ↑ Сцена и меню" else "← Swipe sounds →   ↑ Scene & menu"
 
-    val scene = mutableStateOf(false)
+    val scene = mutableStateOf(true)
     private var sceneLoaded = false
     fun scene(c: Context): Boolean {
         if (!sceneLoaded) {
-            scene.value = c.getSharedPreferences("organism_sound", 0).getBoolean("scene", false)
+            scene.value = c.getSharedPreferences("organism_sound", 0).getBoolean("scene", true)
             sceneLoaded = true
         }
         return scene.value
@@ -145,9 +212,7 @@ object OrganismSound {
         sceneLoaded = true
         scene.value = on
     }
-    fun title(i: Int) = SOUNDS[i.coerceIn(0, SOUNDS.lastIndex)].let {
-        if (it.group == "Terhon") soundName(i) else header(i) + " · " + soundName(i)
-    }
+
     private val scape = mutableStateOf(-1)
     fun scape(c: Context): Int {
         if (scape.value < 0) scape.value = c.getSharedPreferences("organism_sound", 0).getInt("sound_v3", 13).coerceIn(0, SOUNDS.lastIndex)
@@ -157,12 +222,55 @@ object OrganismSound {
         val v = ((i % SOUNDS.size) + SOUNDS.size) % SOUNDS.size
         c.getSharedPreferences("organism_sound", 0).edit().putInt("sound_v3", v).apply()
         scape.value = v
+        if (silentMode(c)) setSilentMode(c, false)
     }
-    fun toggle(c: Context): Boolean { val v = !enabled(c); setEnabled(c, v); return v }
+
+    fun toggle(c: Context): Boolean {
+        if (silentMode(c)) {
+            setSilentMode(c, false)
+            setEnabled(c, true)
+            return true
+        }
+        val v = !enabled(c)
+        setEnabled(c, v)
+        return v
+    }
+
     fun setEnabled(c: Context, value: Boolean) {
         c.getSharedPreferences("organism_sound", 0).edit().putBoolean("enabled", value).apply()
         initialized = true
         enabled.value = value
+        if (value && silentMode(c)) {
+            c.getSharedPreferences("organism_sound", 0).edit().putBoolean("silent_mode_v5", false).apply()
+            silentModeState.value = false
+        }
+    }
+
+    fun fadeOutAndDisable(c: Context, onDone: (() -> Unit)? = null) {
+        if (!enabled(c) || silentMode(c)) {
+            setEnabled(c, false)
+            onDone?.invoke()
+            return
+        }
+        val kind = scape(c)
+        when {
+            ScienceAudioEngine.Mode.fromScape(kind) != null -> {
+                ScienceAudioEngine.fadeOutAndStop {
+                    setEnabled(c, false)
+                    onDone?.invoke()
+                }
+            }
+            kind in 1..12 -> {
+                AmbientLoops.fadeOutAndStop {
+                    setEnabled(c, false)
+                    onDone?.invoke()
+                }
+            }
+            else -> {
+                setEnabled(c, false)
+                onDone?.invoke()
+            }
+        }
     }
 
     @Composable fun Ambience() {
@@ -177,8 +285,10 @@ object OrganismSound {
             onDispose { owner.lifecycle.removeObserver(obs) }
         }
         val on = enabled(context)
+        val silent = silentMode(context)
+        val vol = volume(context)
         val audio = remember { context.getSystemService(Context.AUDIO_SERVICE) as AudioManager }
-        val allowed = on && !muted && foreground && !recording.value
+        val allowed = on && !silent && !muted && foreground && !recording.value
         if (!allowed) {
             LaunchedEffect(Unit) { AmbientLoops.stop(); ScienceAudioEngine.stop() }
             return
@@ -205,7 +315,7 @@ object OrganismSound {
         if (dspMode != null) {
             DisposableEffect(dspMode) {
                 AmbientLoops.stop()
-                ScienceAudioEngine.start(dspMode)
+                ScienceAudioEngine.start(dspMode, vol)
                 onDispose { ScienceAudioEngine.stop() }
             }
             return
@@ -213,7 +323,7 @@ object OrganismSound {
         if (kind in 1..12) {
             DisposableEffect(kind) {
                 ScienceAudioEngine.stop()
-                AmbientLoops.start(context, kind)
+                AmbientLoops.start(context, kind, vol)
                 onDispose { AmbientLoops.stop() }
             }
             return
@@ -259,8 +369,11 @@ object OrganismSound {
             }
         }
         key(generation) { AndroidView(factory = { web }, modifier = Modifier.size(1.dp)) }
-        LaunchedEffect(web, ready, currentMode) {
-            if (ready) web.evaluateJavascript("window.terhonStart && window.terhonStart('" + currentMode + "');", null)
+        LaunchedEffect(web, ready, currentMode, vol) {
+            if (ready) {
+                web.evaluateJavascript("window.terhonSetVolume && window.terhonSetVolume(" + vol + ");", null)
+                web.evaluateJavascript("window.terhonStart && window.terhonStart('" + currentMode + "');", null)
+            }
         }
         DisposableEffect(web) {
             onDispose {

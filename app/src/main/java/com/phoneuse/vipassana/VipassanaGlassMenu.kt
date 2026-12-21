@@ -10,7 +10,10 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -19,17 +22,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.phoneuse.organism.Reproduction
+import com.phoneuse.ui.chat.SceneImages
 import com.phoneuse.ui.chat.glass
-import com.phoneuse.ui.theme.pu
 import com.phoneuse.ui.voice.OrganismSound
-import kotlinx.coroutines.launch
-
-private const val VIPASSANA_DOWNLOAD_URL = "https://github.com/farulev/terhon-site/releases/latest/download/terhon-zen-latest.apk"
+import com.phoneuse.ui.voice.ScienceAudioEngine
+import kotlin.math.roundToInt
 
 @Composable
 fun VipassanaGlassMenu(
@@ -38,6 +41,8 @@ fun VipassanaGlassMenu(
     companionMode: String,
     onSelectCompanionMode: (String) -> Unit,
     selectedTimerMinutes: Int,
+    bellEnabled: Boolean,
+    onToggleBell: (Boolean) -> Unit,
     onSelectTimerMinutes: (Int) -> Unit,
     historyEnabled: Boolean,
     onToggleHistory: (Boolean) -> Unit,
@@ -47,174 +52,347 @@ fun VipassanaGlassMenu(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val c = pu
     val ru = com.phoneuse.i18n.Lang.tag == "ru"
-    val currentScape = OrganismSound.scape(context)
-    val sceneOn = OrganismSound.scene(context)
     val profile = remember(context) { VipassanaOfflineAi.detectProfile(context) }
     val aiState by VipassanaOfflineAi.state.collectAsState()
-    var sharingApk by remember { mutableStateOf(false) }
+    val currentScape = OrganismSound.scape(context)
+    val soundOn = OrganismSound.enabled(context)
+    val silentOn = OrganismSound.silentMode(context)
+    val sceneOn = OrganismSound.scene(context)
+    val volume = OrganismSound.volume(context)
+    val isPro = TerhonProManager.isPro.value
+    val proInfo = TerhonProManager.activeInfo.value
 
-    val surfaceBg = if (darkTheme) Color(0xE8100E0C) else Color(0xF0F7F4EF)
-    val cardBg = if (darkTheme) Color(0x22FFFFFF) else Color(0x14000000)
-    val accent = Color(0xFFF69915)
+    var selectedCategory by remember {
+        mutableStateOf(
+            if (silentOn) null else OrganismSound.SOUNDS[currentScape.coerceIn(0, OrganismSound.SOUNDS.lastIndex)].category
+        )
+    }
+    var customMin by remember { mutableIntStateOf(if (selectedTimerMinutes > 0) selectedTimerMinutes else 15) }
+    var licenseDialogOpen by remember { mutableStateOf(false) }
+    var licenseInput by remember { mutableStateOf("") }
+    var licenseError by remember { mutableStateOf<String?>(null) }
+
+    val bg = if (darkTheme) Color(0xD80A0A0D) else Color(0xE8F7F4EF)
     val ink = if (darkTheme) Color.White else Color(0xFF1A1612)
     val inkSub = if (darkTheme) Color(0xFFBBA894) else Color(0xFF6B5E50)
+    val accent = Color(0xFFF69915)
 
     Box(
         Modifier
             .fillMaxSize()
             .background(Color(0x88000000))
-            .clickable { onDismiss() },
+            .clickable(onClick = onDismiss),
         contentAlignment = Alignment.BottomCenter,
     ) {
         Column(
             Modifier
                 .fillMaxWidth()
-                .fillMaxHeight(0.84f)
+                .fillMaxHeight(0.86f)
                 .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
-                .background(surfaceBg)
-                .border(0.8.dp, Color(0x40FFFFFF), RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+                .glass(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+                .background(bg)
                 .clickable(enabled = false) {}
-                .navigationBarsPadding()
                 .padding(horizontal = 20.dp, vertical = 14.dp)
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            // Grabber handle
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            Box(
+                Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .width(42.dp)
+                    .height(4.dp)
+                    .clip(RoundedCornerShape(2.dp))
+                    .background(inkSub.copy(alpha = 0.45f)),
+            )
+
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Terhon Zen", color = ink, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        (if (ru) aiState.statusRu else aiState.statusEn) + " · RAM " + profile.totalRamGb + " GB",
+                        color = inkSub,
+                        fontSize = 12.sp,
+                    )
+                }
+                if (isPro) {
+                    Box(
+                        Modifier
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(accent.copy(alpha = 0.22f))
+                            .border(0.8.dp, accent, RoundedCornerShape(14.dp))
+                            .padding(horizontal = 10.dp, vertical = 5.dp),
+                    ) {
+                        Text("PRO", color = accent, fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                    }
+                    Spacer(Modifier.width(8.dp))
+                }
                 Box(
                     Modifier
-                        .width(42.dp)
-                        .height(4.dp)
-                        .clip(RoundedCornerShape(2.dp))
-                        .background(inkSub.copy(alpha = 0.45f))
-                        .clickable { onDismiss() },
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(accent.copy(alpha = 0.16f))
+                        .border(0.8.dp, accent.copy(alpha = 0.55f), RoundedCornerShape(16.dp))
+                        .clickable(onClick = onDismiss)
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                ) {
+                    Text(if (ru) "Готово" else "Done", color = accent, fontSize = 12.5.sp, fontWeight = FontWeight.Medium)
+                }
+            }
+
+            // 1. Comfortable Volume Control (default 40%)
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(ink.copy(alpha = 0.06f))
+                    .border(0.6.dp, ink.copy(alpha = 0.14f), RoundedCornerShape(18.dp))
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        if (ru) "Громкость звука" else "Playback Volume",
+                        color = ink,
+                        fontSize = 13.5.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        if (silentOn) (if (ru) "Без звука" else "No Sound") else ((volume * 100f).roundToInt().toString() + "%"),
+                        color = accent,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+                Slider(
+                    value = if (silentOn) 0f else volume,
+                    onValueChange = { v ->
+                        if (silentOn && v > 0.02f) OrganismSound.setSilentMode(context, false)
+                        OrganismSound.setVolume(context, v)
+                    },
+                    valueRange = 0f..1f,
+                    colors = SliderDefaults.colors(
+                        thumbColor = accent,
+                        activeTrackColor = accent,
+                        inactiveTrackColor = ink.copy(alpha = 0.2f),
+                    ),
                 )
             }
 
-            // Header: Theme + Scene toggles
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Terhon Zen", color = ink, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                GlassChip(
-                    label = if (sceneOn) (if (ru) "Сцена: Вкл" else "Scene: On") else (if (ru) "Сцена: Выкл" else "Scene: Off"),
-                    active = sceneOn,
-                    ink = ink,
-                    accent = accent,
-                    onClick = { OrganismSound.setScene(context, !sceneOn) },
+            // 2. Categorized Soundscapes + Silent / No Sound Mode
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    if (ru) "Звуки медитации и науки" else "Meditation & Science Sounds",
+                    color = inkSub,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
                 )
-                GlassChip(
-                    label = if (darkTheme) (if (ru) "Тёмная" else "Dark") else (if (ru) "Светлая" else "Light"),
-                    active = true,
-                    ink = ink,
-                    accent = accent,
-                    onClick = onToggleTheme,
-                )
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    GlassChip(
+                        label = if (ru) "Без звука" else "No Sound",
+                        active = silentOn,
+                        ink = ink,
+                        accent = accent,
+                        onClick = {
+                            selectedCategory = null
+                            OrganismSound.setSilentMode(context, true)
+                        },
+                    )
+                    OrganismSound.Category.entries.forEach { cat ->
+                        GlassChip(
+                            label = if (ru) cat.labelRu else cat.labelEn,
+                            active = !silentOn && selectedCategory == cat,
+                            ink = ink,
+                            accent = accent,
+                            onClick = {
+                                selectedCategory = cat
+                                if (silentOn) OrganismSound.setSilentMode(context, false)
+                            },
+                        )
+                    }
+                }
+                if (silentOn) {
+                    Text(
+                        if (ru) "Режим тихой медитации активен — звук полностью выключен (таймер и фото работают)." else "Silent meditation active — zero ambient audio (timer & photos stay active).",
+                        color = inkSub,
+                        fontSize = 12.sp,
+                    )
+                } else {
+                    val cat = selectedCategory ?: OrganismSound.Category.BINAURAL
+                    val indices = OrganismSound.indicesForCategory(cat)
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        indices.forEach { idx ->
+                            val active = soundOn && !silentOn && currentScape == idx
+                            GlassChip(
+                                label = OrganismSound.soundName(idx),
+                                active = active,
+                                ink = ink,
+                                accent = accent,
+                                onClick = {
+                                    OrganismSound.setSilentMode(context, false)
+                                    OrganismSound.setScape(context, idx)
+                                    OrganismSound.setEnabled(context, true)
+                                    SceneImages.nextUniquePhoto()
+                                },
+                            )
+                        }
+                    }
+                    Text(
+                        OrganismSound.note(currentScape),
+                        color = inkSub,
+                        fontSize = 11.5.sp,
+                    )
+                }
             }
 
-            // Brain / Organism / Swarm mode selector (kept per Rodion)
+            // 3. Unique Background Photos (35 curated scenes, zero repeats)
             Row(
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(18.dp))
-                    .background(cardBg)
-                    .padding(4.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    .background(ink.copy(alpha = 0.06f))
+                    .border(0.6.dp, ink.copy(alpha = 0.14f), RoundedCornerShape(18.dp))
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                listOf(
-                    Triple("brain", "Brain", if (ru) "Мозг" else "Brain"),
-                    Triple("organism", "Organism", if (ru) "Организм" else "Organism"),
-                    Triple("swarm", "Swarm", if (ru) "Рой" else "Swarm"),
-                ).forEach { (id, _, label) ->
-                    val active = companionMode == id
-                    Box(
-                        Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(if (active) accent.copy(alpha = 0.24f) else Color.Transparent)
-                            .border(if (active) 1.dp else 0.dp, if (active) accent else Color.Transparent, RoundedCornerShape(14.dp))
-                            .clickable { onSelectCompanionMode(id) }
-                            .padding(vertical = 9.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(label, color = if (active) accent else ink, fontSize = 13.sp, fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal)
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        if (ru) "Фоновые фото (" + SceneImages.photoCount + " уникальных)" else "Scene Photos (" + SceneImages.photoCount + " unique)",
+                        color = ink,
+                        fontSize = 13.5.sp,
+                        fontWeight = FontWeight.Medium,
+                    )
+                    Text(
+                        if (ru) "Без повторов — каждое фото в очереди" else "Zero repeats — full Fisher-Yates shuffle",
+                        color = inkSub,
+                        fontSize = 11.5.sp,
+                    )
+                }
+                GlassChip(
+                    label = if (ru) "Следующее" else "Next photo",
+                    active = sceneOn,
+                    ink = ink,
+                    accent = accent,
+                    onClick = {
+                        OrganismSound.setScene(context, true)
+                        SceneImages.nextUniquePhoto()
+                    },
+                )
+            }
+
+            // 4. Meditation Timer (5..60m, custom, ∞, singing bowl bell toggle)
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    if (ru) "Таймер медитации" else "Meditation Timer",
+                    color = inkSub,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val presets = listOf(0 to "∞", 5 to "5m", 10 to "10m", 15 to "15m", 20 to "20m", 30 to "30m", 45 to "45m", 60 to "60m")
+                    presets.forEach { (mins, label) ->
+                        GlassChip(
+                            label = label,
+                            active = selectedTimerMinutes == mins,
+                            ink = ink,
+                            accent = accent,
+                            onClick = { onSelectTimerMinutes(mins) },
+                        )
                     }
+                }
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(if (ru) "Свой:" else "Custom:", color = inkSub, fontSize = 12.sp)
+                    GlassChip(label = "−5", active = false, ink = ink, accent = accent) {
+                        customMin = (customMin - 5).coerceAtLeast(1)
+                    }
+                    Text(
+                        customMin.toString() + (if (ru) " мин" else " min"),
+                        color = ink,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    GlassChip(label = "+5", active = false, ink = ink, accent = accent) {
+                        customMin = (customMin + 5).coerceAtMost(180)
+                    }
+                    Spacer(Modifier.weight(1f))
+                    GlassChip(
+                        label = if (ru) "Старт" else "Start",
+                        active = true,
+                        ink = ink,
+                        accent = accent,
+                        onClick = { onSelectTimerMinutes(customMin) },
+                    )
+                }
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(if (ru) "Тибетский колокол (старт и финиш)" else "Singing Bowl Bell (start & end)", color = ink, fontSize = 13.5.sp)
+                        Text(if (ru) "Работает и в режиме «Без звука»" else "Works even in No Sound mode", color = inkSub, fontSize = 11.5.sp)
+                    }
+                    Switch(
+                        checked = bellEnabled,
+                        onCheckedChange = onToggleBell,
+                        colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = accent),
+                    )
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    GlassChip(
+                        label = if (ru) "Звук колокола" else "Test Bell",
+                        active = false,
+                        ink = ink,
+                        accent = accent,
+                        onClick = { ScienceAudioEngine.playIntervalBell() },
+                    )
+                    GlassChip(
+                        label = if (sceneOn) (if (ru) "Скрыть фото" else "Hide Scene") else (if (ru) "Показать фото" else "Show Scene"),
+                        active = sceneOn,
+                        ink = ink,
+                        accent = accent,
+                        onClick = { OrganismSound.setScene(context, !sceneOn) },
+                    )
                 }
             }
 
-            // Vipassana Session Timer & Bell
+            // 5. AI Companion Mode
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(if (ru) "Таймер випассаны (с колоколом)" else "Vipassana Timer (with bowl bell)", color = inkSub, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                Text(if (ru) "Режим офлайн-ИИ" else "Offline AI Mode", color = inkSub, fontSize = 12.sp, fontWeight = FontWeight.Medium)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf(0, 10, 20, 30, 60).forEach { mins ->
-                        val label = if (mins == 0) (if (ru) "Без" else "Off") else "${mins}m"
-                        Box(Modifier.weight(1f)) {
-                            GlassChip(
-                                label = label,
-                                active = selectedTimerMinutes == mins,
-                                ink = ink,
-                                accent = accent,
-                                modifier = Modifier.fillMaxWidth(),
-                                onClick = { onSelectTimerMinutes(mins) },
-                            )
-                        }
-                    }
-                }
-            }
-
-            // Science-backed & Original Soundscapes
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(if (ru) "Научные звуки для медитации и фокуса" else "Science-Backed Meditation & Focus", color = inkSub, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    (13..20).forEach { idx ->
-                        val s = OrganismSound.SOUNDS[idx]
-                        val prefix = if (s.binaural) "🎧 " else ""
+                    val modes = listOf(
+                        "brain" to (if (ru) "Випассана" else "Vipassana"),
+                        "swarm" to (if (ru) "Нейронаука" else "Neuroscience"),
+                        "agent" to (if (ru) "Наставник" else "Guide"),
+                    )
+                    modes.forEach { (id, label) ->
                         GlassChip(
-                            label = prefix + OrganismSound.soundName(idx),
-                            active = currentScape == idx,
+                            label = label,
+                            active = companionMode == id,
                             ink = ink,
                             accent = accent,
-                            onClick = {
-                                OrganismSound.setScape(context, idx)
-                                if (!OrganismSound.enabled(context)) OrganismSound.setEnabled(context, true)
-                            },
-                        )
-                    }
-                }
-                Text(if (ru) "Оригинальные звуки и природа" else "Original & Nature Soundscapes", color = inkSub, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    (0..12).forEach { idx ->
-                        GlassChip(
-                            label = OrganismSound.soundName(idx),
-                            active = currentScape == idx,
-                            ink = ink,
-                            accent = accent,
-                            onClick = {
-                                OrganismSound.setScape(context, idx)
-                                if (!OrganismSound.enabled(context)) OrganismSound.setEnabled(context, true)
-                            },
+                            modifier = Modifier.weight(1f),
+                            onClick = { onSelectCompanionMode(id) },
                         )
                     }
                 }
             }
 
-            // Guided Vipassana Quick-Starts
+            // 6. Guided Vipassana Quick-Starts
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(if (ru) "Инструкции по випассане" else "Guided Vipassana", color = inkSub, fontSize = 12.sp, fontWeight = FontWeight.Medium)
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    val guides = if (ru) listOf(
-                        "Анапана (дыхание)" to "Проведи короткую инструкцию по Анапане — наблюдению за естественным дыханием перед випассаной.",
-                        "Сканирование тела" to "Объясни шаг за шагом, как делать сканирование ощущений тела в випассане.",
-                        "Аничча и покой" to "Что такое Аничча и Упеккха в випассане и как применять их к неприятным ощущениям?",
-                        "Поза и боль" to "Как правильно сидеть в медитации и что делать, если затекают ноги или отвлекают мысли?",
+                    val prompts = if (ru) listOf(
+                        "Анапана (дыхание)" to "Проведи короткую практику анапаны: наблюдение естественного дыхания.",
+                        "Сканирование тела" to "Объясни пошаговое сканирование тела в випассане от макушки до стоп.",
+                        "Равностность" to "Расскажи про Аниччу и Упеккху — как наблюдать дискомфорт без реакции.",
                     ) else listOf(
                         "Anapana (Breath)" to "Guide me through Anapana natural breath awareness to start Vipassana.",
                         "Body Scan" to "Walk me step by step through Vipassana head-to-toe body scanning.",
                         "Equanimity" to "Explain Anicca and Upekkha in Vipassana and how to observe discomfort.",
-                        "Posture & Mind" to "Give practical tips for meditation posture and handling a wandering mind.",
                     )
-                    guides.forEach { (title, prompt) ->
+                    prompts.forEach { (title, prompt) ->
                         GlassChip(
                             label = title,
                             active = false,
@@ -226,12 +404,13 @@ fun VipassanaGlassMenu(
                 }
             }
 
-            // Pro section (all unlocked in this version) + Optional History toggle
+            // 7. Terhon Zen Pro (Offline Cryptographic License + Auto-Return Checkout)
             Column(
                 Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(18.dp))
-                    .background(cardBg)
+                    .background(accent.copy(alpha = if (isPro) 0.14f else 0.08f))
+                    .border(0.8.dp, accent.copy(alpha = if (isPro) 0.65f else 0.32f), RoundedCornerShape(18.dp))
                     .padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
@@ -240,38 +419,60 @@ fun VipassanaGlassMenu(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Column(Modifier.weight(1f)) {
-                        Text("Terhon Pro", color = accent, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold)
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
-                            if (ru) "Все 21 звук и оффлайн-ИИ бесплатны навсегда." else "All 21 sounds & offline AI are free forever.",
+                            if (isPro) {
+                                val t = proInfo?.tier
+                                val tierText = if (ru) (t?.labelRu ?: "Pro") else (t?.labelEn ?: "Pro")
+                                "Terhon Zen " + tierText + " · " + (if (ru) "Активен" else "Active")
+                            } else {
+                                "Terhon Zen Pro"
+                            },
+                            color = accent,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        Text(
+                            if (isPro) {
+                                if (ru) "Офлайн-лицензия подтверждена. Все функции открыты навсегда." else "Offline license verified. Full access unlocked."
+                            } else {
+                                if (ru) "После оплаты на terhon.com вернитесь по ссылке или введите офлайн-код лицензии." else "After checkout on terhon.com, return automatically or enter your offline license code."
+                            },
                             color = inkSub,
                             fontSize = 11.5.sp,
                         )
                     }
-                    Box(
-                        Modifier
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(accent.copy(alpha = 0.18f))
-                            .border(0.8.dp, accent.copy(alpha = 0.7f), RoundedCornerShape(14.dp))
-                            .clickable {
+                }
+                if (!isPro) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        GlassChip(
+                            label = if (ru) "Купить Pro" else "Buy Pro",
+                            active = true,
+                            ink = ink,
+                            accent = accent,
+                            modifier = Modifier.weight(1f),
+                            onClick = {
                                 runCatching {
-                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://terhon.com/")))
+                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(TerhonProLicense.CHECKOUT_URL)))
                                 }
-                            }
-                            .padding(horizontal = 12.dp, vertical = 7.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            if (ru) "Получить Pro" else "Get Pro",
-                            color = accent,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
+                            },
+                        )
+                        GlassChip(
+                            label = if (ru) "Ввести код" else "Enter License Code",
+                            active = false,
+                            ink = ink,
+                            accent = accent,
+                            modifier = Modifier.weight(1f),
+                            onClick = {
+                                licenseError = null
+                                licenseDialogOpen = true
+                            },
                         )
                     }
                 }
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(if (ru) "Сохранять историю чата" else "Keep Chat History", color = ink, fontSize = 14.sp)
+                        Text(if (ru) "Сохранять историю чата" else "Keep Chat History", color = ink, fontSize = 13.5.sp)
                         Text(if (ru) "Выключено по умолчанию для чистоты" else "Off by default for a clean mind", color = inkSub, fontSize = 11.5.sp)
                     }
                     Switch(
@@ -295,80 +496,31 @@ fun VipassanaGlassMenu(
                 }
             }
 
-            // Auto-selected Offline Model & RAM info (no settings needed)
+            // 8. Theme toggle
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(if (ru) "Тёмная тема" else "Dark Theme", color = ink, fontSize = 14.sp)
+                    Text(if (ru) "Спокойный чёрный фон для медитации" else "Calm black canvas for meditation", color = inkSub, fontSize = 11.5.sp)
+                }
+                Switch(
+                    checked = darkTheme,
+                    onCheckedChange = { onToggleTheme() },
+                    colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = accent),
+                )
+            }
+
+            // 9. Creator attribution footer
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(cardBg)
-                    .padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Text(profile.badge(ru), color = ink, fontSize = 12.5.sp, fontWeight = FontWeight.Medium)
-                Text(if (ru) aiState.statusRu else aiState.statusEn, color = inkSub, fontSize = 11.5.sp)
-            }
-
-            // Share APK (kept per Rodion)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Box(
-                    Modifier
-                        .weight(1f)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(accent.copy(alpha = 0.22f))
-                        .border(1.dp, accent, RoundedCornerShape(16.dp))
-                        .clickable(enabled = !sharingApk) {
-                            sharingApk = true
-                            scope.launch {
-                                try {
-                                    val apk = Reproduction.prepareApk(context)
-                                    Reproduction.shareApk(context, apk)
-                                } catch (e: Exception) {
-                                    Toast.makeText(context, e.message ?: "Unable to share APK", Toast.LENGTH_LONG).show()
-                                } finally {
-                                    sharingApk = false
-                                }
-                            }
-                        }
-                        .padding(vertical = 12.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        if (sharingApk) (if (ru) "Подготовка APK..." else "Preparing APK...") else (if (ru) "Поделиться APK" else "Share APK"),
-                        color = accent,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                }
-                Box(
-                    Modifier
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(cardBg)
-                        .clickable {
-                            val share = Intent(Intent.ACTION_SEND).apply {
-                                type = "text/plain"
-                                putExtra(Intent.EXTRA_TEXT, "Terhon Zen — Offline Meditation & AI: $VIPASSANA_DOWNLOAD_URL")
-                            }
-                            context.startActivity(Intent.createChooser(share, if (ru) "Поделиться ссылкой" else "Share link"))
-                        }
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(if (ru) "Ссылка" else "Link", color = ink, fontSize = 14.sp)
-                }
-            }
-
-            // Subtle creator credit footer below Share APK
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(top = 4.dp, bottom = 6.dp),
+                    .padding(top = 4.dp, bottom = 10.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text(
-                    if (ru) "Создатель: Родион Фарулев" else "Created by Rodion Farulev",
-                    color = inkSub.copy(alpha = 0.78f),
-                    fontSize = 11.5.sp,
+                    if (ru) "Создано Родионом Фарулёвым" else "Created by Rodion Farulev",
+                    color = inkSub,
+                    fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                 )
                 Row(
@@ -395,6 +547,94 @@ fun VipassanaGlassMenu(
                 }
             }
         }
+
+        // Offline License Code Entry Dialog
+        if (licenseDialogOpen) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(Color(0xAA000000))
+                    .clickable { licenseDialogOpen = false },
+                contentAlignment = Alignment.Center,
+            ) {
+                Column(
+                    Modifier
+                        .fillMaxWidth(0.88f)
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(if (darkTheme) Color(0xF5141210) else Color(0xFAFFFFFF))
+                        .border(1.dp, accent.copy(alpha = 0.55f), RoundedCornerShape(24.dp))
+                        .clickable(enabled = false) {}
+                        .padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(
+                        if (ru) "Активация Pro по коду" else "Activate Pro License",
+                        color = ink,
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    Text(
+                        if (ru) "Работает 100% офлайн. Вставьте код лицензии вида TZEN-..." else "Works 100% offline. Paste your TZEN-... license code.",
+                        color = inkSub,
+                        fontSize = 12.5.sp,
+                    )
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(ink.copy(alpha = 0.08f))
+                            .border(0.8.dp, ink.copy(alpha = 0.25f), RoundedCornerShape(14.dp))
+                            .padding(horizontal = 12.dp, vertical = 12.dp),
+                    ) {
+                        if (licenseInput.isEmpty()) {
+                            Text("TZEN-...", color = inkSub.copy(alpha = 0.7f), fontSize = 13.sp)
+                        }
+                        BasicTextField(
+                            value = licenseInput,
+                            onValueChange = { licenseInput = it; licenseError = null },
+                            textStyle = TextStyle(color = ink, fontSize = 13.sp),
+                            cursorBrush = SolidColor(accent),
+                            maxLines = 4,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                    licenseError?.let { err ->
+                        Text(err, color = Color(0xFFFF6B6B), fontSize = 12.sp)
+                    }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        GlassChip(
+                            label = if (ru) "Отмена" else "Cancel",
+                            active = false,
+                            ink = ink,
+                            accent = accent,
+                            modifier = Modifier.weight(1f),
+                            onClick = { licenseDialogOpen = false },
+                        )
+                        GlassChip(
+                            label = if (ru) "Активировать" else "Activate",
+                            active = true,
+                            ink = ink,
+                            accent = accent,
+                            modifier = Modifier.weight(1f),
+                            onClick = {
+                                val res = TerhonProManager.activate(context, licenseInput)
+                                if (res != null) {
+                                    licenseDialogOpen = false
+                                    licenseInput = ""
+                                    Toast.makeText(
+                                        context,
+                                        if (ru) "Terhon Zen Pro активирован!" else "Terhon Zen Pro activated!",
+                                        Toast.LENGTH_LONG,
+                                    ).show()
+                                } else {
+                                    licenseError = if (ru) "Неверный код лицензии. Проверьте, что код скопирован целиком." else "Invalid license code. Please check that you pasted the full code."
+                                }
+                            },
+                        )
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -416,6 +656,12 @@ private fun GlassChip(
             .padding(horizontal = 12.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, color = if (active) accent else ink, fontSize = 12.5.sp, fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1)
+        Text(
+            label,
+            color = if (active) accent else ink,
+            fontSize = 12.5.sp,
+            fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
+            maxLines = 1,
+        )
     }
 }
