@@ -413,6 +413,15 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                                         )
                                     }
                                 }
+                                if (isBreathPacer) {
+                                    Canvas(Modifier.fillMaxSize()) {
+                                        drawCircle(
+                                            color = accent.copy(alpha = 0.14f + 0.28f * liveBreath),
+                                            radius = size.minDimension * (0.42f + 0.07f * liveBreath),
+                                            style = Stroke(width = 2.dp.toPx()),
+                                        )
+                                    }
+                                }
                                 HeartbeatLogo(phase = if (soundPlaying) "thinking" else "idle", modifier = Modifier.size(120.dp))
 
                             }

@@ -103,6 +103,18 @@ object SceneImages {
         R.drawable.scene_pro_midnight_ocean, // 47: Midnight Ocean (Nocturnal Moonlit Surf)
         R.drawable.scene_pro_alpine_mist,    // 48: Alpine Mist (Misty Blue Mountains Fog)
         R.drawable.scene_pro_thermal_spring, // 49: Thermal Spring (Steaming Golden Dawn Hot Spring)
+        R.drawable.scene_v14_shishi_odoshi,  // 50: Shishi-odoshi (Japanese Bamboo Water Fountain)
+        R.drawable.scene_v14_bamboo_grove,   // 51: Kyoto Bamboo Grove (Arashiyama Sunlit Bamboo)
+        R.drawable.scene_v14_temple_rain,    // 52: Temple Roof Rain (Kyoto Nanzen-ji Maple & Eaves)
+        R.drawable.scene_v14_furin_chimes,   // 53: Fūrin Wind Chimes (Japanese Glass Wind Chimes)
+        R.drawable.scene_v14_singing_bowl,   // 54: Tibetan Singing Bowl (Golden Engraved Singing Bowl)
+        R.drawable.scene_v14_azure_onsen,    // 55: Azure Onsen Spring (Biei Turquoise Mineral Pond)
+        R.drawable.scene_v14_zen_night,      // 56: Zen Garden Night (Kiyomizu-dera Illuminated Night)
+        R.drawable.scene_v14_monastery_dawn, // 57: Monastery Morning (Paro Taktsang Himalayan Dawn)
+        R.drawable.scene_v14_vipassana_scan, // 58: Vipassana Body Scan (Golden Buddhist Temple)
+        R.drawable.scene_v14_metta_lotus,    // 59: Metta Bhavana (Sacred Pink Lotus on Pond)
+        R.drawable.scene_v14_zen_counting,   // 60: Zen Breath Counting 1–10 (Ryōan-ji Zen Sand Garden)
+        R.drawable.scene_v14_coherent_breath,// 61: Coherent Breathing 5.5s (Itsukushima Torii Sunrise)
     )
 
     fun resFor(scapeIndex: Int, silent: Boolean): Int =

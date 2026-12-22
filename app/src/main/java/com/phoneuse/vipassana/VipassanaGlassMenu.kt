@@ -187,6 +187,7 @@ fun VipassanaGlassMenu(
                     }
                     OrganismSound.Category.entries.forEach { cat ->
                         val shortLabel = when (cat) {
+                            OrganismSound.Category.VIPASSANA_BREATH -> if (ru) "Випассана" else "Vipassana"
                             OrganismSound.Category.BINAURAL -> if (ru) "Наука" else "Binaural"
                             OrganismSound.Category.SCIENCE_MEDITATION -> if (ru) "Медитация" else "Meditation"
                             OrganismSound.Category.NATURE -> if (ru) "Природа" else "Nature"
@@ -530,7 +531,7 @@ fun VipassanaGlassMenu(
                     )
                     Text(
                         if (ru) "Бесплатно уже доступны 35 звуков, таймер и безлимитный ИИ. Pro открывает 15+ дополнительных профессиональных звуков и сцен."
-                        else "Free already includes 35 sounds, timer & unlimited AI. Pro unlocks 15+ extra professional sounds & scenes.",
+                        else "Free already includes 47 sounds, timer & unlimited AI. Pro unlocks 15+ extra professional sounds & scenes.",
                         color = inkSub,
                         fontSize = 13.5.sp,
                     )

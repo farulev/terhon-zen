@@ -72,6 +72,7 @@ object OrganismSound {
     }
 
     enum class Category(val labelEn: String, val labelRu: String) {
+        VIPASSANA_BREATH("Vipassana & Breathing", "Випассана и дыхание"),
         BINAURAL("Binaural", "Бинауральные"),
         SCIENCE_MEDITATION("Meditation & Science", "Наука и медитация"),
         NATURE("Nature", "Природа"),
@@ -108,8 +109,8 @@ object OrganismSound {
         Scape("Science", "Pink Noise 1/f", Category.SCIENCE_MEDITATION, noteEn = "Calibrated stereo 1/f · Sleep & focus", noteRu = "Калиброванный 1/f · Сон и фокус"),
         Scape("Science", "Brown Noise 1/f²", Category.SCIENCE_MEDITATION, noteEn = "Deep warm 1/f² · Calming & grounding", noteRu = "Глубокий тёплый 1/f² · Спокойствие"),
         Scape("Meditation", "Tibetan Singing Bowls", Category.SCIENCE_MEDITATION, noteEn = "Multi-partial overtones + slow strikes", noteRu = "Обертоны поющих чаш + мягкие удары"),
-        Scape("Breath", "4-7-8 Breathing", Category.SCIENCE_MEDITATION, noteEn = "4s inhale · 7s hold · 8s exhale guide", noteRu = "Вдох 4 с · Задержка 7 с · Выдох 8 с"),
-        Scape("Breath", "Box Breathing", Category.SCIENCE_MEDITATION, noteEn = "4-4-4-4 rhythmic breath reset", noteRu = "Квадратное дыхание 4-4-4-4"),
+        Scape("Breath", "4-7-8 Breathing", Category.VIPASSANA_BREATH, noteEn = "4s inhale · 7s hold · 8s exhale guide", noteRu = "Вдох 4 с · Задержка 7 с · Выдох 8 с"),
+        Scape("Breath", "Box Breathing", Category.VIPASSANA_BREATH, noteEn = "4-4-4-4 rhythmic breath reset", noteRu = "Квадратное дыхание 4-4-4-4"),
         Scape("Binaural", "Delta 2 Hz", Category.BINAURAL, binaural = true, noteEn = "136.1/138.1 Hz Om · Deep sleep (headphones)", noteRu = "136.1/138.1 Гц · Глубокий сон (наушники)"),
         Scape("Resonance", "432 Hz Harmonic", Category.SCIENCE_MEDITATION, noteEn = "Warm 432 Hz acoustic drone (no headphones)", noteRu = "Тёплый дрон 432 Гц (без наушников)"),
         Scape("Resonance", "528 Hz Solfeggio", Category.SCIENCE_MEDITATION, noteEn = "528 Hz harmonic resonance (no headphones)", noteRu = "Резонанс 528 Гц (без наушников)"),
@@ -119,7 +120,7 @@ object OrganismSound {
         Scape("Nature", "Winter silence", Category.NATURE, noteEn = "Muffled winter snowfall hush", noteRu = "Приглушённая зимняя тишина"),
         Scape("Nature", "Deep cave", Category.NATURE, noteEn = "Subterranean acoustic resonance", noteRu = "Глубокий резонанс пещеры"),
         Scape("Meditation", "Monastery gong", Category.SCIENCE_MEDITATION, noteEn = "Deep bronze Vipassana gong", noteRu = "Глубокий бронзовый гонг випассаны"),
-        Scape("Breath", "Anapana breath", Category.SCIENCE_MEDITATION, noteEn = "Gentle nostril-breath acoustic pacer", noteRu = "Мягкий ритм дыхания Анапана"),
+        Scape("Breath", "Anapana breath", Category.VIPASSANA_BREATH, noteEn = "Gentle nostril-breath acoustic pacer", noteRu = "Мягкий ритм дыхания Анапана"),
         Scape("Binaural", "Schumann 7.83 Hz", Category.BINAURAL, binaural = true, noteEn = "Earth ELF resonance (headphones)", noteRu = "Резонанс Шумана 7.83 Гц (наушники)"),
         Scape("Science", "Isochronic Theta 5.5 Hz", Category.BINAURAL, noteEn = "Deep theta pulse (no headphones)", noteRu = "Изохронная тета 5.5 Гц (без наушников)"),
         Scape("Resonance", "174 Hz Grounding", Category.SCIENCE_MEDITATION, noteEn = "Low body-scan grounding drone", noteRu = "Заземление 174 Гц для скана тела"),
@@ -140,14 +141,29 @@ object OrganismSound {
         Scape("Nature", "Midnight Ocean", Category.NATURE, noteEn = "Slow heavy deep-bass nocturnal swells", noteRu = "Полуночный глубокий океан", isProOnly = true, requiresHeadphones = false),
         Scape("Nature", "Alpine Mist", Category.NATURE, noteEn = "High-altitude quiet mountain air", noteRu = "Высокогорный туман и воздух", isProOnly = true, requiresHeadphones = false),
         Scape("Nature", "Thermal Spring", Category.NATURE, noteEn = "Warm subterranean mineral water flow", noteRu = "Тёплый термальный источник", isProOnly = true, requiresHeadphones = false),
+        // v1.0.14 Japanese, Buddhist Zen & Nature Collection (50..57) — FREE
+        Scape("Nature", "Shishi-odoshi", Category.NATURE, noteEn = "Japanese bamboo water fountain clack & trickle", noteRu = "Японский бамбуковый фонтан и ручей"),
+        Scape("Nature", "Kyoto Bamboo Grove", Category.NATURE, noteEn = "Gentle breeze rustling tall Kyoto bamboo stalks", noteRu = "Ветер в высокой бамбуковой роще Киото"),
+        Scape("Nature", "Temple Roof Rain", Category.NATURE, noteEn = "Warm rain on wooden temple eaves & garden stones", noteRu = "Тёплый дождь по крыше храма и камням сада"),
+        Scape("Nature", "Fūrin Wind Chimes", Category.NATURE, noteEn = "Crystalline Japanese glass chimes in summer breeze", noteRu = "Хрустальные японские колокольчики фурин"),
+        Scape("Meditation", "Tibetan Singing Bowl", Category.SCIENCE_MEDITATION, noteEn = "Warm bronze singing bowl overtones & distant gong", noteRu = "Тёплые обертоны тибетской чаши и гонга"),
+        Scape("Nature", "Azure Onsen Spring", Category.NATURE, noteEn = "Gentle bubbling azure geothermal mineral pool", noteRu = "Лазурный горячий источник и мягкий пар"),
+        Scape("Nature", "Zen Garden Night", Category.NATURE, noteEn = "Summer evening crickets, pond ripples & cicadas", noteRu = "Ночной японский сад, сверчки и тихий пруд"),
+        Scape("Nature", "Monastery Morning", Category.NATURE, noteEn = "Mountain dawn wind, birdsong & distant temple bell", noteRu = "Горный рассвет, птицы и далёкий колокол"),
+        // v1.0.14 Vipassana & Breathing Practices (58..61) — FREE
+        Scape("Vipassana", "Vipassana Body Scan", Category.VIPASSANA_BREATH, noteEn = "Mindful head-to-toe body scan with meditation bell", noteRu = "Осознанное сканирование тела с мягким колоколом"),
+        Scape("Vipassana", "Metta Bhavana", Category.VIPASSANA_BREATH, noteEn = "Warm loving-kindness practice & gentle prompts", noteRu = "Практика любящей доброты (Метта)"),
+        Scape("Breath", "Zen Breath Counting 1–10", Category.VIPASSANA_BREATH, noteEn = "Classic Susokukan counting 1–10 with breath pacer", noteRu = "Дзен-счёт дыхания от 1 до 10 с ритмом"),
+        Scape("Breath", "Coherent Breathing 5.5s", Category.VIPASSANA_BREATH, noteEn = "5.5s inhale · 5.5s exhale heart-rate coherence", noteRu = "Вдох 5.5 с · Выдох 5.5 с для гармонии сердца"),
     )
     val SCAPES = SOUNDS.map { it.name }
     const val DSP_FIRST = 13
 
     val STRIP = listOf(
+        30, 58, 59, 60, 19, 20, 61,
         21, 13, 31, 32, 14, 15, 35, 36, 37, 38, 39, 40,
-        29, 30, 18, 24, 33, 34, 22, 23, 19, 20, 16, 17, 1, 2, 4, 12, 41, 42, 43, 44,
-        3, 8, 10, 11, 9, 7, 6, 5, 25, 26, 27, 28, 45, 46, 47, 48, 49, 0,
+        54, 29, 18, 24, 33, 34, 22, 23, 16, 17, 1, 2, 4, 12, 41, 42, 43, 44,
+        50, 51, 52, 53, 55, 56, 57, 3, 8, 10, 11, 9, 7, 6, 5, 25, 26, 27, 28, 45, 46, 47, 48, 49, 0,
     )
 
     fun indicesForCategory(cat: Category): List<Int> =
@@ -219,6 +235,19 @@ object OrganismSound {
         "Midnight Ocean" -> "Полуночный океан"
         "Alpine Mist" -> "Альпийский туман"
         "Thermal Spring" -> "Термальный источник"
+        "Vipassana" -> "Випассана"
+        "Shishi-odoshi" -> "Сиси-одоси (бамбук)"
+        "Kyoto Bamboo Grove" -> "Бамбуковая роща Киото"
+        "Temple Roof Rain" -> "Дождь в храме"
+        "Fūrin Wind Chimes" -> "Колокольчики фурин"
+        "Tibetan Singing Bowl" -> "Тибетская чаша"
+        "Azure Onsen Spring" -> "Лазурный источник"
+        "Zen Garden Night" -> "Ночной сад дзен"
+        "Monastery Morning" -> "Утро в монастыре"
+        "Vipassana Body Scan" -> "Випассана · Скан тела"
+        "Metta Bhavana" -> "Метта · Доброта"
+        "Zen Breath Counting 1–10" -> "Дзен-счёт дыхания 1–10"
+        "Coherent Breathing 5.5s" -> "Когерентное 5.5 с"
         else -> s
     }
 
