@@ -19,7 +19,7 @@ object AmbientLoops {
     const val CROSSFADE_IN_MS = 900L
     const val CROSSFADE_OUT_MS = 1050L
     private const val TICK_MS = 16L
-    private const val EXPEDITE_MS = 160L
+    private const val EXPEDITE_MS = 90L
     private const val MAX_FADING_VOICES = 2
 
     private val RES = intArrayOf(
@@ -28,7 +28,7 @@ object AmbientLoops {
         R.raw.ambient_fire, R.raw.ambient_forest, R.raw.ambient_stream, R.raw.ambient_brown,
     )
 
-    private enum class VoiceState { FADING_IN, PLAYING, FADING_OUT, STOPPED }
+    private enum class VoiceState { FADING_IN, PLAYING, FADING_OUT, DRAINING_ZERO, STOPPED }
 
     private class LoopVoice(
         val kind: Int,
@@ -132,18 +132,15 @@ object AmbientLoops {
     }
 
     private fun expediteOverflow() {
-        while (fadingVoices.size > MAX_FADING_VOICES) {
-            val oldest = fadingVoices.first()
-            if (oldest.fadeDurationMs > EXPEDITE_MS) {
-                oldest.fadeFromGain = oldest.gain
-                oldest.fadeStartMs = SystemClock.uptimeMillis()
-                oldest.fadeDurationMs = EXPEDITE_MS
-            } else {
-                oldest.releaseAll()
-                val cb = oldest.onFadeOutDone
-                oldest.onFadeOutDone = null
-                fadingVoices.removeAt(0)
-                cb?.invoke()
+        // Never hard-cut a MediaPlayer while gain > 0: smoothly accelerate the oldest fading voices to 90 ms.
+        if (fadingVoices.size <= MAX_FADING_VOICES) return
+        val excess = fadingVoices.size - MAX_FADING_VOICES
+        for (idx in 0 until excess) {
+            val v = fadingVoices[idx]
+            if (v.state == VoiceState.FADING_OUT && v.fadeDurationMs > EXPEDITE_MS) {
+                v.fadeFromGain = v.gain
+                v.fadeStartMs = SystemClock.uptimeMillis()
+                v.fadeDurationMs = EXPEDITE_MS
             }
         }
     }
@@ -173,16 +170,23 @@ object AmbientLoops {
                 val finishedCallbacks = mutableListOf<() -> Unit>()
                 while (iter.hasNext()) {
                     val v = iter.next()
-                    val t = ((now - v.fadeStartMs).toFloat() / v.fadeDurationMs.coerceAtLeast(1L)).coerceIn(0f, 1f)
-                    val eased = cosineEase(t)
-                    val g = v.fadeFromGain * (1f - eased)
-                    v.applyGain(g)
-                    if (t >= 1f || g <= 0.0005f) {
+                    if (v.state == VoiceState.DRAINING_ZERO) {
                         v.releaseAll()
                         v.onFadeOutDone?.let { finishedCallbacks.add(it) }
                         v.onFadeOutDone = null
                         iter.remove()
+                        continue
+                    }
+                    val t = ((now - v.fadeStartMs).toFloat() / v.fadeDurationMs.coerceAtLeast(1L)).coerceIn(0f, 1f)
+                    val eased = cosineEase(t)
+                    val g = v.fadeFromGain * (1f - eased)
+                    if (t >= 1f || g <= 0.0005f) {
+                        // Hold exact 0 volume for 1 tick (~16 ms) before stop/release so AudioFlinger never pops.
+                        v.applyGain(0f)
+                        v.state = VoiceState.DRAINING_ZERO
+                        needsMore = true
                     } else {
+                        v.applyGain(g)
                         needsMore = true
                     }
                 }

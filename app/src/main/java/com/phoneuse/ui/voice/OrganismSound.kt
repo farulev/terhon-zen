@@ -378,6 +378,8 @@ object OrganismSound {
                 return@LaunchedEffect
             }
             val switching = activeEngine != "none"
+            // Debounce rapid swiping/scrolling between tracks so intermediate scenes never spawn audio switches.
+            if (switching) kotlinx.coroutines.delay(190L)
             val fadeInMs = if (switching) ScienceAudioEngine.CROSSFADE_IN_MS else ScienceAudioEngine.DEFAULT_FADE_IN_MS
             val crossfadeOutMs = ScienceAudioEngine.CROSSFADE_OUT_MS
             when {

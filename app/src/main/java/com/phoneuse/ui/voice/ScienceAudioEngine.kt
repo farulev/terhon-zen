@@ -75,269 +75,60 @@ object ScienceAudioEngine {
     const val DEFAULT_FADE_OUT_MS = 700L
     const val CROSSFADE_IN_MS = 900L
     const val CROSSFADE_OUT_MS = 1050L
-    private const val EXPEDITE_MS = 160L
+    private const val EXPEDITE_MS = 70L
     private const val MAX_FADING_VOICES = 2
 
     private const val SAMPLE_RATE = 44100
     private const val FRAMES_PER_BUF = 2048
 
-    private class Voice(
+    private class DspVoice(
         val mode: Mode,
-        val fadeInMs: Long,
+        fadeInMs: Long,
     ) {
-        @Volatile var running = true
         @Volatile var fadingOut = false
         @Volatile var fadeOutDurationMs = DEFAULT_FADE_OUT_MS
         @Volatile var onFadeDone: (() -> Unit)? = null
-        @Volatile var thread: Thread? = null
-    }
+        var done = false
 
-    private val lock = Any()
-    private val mainHandler = Handler(Looper.getMainLooper())
-    @Volatile private var activeVoice: Voice? = null
-    private val fadingVoices = mutableListOf<Voice>()
-    @Volatile private var targetVolume = OrganismSound.DEFAULT_VOLUME
-    private var bellThread: Thread? = null
+        private val rng = Random(System.nanoTime())
+        private var sampleIndex = 0L
+        private val fadeInSamples = (SAMPLE_RATE * (fadeInMs / 1000.0)).coerceAtLeast(1.0)
+        private var fadeOutStarted = false
+        private var fadeOutStartEnv = 1.0
+        private var fadeOutProgress = 0.0
 
-    fun isPlaying(): Boolean = activeVoice != null
+        private var pb0L = 0.0; private var pb1L = 0.0; private var pb2L = 0.0; private var pb3L = 0.0
+        private var pb4L = 0.0; private var pb5L = 0.0; private var pb6L = 0.0
+        private var pb0R = 0.0; private var pb1R = 0.0; private var pb2R = 0.0; private var pb3R = 0.0
+        private var pb4R = 0.0; private var pb5R = 0.0; private var pb6R = 0.0
+        private var brownL = 0.0; private var brownR = 0.0
 
-    fun setMasterVolume(vol: Float) {
-        targetVolume = vol.coerceIn(0f, 1f)
-    }
-
-    fun start(
-        mode: Mode,
-        masterVolume: Float = targetVolume,
-        fadeInMs: Long = DEFAULT_FADE_IN_MS,
-        crossfadeOutMs: Long = CROSSFADE_OUT_MS,
-    ) {
-        targetVolume = masterVolume.coerceIn(0f, 1f)
-        val newVoice: Voice
-        synchronized(lock) {
-            val current = activeVoice
-            if (current != null && current.mode == mode && current.running && !current.fadingOut) {
-                return
-            }
-            if (current != null) {
-                current.fadeOutDurationMs = crossfadeOutMs.coerceAtLeast(80L)
-                current.fadingOut = true
-                if (current !in fadingVoices) fadingVoices.add(current)
-                activeVoice = null
-            }
-            if (fadingVoices.size > MAX_FADING_VOICES) {
-                val excess = fadingVoices.size - MAX_FADING_VOICES
-                for (idx in 0 until excess) {
-                    fadingVoices[idx].fadeOutDurationMs = EXPEDITE_MS
-                    fadingVoices[idx].fadingOut = true
-                }
-            }
-            if (!mode.isBreathPacer) {
-                breathLevel.floatValue = 0f
-                breathPhaseLabel.value = ""
-            }
-            newVoice = Voice(mode = mode, fadeInMs = fadeInMs.coerceAtLeast(80L))
-            activeVoice = newVoice
-            newVoice.thread = Thread({ renderLoop(newVoice) }, "ScienceAudioEngine-" + mode.name).apply {
-                priority = Thread.MAX_PRIORITY
-                isDaemon = true
-                start()
-            }
-        }
-    }
-
-    fun fadeOutAndStop(durationMs: Long = DEFAULT_FADE_OUT_MS, onDone: (() -> Unit)? = null) {
-        val dur = durationMs.coerceAtLeast(80L)
-        var attached = false
-        synchronized(lock) {
-            val current = activeVoice
-            activeVoice = null
-            if (current != null) {
-                current.fadeOutDurationMs = dur
-                if (onDone != null) {
-                    val prev = current.onFadeDone
-                    current.onFadeDone = if (prev == null) onDone else { { prev(); onDone() } }
-                }
-                current.fadingOut = true
-                if (current !in fadingVoices) fadingVoices.add(current)
-                attached = true
-            } else if (fadingVoices.isNotEmpty()) {
-                val last = fadingVoices.last()
-                if (last.fadeOutDurationMs > dur) last.fadeOutDurationMs = dur
-                if (onDone != null) {
-                    val prev = last.onFadeDone
-                    last.onFadeDone = if (prev == null) onDone else { { prev(); onDone() } }
-                }
-                attached = true
-            }
-            breathLevel.floatValue = 0f
-            breathPhaseLabel.value = ""
-        }
-        if (!attached && onDone != null) {
-            mainHandler.post { onDone() }
-        }
-    }
-
-    fun stop() {
-        val toJoin: List<Thread>
-        synchronized(lock) {
-            val voices = mutableListOf<Voice>()
-            activeVoice?.let { voices.add(it) }
-            activeVoice = null
-            voices.addAll(fadingVoices)
-            fadingVoices.clear()
-            voices.forEach { v ->
-                v.onFadeDone = null
-                v.running = false
-                v.fadingOut = false
-            }
-            toJoin = voices.mapNotNull { it.thread }
-        }
-        toJoin.forEach { t -> runCatching { t.join(200) } }
-        breathLevel.floatValue = 0f
-        breathPhaseLabel.value = ""
-    }
-
-    /** Plays a single warm harmonic Vipassana singing-bowl / temple bell strike (non-blocking). */
-    fun playIntervalBell(volumeScale: Float = targetVolume.coerceIn(0.30f, 1f)) {
-        bellThread?.interrupt()
-        bellThread = Thread({
-            val durationSec = 4.5
-            val totalFrames = (SAMPLE_RATE * durationSec).toInt()
-            val minBuf = AudioTrack.getMinBufferSize(
-                SAMPLE_RATE,
-                AudioFormat.CHANNEL_OUT_STEREO,
-                AudioFormat.ENCODING_PCM_16BIT,
-            ).coerceAtLeast(FRAMES_PER_BUF * 4)
-            val track = runCatching {
-                AudioTrack.Builder()
-                    .setAudioAttributes(
-                        AudioAttributes.Builder()
-                            .setUsage(AudioAttributes.USAGE_MEDIA)
-                            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                            .build()
-                    )
-                    .setAudioFormat(
-                        AudioFormat.Builder()
-                            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                            .setSampleRate(SAMPLE_RATE)
-                            .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
-                            .build()
-                    )
-                    .setBufferSizeInBytes(minBuf)
-                    .setTransferMode(AudioTrack.MODE_STREAM)
-                    .build()
-            }.getOrNull() ?: return@Thread
-
-            try {
-                track.play()
-                val buf = ShortArray(FRAMES_PER_BUF * 2)
-                var frame = 0
-                val partials = doubleArrayOf(216.0, 588.0, 1084.0, 1692.0)
-                val amps = doubleArrayOf(0.45, 0.25, 0.14, 0.08)
-                val decays = doubleArrayOf(0.85, 1.35, 2.0, 2.9)
-                val gain = volumeScale.coerceIn(0.25f, 1f).toDouble()
-                while (frame < totalFrames && !Thread.currentThread().isInterrupted) {
-                    val chunk = minOf(FRAMES_PER_BUF, totalFrames - frame)
-                    for (i in 0 until chunk) {
-                        val t = (frame + i).toDouble() / SAMPLE_RATE
-                        val attack = (t / 0.018).coerceAtMost(1.0)
-                        var l = 0.0
-                        var r = 0.0
-                        for (p in partials.indices) {
-                            val env = attack * exp(-decays[p] * t) * amps[p] * gain
-                            val w = 2.0 * PI * partials[p] * t
-                            val beat = 1.0 + 0.08 * sin(2.0 * PI * (1.2 + p * 0.4) * t)
-                            l += env * beat * sin(w)
-                            r += env * beat * sin(w + 0.18 * p)
-                        }
-                        buf[i * 2] = (l.coerceIn(-0.95, 0.95) * 32767.0).toInt().toShort()
-                        buf[i * 2 + 1] = (r.coerceIn(-0.95, 0.95) * 32767.0).toInt().toShort()
+        fun mixInto(mixL: DoubleArray, mixR: DoubleArray, isActiveVoice: Boolean) {
+            val isFadingOut = fadingOut
+            val fadeOutStep = 1.0 / (SAMPLE_RATE * (fadeOutDurationMs / 1000.0)).coerceAtLeast(1.0)
+            for (i in 0 until FRAMES_PER_BUF) {
+                val t = sampleIndex.toDouble() / SAMPLE_RATE
+                val inProgress = (sampleIndex.toDouble() / fadeInSamples).coerceIn(0.0, 1.0)
+                val fadeIn = 0.5 - 0.5 * cos(PI * inProgress)
+                val env: Double
+                if (isFadingOut) {
+                    if (!fadeOutStarted) {
+                        fadeOutStarted = true
+                        fadeOutStartEnv = fadeIn
                     }
-                    track.write(buf, 0, chunk * 2)
-                    frame += chunk
-                }
-            } catch (_: Throwable) {
-            } finally {
-                runCatching { track.stop() }
-                runCatching { track.release() }
-            }
-        }, "VipassanaBell").apply { isDaemon = true; start() }
-    }
-
-    private fun renderLoop(voice: Voice) {
-        runCatching { Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO) }
-        val mode = voice.mode
-        val minBuf = AudioTrack.getMinBufferSize(
-            SAMPLE_RATE,
-            AudioFormat.CHANNEL_OUT_STEREO,
-            AudioFormat.ENCODING_PCM_16BIT,
-        ).coerceAtLeast(FRAMES_PER_BUF * 4)
-        // Generous ~185 ms ring buffer prevents audio thread underruns and crackles on all devices.
-        val bufBytes = maxOf(minBuf * 3, FRAMES_PER_BUF * 4 * 4)
-
-        val track = runCatching {
-            AudioTrack.Builder()
-                .setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_MEDIA)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                        .build()
-                )
-                .setAudioFormat(
-                    AudioFormat.Builder()
-                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                        .setSampleRate(SAMPLE_RATE)
-                        .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
-                        .build()
-                )
-                .setBufferSizeInBytes(bufBytes)
-                .setTransferMode(AudioTrack.MODE_STREAM)
-                .build()
-        }.getOrNull() ?: return
-
-        val buf = ShortArray(FRAMES_PER_BUF * 2)
-        val rng = Random(System.nanoTime())
-        var sampleIndex = 0L
-
-        var pb0L = 0.0; var pb1L = 0.0; var pb2L = 0.0; var pb3L = 0.0; var pb4L = 0.0; var pb5L = 0.0; var pb6L = 0.0
-        var pb0R = 0.0; var pb1R = 0.0; var pb2R = 0.0; var pb3R = 0.0; var pb4R = 0.0; var pb5R = 0.0; var pb6R = 0.0
-        var brownL = 0.0; var brownR = 0.0
-
-        var smoothVol = targetVolume.toDouble()
-        var fadeOutStarted = false
-        var fadeOutStartEnv = 1.0
-        var fadeOutProgress = 0.0
-        val fadeInSamples = (SAMPLE_RATE * (voice.fadeInMs / 1000.0)).coerceAtLeast(1.0)
-
-        try {
-            track.play()
-            while (voice.running) {
-                val desiredVol = targetVolume.toDouble()
-                val isFadingOut = voice.fadingOut
-                val fadeOutStep = 1.0 / (SAMPLE_RATE * (voice.fadeOutDurationMs / 1000.0)).coerceAtLeast(1.0)
-                var finishedFadeOut = false
-                for (i in 0 until FRAMES_PER_BUF) {
-                    val t = sampleIndex.toDouble() / SAMPLE_RATE
-                    val inProgress = (sampleIndex.toDouble() / fadeInSamples).coerceIn(0.0, 1.0)
-                    val fadeIn = 0.5 - 0.5 * cos(PI * inProgress)
-                    smoothVol += (desiredVol - smoothVol) * 0.0005
-                    val env: Double
-                    if (isFadingOut) {
-                        if (!fadeOutStarted) {
-                            fadeOutStarted = true
-                            fadeOutStartEnv = fadeIn
-                        }
-                        fadeOutProgress = (fadeOutProgress + fadeOutStep).coerceAtMost(1.0)
-                        env = fadeOutStartEnv * (0.5 + 0.5 * cos(PI * fadeOutProgress))
-                        if (fadeOutProgress >= 1.0) finishedFadeOut = true
-                    } else {
-                        env = fadeIn
+                    fadeOutProgress = (fadeOutProgress + fadeOutStep).coerceAtMost(1.0)
+                    env = fadeOutStartEnv * (0.5 + 0.5 * cos(PI * fadeOutProgress))
+                    if (fadeOutProgress >= 1.0) {
+                        done = true
+                        sampleIndex++
+                        continue
                     }
-                    val masterGain = env * smoothVol
+                } else {
+                    env = fadeIn
+                }
 
-                    var left = 0.0
-                    var right = 0.0
-
+                var left = 0.0
+                var right = 0.0
                     when (mode) {
                         Mode.ORGANISM -> {
                             // Native 3-lobe cello-tuned living organism (C2 / G2 / D3 + warm fifth & octave shimmer).
@@ -471,7 +262,7 @@ object ScienceAudioEngine {
                                 c < 11.0 -> 1.0
                                 else -> 0.5 + 0.5 * cos(PI * (c - 11.0) / 8.0)
                             }
-                            if (i == 0 && activeVoice === voice) {
+                            if (i == 0 && isActiveVoice) {
                                 breathLevel.floatValue = level.toFloat()
                                 val ru = com.phoneuse.i18n.Lang.tag == "ru"
                                 breathPhaseLabel.value = when {
@@ -493,7 +284,7 @@ object ScienceAudioEngine {
                                 c < 12.0 -> 0.5 + 0.5 * cos(PI * (c - 8.0) / 4.0)
                                 else -> 0.0
                             }
-                            if (i == 0 && activeVoice === voice) {
+                            if (i == 0 && isActiveVoice) {
                                 breathLevel.floatValue = level.toFloat()
                                 val ru = com.phoneuse.i18n.Lang.tag == "ru"
                                 breathPhaseLabel.value = when {
@@ -571,7 +362,7 @@ object ScienceAudioEngine {
                         Mode.ANAPANA_BREATH -> {
                             val c = t % 10.0
                             val level = if (c < 5.0) 0.5 - 0.5 * cos(PI * c / 5.0) else 0.5 + 0.5 * cos(PI * (c - 5.0) / 5.0)
-                            if (i == 0 && activeVoice === voice) {
+                            if (i == 0 && isActiveVoice) {
                                 breathLevel.floatValue = level.toFloat()
                                 val ru = com.phoneuse.i18n.Lang.tag == "ru"
                                 breathPhaseLabel.value = if (c < 5.0) (if (ru) "Вдох · Анапана" else "Inhale · Anapana") else (if (ru) "Выдох · Анапана" else "Exhale · Anapana")
@@ -754,28 +545,291 @@ object ScienceAudioEngine {
                         }
                     }
 
-                    val outL = tanh(left * masterGain) * 0.92
-                    val outR = tanh(right * masterGain) * 0.92
+                mixL[i] += left * env
+                mixR[i] += right * env
+                sampleIndex++
+            }
+        }
+    }
+
+    private val lock = Any()
+    private val mainHandler = Handler(Looper.getMainLooper())
+    @Volatile private var activeVoice: DspVoice? = null
+    private val voices = mutableListOf<DspVoice>()
+    @Volatile private var mixerRunning = false
+    private var mixerThread: Thread? = null
+    @Volatile private var targetVolume = OrganismSound.DEFAULT_VOLUME
+    private var bellThread: Thread? = null
+
+    fun isPlaying(): Boolean = activeVoice != null
+
+    fun setMasterVolume(vol: Float) {
+        targetVolume = vol.coerceIn(0f, 1f)
+    }
+
+    private fun ensureMixerRunningLocked() {
+        if (!mixerRunning || mixerThread == null || mixerThread?.isAlive != true) {
+            mixerRunning = true
+            mixerThread = Thread({ mixerLoop() }, "ScienceAudioEngine-Mixer").apply {
+                priority = Thread.MAX_PRIORITY
+                isDaemon = true
+                start()
+            }
+        }
+    }
+
+    fun start(
+        mode: Mode,
+        masterVolume: Float = targetVolume,
+        fadeInMs: Long = DEFAULT_FADE_IN_MS,
+        crossfadeOutMs: Long = CROSSFADE_OUT_MS,
+    ) {
+        targetVolume = masterVolume.coerceIn(0f, 1f)
+        synchronized(lock) {
+            val current = activeVoice
+            if (current != null && current.mode == mode && !current.fadingOut && !current.done) {
+                ensureMixerRunningLocked()
+                return
+            }
+            if (current != null) {
+                current.fadeOutDurationMs = crossfadeOutMs.coerceAtLeast(80L)
+                current.fadingOut = true
+                activeVoice = null
+            }
+            // Cap simultaneous fading voices without ever hard-cutting: smoothly expedite the oldest.
+            val fading = voices.filter { it.fadingOut && !it.done }
+            if (fading.size > MAX_FADING_VOICES) {
+                val excess = fading.size - MAX_FADING_VOICES
+                for (idx in 0 until excess) {
+                    fading[idx].fadeOutDurationMs = EXPEDITE_MS
+                }
+            }
+            if (!mode.isBreathPacer) {
+                breathLevel.floatValue = 0f
+                breathPhaseLabel.value = ""
+            }
+            val next = DspVoice(mode = mode, fadeInMs = fadeInMs.coerceAtLeast(80L))
+            activeVoice = next
+            voices.add(next)
+            ensureMixerRunningLocked()
+        }
+    }
+
+    fun fadeOutAndStop(durationMs: Long = DEFAULT_FADE_OUT_MS, onDone: (() -> Unit)? = null) {
+        val dur = durationMs.coerceAtLeast(80L)
+        var attached = false
+        synchronized(lock) {
+            val current = activeVoice
+            activeVoice = null
+            if (current != null) {
+                current.fadeOutDurationMs = dur
+                if (onDone != null) {
+                    val prev = current.onFadeDone
+                    current.onFadeDone = if (prev == null) onDone else { { prev(); onDone() } }
+                }
+                current.fadingOut = true
+                attached = true
+            } else if (voices.isNotEmpty()) {
+                val last = voices.last()
+                if (last.fadeOutDurationMs > dur) last.fadeOutDurationMs = dur
+                if (onDone != null) {
+                    val prev = last.onFadeDone
+                    last.onFadeDone = if (prev == null) onDone else { { prev(); onDone() } }
+                }
+                attached = true
+            }
+            breathLevel.floatValue = 0f
+            breathPhaseLabel.value = ""
+        }
+        if (!attached && onDone != null) {
+            mainHandler.post { onDone() }
+        }
+    }
+
+    fun stop() {
+        val threadToJoin: Thread?
+        synchronized(lock) {
+            activeVoice = null
+            voices.forEach { it.onFadeDone = null }
+            voices.clear()
+            mixerRunning = false
+            threadToJoin = mixerThread
+            mixerThread = null
+        }
+        threadToJoin?.let { runCatching { it.join(250) } }
+        breathLevel.floatValue = 0f
+        breathPhaseLabel.value = ""
+    }
+
+    /** Plays a single warm harmonic Vipassana singing-bowl / temple bell strike (non-blocking). */
+    fun playIntervalBell(volumeScale: Float = targetVolume.coerceIn(0.30f, 1f)) {
+        bellThread?.interrupt()
+        bellThread = Thread({
+            val durationSec = 4.5
+            val totalFrames = (SAMPLE_RATE * durationSec).toInt()
+            val minBuf = AudioTrack.getMinBufferSize(
+                SAMPLE_RATE,
+                AudioFormat.CHANNEL_OUT_STEREO,
+                AudioFormat.ENCODING_PCM_16BIT,
+            ).coerceAtLeast(FRAMES_PER_BUF * 4)
+            val track = runCatching {
+                AudioTrack.Builder()
+                    .setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_MEDIA)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                            .build()
+                    )
+                    .setAudioFormat(
+                        AudioFormat.Builder()
+                            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                            .setSampleRate(SAMPLE_RATE)
+                            .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
+                            .build()
+                    )
+                    .setBufferSizeInBytes(minBuf)
+                    .setTransferMode(AudioTrack.MODE_STREAM)
+                    .build()
+            }.getOrNull() ?: return@Thread
+
+            try {
+                track.play()
+                val buf = ShortArray(FRAMES_PER_BUF * 2)
+                var frame = 0
+                val partials = doubleArrayOf(216.0, 588.0, 1084.0, 1692.0)
+                val amps = doubleArrayOf(0.45, 0.25, 0.14, 0.08)
+                val decays = doubleArrayOf(0.85, 1.35, 2.0, 2.9)
+                val gain = volumeScale.coerceIn(0.25f, 1f).toDouble()
+                while (frame < totalFrames && !Thread.currentThread().isInterrupted) {
+                    val chunk = minOf(FRAMES_PER_BUF, totalFrames - frame)
+                    for (i in 0 until chunk) {
+                        val t = (frame + i).toDouble() / SAMPLE_RATE
+                        val attack = (t / 0.018).coerceAtMost(1.0)
+                        var l = 0.0
+                        var r = 0.0
+                        for (p in partials.indices) {
+                            val env = attack * exp(-decays[p] * t) * amps[p] * gain
+                            val w = 2.0 * PI * partials[p] * t
+                            val beat = 1.0 + 0.08 * sin(2.0 * PI * (1.2 + p * 0.4) * t)
+                            l += env * beat * sin(w)
+                            r += env * beat * sin(w + 0.18 * p)
+                        }
+                        buf[i * 2] = (l.coerceIn(-0.95, 0.95) * 32767.0).toInt().toShort()
+                        buf[i * 2 + 1] = (r.coerceIn(-0.95, 0.95) * 32767.0).toInt().toShort()
+                    }
+                    track.write(buf, 0, chunk * 2)
+                    frame += chunk
+                }
+            } catch (_: Throwable) {
+            } finally {
+                runCatching { track.stop() }
+                runCatching { track.release() }
+            }
+        }, "VipassanaBell").apply { isDaemon = true; start() }
+    }
+
+    /** Single persistent AudioTrack internal DSP mixer: zero AudioTrack open/close pops on track switches. */
+    private fun mixerLoop() {
+        runCatching { Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO) }
+        val minBuf = AudioTrack.getMinBufferSize(
+            SAMPLE_RATE,
+            AudioFormat.CHANNEL_OUT_STEREO,
+            AudioFormat.ENCODING_PCM_16BIT,
+        ).coerceAtLeast(FRAMES_PER_BUF * 4)
+        val bufBytes = maxOf(minBuf * 3, FRAMES_PER_BUF * 4 * 4)
+
+        val track = runCatching {
+            AudioTrack.Builder()
+                .setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                        .build()
+                )
+                .setAudioFormat(
+                    AudioFormat.Builder()
+                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                        .setSampleRate(SAMPLE_RATE)
+                        .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
+                        .build()
+                )
+                .setBufferSizeInBytes(bufBytes)
+                .setTransferMode(AudioTrack.MODE_STREAM)
+                .build()
+        }.getOrNull() ?: run {
+            synchronized(lock) { mixerRunning = false; mixerThread = null }
+            return
+        }
+
+        val mixL = DoubleArray(FRAMES_PER_BUF)
+        val mixR = DoubleArray(FRAMES_PER_BUF)
+        val buf = ShortArray(FRAMES_PER_BUF * 2)
+        val silenceBuf = ShortArray(FRAMES_PER_BUF * 2)
+        var smoothVol = targetVolume.toDouble()
+
+        try {
+            track.play()
+            while (mixerRunning) {
+                val snapshot: List<DspVoice>
+                val currentActive: DspVoice?
+                synchronized(lock) {
+                    snapshot = if (voices.isEmpty()) emptyList() else ArrayList(voices)
+                    currentActive = activeVoice
+                }
+                if (snapshot.isEmpty()) {
+                    // Write ~46 ms silence tail so the hardware audio HAL drains cleanly with zero teardown pop.
+                    track.write(silenceBuf, 0, silenceBuf.size)
+                    synchronized(lock) {
+                        if (voices.isEmpty()) {
+                            mixerRunning = false
+                            mixerThread = null
+                            break
+                        }
+                    }
+                    continue
+                }
+
+                mixL.fill(0.0)
+                mixR.fill(0.0)
+                for (v in snapshot) {
+                    v.mixInto(mixL, mixR, isActiveVoice = (v === currentActive))
+                }
+
+                val desiredVol = targetVolume.toDouble()
+                for (i in 0 until FRAMES_PER_BUF) {
+                    smoothVol += (desiredVol - smoothVol) * 0.0008
+                    val outL = tanh(mixL[i] * smoothVol) * 0.92
+                    val outR = tanh(mixR[i] * smoothVol) * 0.92
                     buf[i * 2] = (outL * 32767.0).toInt().toShort()
                     buf[i * 2 + 1] = (outR * 32767.0).toInt().toShort()
-                    sampleIndex++
                 }
-                if (!voice.running) break
                 track.write(buf, 0, buf.size)
-                if (finishedFadeOut) break
+
+                val finishedCallbacks = mutableListOf<() -> Unit>()
+                synchronized(lock) {
+                    val iter = voices.iterator()
+                    while (iter.hasNext()) {
+                        val v = iter.next()
+                        if (v.done) {
+                            if (activeVoice === v) activeVoice = null
+                            v.onFadeDone?.let { finishedCallbacks.add(it) }
+                            v.onFadeDone = null
+                            iter.remove()
+                        }
+                    }
+                }
+                finishedCallbacks.forEach { cb -> mainHandler.post { cb() } }
             }
         } catch (_: Throwable) {
         } finally {
             runCatching { track.stop() }
             runCatching { track.release() }
-            val cb: (() -> Unit)?
             synchronized(lock) {
-                fadingVoices.remove(voice)
-                if (activeVoice === voice) activeVoice = null
-                cb = voice.onFadeDone
-                voice.onFadeDone = null
+                if (mixerThread === Thread.currentThread()) {
+                    mixerRunning = false
+                    mixerThread = null
+                }
             }
-            if (cb != null) mainHandler.post { cb() }
         }
     }
 }

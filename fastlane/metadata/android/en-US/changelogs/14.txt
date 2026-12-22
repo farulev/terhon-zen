@@ -1,0 +1,4 @@
+• Eliminated crackling/clicking during rapid track swiping and scrolling:
+  - Added 190 ms audio-switch debounce while keeping UI visuals instant.
+  - Refactored ScienceAudioEngine to a single persistent AudioTrack internal DSP mixer with smooth cosine crossfades, master tanh soft-limiter, and a 46 ms silence tail on teardown.
+  - Added zero-volume drain tick before MediaPlayer release in AmbientLoops.
