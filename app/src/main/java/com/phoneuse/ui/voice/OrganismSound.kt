@@ -25,8 +25,7 @@ object OrganismSound {
     val recording = mutableStateOf(false)
     val working = mutableStateOf(false)
     val suppressed = mutableStateOf(false)
-    private var webViewGateOpen = false
-    private const val WEBVIEW_START_DELAY_MS = 4_000L
+    // Organism WebView mounts immediately when selected (no artificial cold-start delay).
 
     private val enabled = mutableStateOf(false)
     private var initialized = false
@@ -428,19 +427,13 @@ object OrganismSound {
 
         if (!webMounted) return
         val currentMode by rememberUpdatedState(if (working) "thinking" else "idle")
+        val latestWantPlaying by rememberUpdatedState(webWantPlaying)
+        val latestVol by rememberUpdatedState(vol)
         var ready by remember { mutableStateOf(false) }
         var generation by remember { mutableStateOf(0) }
         if (generation > 3) return
-        var webAllowed by remember { mutableStateOf(webViewGateOpen) }
-        LaunchedEffect(Unit) {
-            if (!webAllowed) {
-                kotlinx.coroutines.delay(WEBVIEW_START_DELAY_MS)
-                webViewGateOpen = true
-                webAllowed = true
-            }
-        }
-        if (!webAllowed) return
         val web = remember(generation) {
+            ready = false
             WebView(context.applicationContext).apply {
                 settings.javaScriptEnabled = true
                 settings.mediaPlaybackRequiresUserGesture = false
@@ -454,7 +447,16 @@ object OrganismSound {
                     }
                 }
                 webViewClient = object : WebViewClient() {
-                    override fun onPageFinished(view: WebView, url: String) { ready = true }
+                    override fun onPageFinished(view: WebView, url: String) {
+                        ready = true
+                        if (latestWantPlaying) {
+                            view.evaluateJavascript(
+                                "window.terhonSetVolume && window.terhonSetVolume(" + latestVol + ");" +
+                                    "window.terhonStart && window.terhonStart('" + currentMode + "', " + latestVol + ");",
+                                null,
+                            )
+                        }
+                    }
                     override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
                         ready = false
                         (view.parent as? android.view.ViewGroup)?.removeView(view)
@@ -471,8 +473,11 @@ object OrganismSound {
         LaunchedEffect(web, ready, webWantPlaying, currentMode, vol) {
             if (ready) {
                 if (webWantPlaying) {
-                    web.evaluateJavascript("window.terhonSetVolume && window.terhonSetVolume(" + vol + ");", null)
-                    web.evaluateJavascript("window.terhonStart && window.terhonStart('" + currentMode + "');", null)
+                    web.evaluateJavascript(
+                        "window.terhonSetVolume && window.terhonSetVolume(" + vol + ");" +
+                            "window.terhonStart && window.terhonStart('" + currentMode + "', " + vol + ");",
+                        null,
+                    )
                 } else {
                     web.evaluateJavascript("window.terhonStop && window.terhonStop();", null)
                 }

@@ -40,17 +40,17 @@ class Engine {
 
     const comp = c.createDynamicsCompressor(); // gentle limiter: the default (ratio 12, threshold -24 dB) squashed the whole bed on every kick and pumped
 
-    comp.threshold.value = -8; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.012; comp.release.value = 0.35; this.master.connect(comp); comp.connect(this.dest);
+    comp.threshold.value = -6; comp.knee.value = 12; comp.ratio.value = 4; comp.attack.value = 0.008; comp.release.value = 0.25; this.master.connect(comp); comp.connect(this.dest);
 
     this.bus = c.createGain();
 
-    const dry = c.createGain(); dry.gain.value = 0.8; this.bus.connect(dry); dry.connect(this.master);
+    const dry = c.createGain(); dry.gain.value = 0.95; this.bus.connect(dry); dry.connect(this.master);
 
     const conv = c.createConvolver(); const len = Math.floor(c.sampleRate * 2.8); const ir = c.createBuffer(2, len, c.sampleRate);
 
     for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
 
-    conv.buffer = ir; const wet = c.createGain(); wet.gain.value = 0.5; this.bus.connect(conv); conv.connect(wet); wet.connect(this.master);
+    conv.buffer = ir; const wet = c.createGain(); wet.gain.value = 0.55; this.bus.connect(conv); conv.connect(wet); wet.connect(this.master);
 
     const so = c.createOscillator(); so.type = "sine"; so.frequency.value = mtof(79); this.shimmer = c.createGain(); this.shimmer.gain.value = 0; const sp = c.createStereoPanner(); sp.pan.value = 0.2; so.connect(this.shimmer); this.shimmer.connect(sp); sp.connect(this.bus); so.start();
 
@@ -58,7 +58,7 @@ class Engine {
 
     roots.forEach((m, i) => {
 
-      const g = c.createGain(); const base = 0.18; g.gain.value = base;
+      const g = c.createGain(); const base = 0.38; g.gain.value = base;
 
       const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 520; f.Q.value = 0.7;
 
@@ -82,17 +82,17 @@ class Engine {
 
   setCrowd(n        , at = this.ctx.currentTime) { this.shimmer?.gain.setTargetAtTime(0.004 * Math.min(Math.max(n, 0), 12), at, 1.5); }
 
-  fadeIn(at        ) { this.master.gain.setTargetAtTime(0.55, at, 0.6); }
+  fadeIn(at        ) { this.master.gain.setTargetAtTime(1.0, at, 0.28); }
 
-  fadeOut(at        ) { this.master.gain.setTargetAtTime(0, at, 0.25); }
+  fadeOut(at        ) { this.master.gain.setTargetAtTime(0, at, 0.22); }
 
   setMode(m      , at = this.ctx.currentTime) {
 
     this.mode = m; if (!this.voices.length) return;
 
-    const cut = { idle: 520, thinking: 1500, low: 260 }[m] * (0.55 + 0.45 * this.energy);
+    const cut = { idle: 560, thinking: 1500, low: 280 }[m] * (0.55 + 0.45 * this.energy);
 
-    const gain = { idle: 0.18, thinking: 0.24, low: 0.1 }[m];
+    const gain = { idle: 0.38, thinking: 0.46, low: 0.24 }[m];
 
     this.voices.forEach((v) => { v.f.frequency.setTargetAtTime(cut, at, 0.8); v.base = gain; v.g.gain.setTargetAtTime(gain, at, 0.8); });
 
@@ -320,7 +320,7 @@ class Sonic {
 
   /** Loudness of the whole musical layer (1 = as before). The listen mode keeps it low under the speech. */
 
-  setBed(v        ) { this.bedLevel = v; if (this.bed && this.ctx) this.bed.gain.setTargetAtTime(v, this.ctx.currentTime, 0.4); }
+  setBed(v        ) { this.bedLevel = v; if (this.bed && this.ctx) this.bed.gain.setTargetAtTime(v, this.ctx.currentTime, 0.08); }
 
   toggle() { return this.on ? this.stop() : this.start(); }
 
@@ -375,13 +375,48 @@ async function renderDemo(notes          )                                      
 if (typeof window !== "undefined") (window       ).__sonicDemo = async (notes          ) => { const r = await renderDemo(notes); const b = new Uint8Array(await r.wav.arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return { b64: btoa(s), peak: r.peak, rms: r.rms }; };
 
 
-let target="idle", active=false;
-window.terhonMode=function(m){target=m;sonic.setMode(m);};
-window.terhonStart=async function(m){
+let target="idle", active=false, startSeq=0, masterVol=0.40;
+function applyVol(v){
+    const clamped=Math.max(0, Math.min(1, Number(v)||0));
+    masterVol=clamped;
+    // Scale cleanly to match AmbientLoops & ScienceAudioEngine perceived loudness (protected by compressor/limiter).
+    sonic.setBed(clamped * 1.45);
+}
+applyVol(masterVol);
+window.terhonSetVolume=function(v){ applyVol(v); };
+window.terhonMode=function(m){ target=m||"idle"; sonic.setMode(target); };
+window.terhonStart=async function(m, vol){
+    if(typeof vol==="number") applyVol(vol);
     window.terhonMode(m);
-    if(active)return;active=true;
-    try{await sonic.start();sonic.setMode(target);console.log("TERHON_SONIC_READY "+JSON.stringify(window.__sonic?.state()));}
-    catch(e){console.error("TERHON_SONIC_ERROR "+String(e));active=false;}
+    const seq=++startSeq;
+    active=true;
+    if(sonic.on && sonic.ctx){
+        if(sonic.ctx.state!=="running") await sonic.ctx.resume().catch(()=>{});
+        if(seq!==startSeq || !active) return;
+        sonic.setMode(target);
+        if(sonic.eng) sonic.eng.fadeIn(sonic.ctx.currentTime);
+        return;
+    }
+    try{
+        await sonic.start();
+        if(seq!==startSeq || !active){
+            sonic.stop();
+            return;
+        }
+        if(sonic.ctx && sonic.ctx.state!=="running"){
+            await sonic.ctx.resume().catch(()=>{});
+        }
+        applyVol(masterVol);
+        sonic.setMode(target);
+        console.log("TERHON_SONIC_READY "+JSON.stringify(window.__sonic?.state()));
+    }catch(e){
+        console.error("TERHON_SONIC_ERROR "+String(e));
+        if(seq===startSeq) active=false;
+    }
 };
-window.terhonStop=function(){active=false;sonic.stop();};
+window.terhonStop=function(){
+    ++startSeq;
+    active=false;
+    sonic.stop();
+};
 </script>

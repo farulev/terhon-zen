@@ -1,0 +1,2 @@
+• Fixed "Organism" soundscape not starting immediately when selected (removed 4-second WebView cold-start gate and fixed onPageFinished / AudioContext startup race).
+• Boosted "Organism" loudness and wired real-time volume slider control with gentle dynamics limiting so it matches all other ambient and scientific soundscapes.
