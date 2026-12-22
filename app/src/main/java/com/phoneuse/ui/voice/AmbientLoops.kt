@@ -22,11 +22,69 @@ object AmbientLoops {
     private const val EXPEDITE_MS = 90L
     private const val MAX_FADING_VOICES = 2
 
-    private val RES = intArrayOf(
-        0, R.raw.ambient_bowl, R.raw.ambient_bell, R.raw.ambient_rain, R.raw.ambient_pink,
-        R.raw.ambient_white, R.raw.ambient_cafe, R.raw.ambient_storm, R.raw.ambient_ocean,
-        R.raw.ambient_fire, R.raw.ambient_forest, R.raw.ambient_stream, R.raw.ambient_brown,
+    private val RAW_MAP: Map<Int, Int> = mapOf(
+        1 to R.raw.ambient_bowl,
+        2 to R.raw.ambient_bell,
+        3 to R.raw.ambient_rain,
+        4 to R.raw.ambient_pink,
+        5 to R.raw.ambient_white,
+        6 to R.raw.ambient_cafe,
+        7 to R.raw.ambient_storm,
+        8 to R.raw.ambient_ocean,
+        9 to R.raw.ambient_fire,
+        10 to R.raw.ambient_forest,
+        11 to R.raw.ambient_stream,
+        12 to R.raw.ambient_brown,
+        18 to R.raw.real_bowls_ensemble,
+        25 to R.raw.real_night_crickets,
+        26 to R.raw.real_pine_wind,
+        27 to R.raw.real_winter_silence,
+        28 to R.raw.real_deep_cave,
+        29 to R.raw.real_monastery_gong,
+        41 to R.raw.real_crystal_bowl,
+        42 to R.raw.real_shakuhachi,
+        43 to R.raw.real_water_drop,
+        44 to R.raw.real_tanpura,
+        45 to R.raw.real_arctic_aurora,
+        46 to R.raw.real_bamboo_rain,
+        47 to R.raw.real_midnight_ocean,
+        48 to R.raw.real_alpine_mist,
+        49 to R.raw.real_thermal_spring,
+        50 to R.raw.real_shishi_odoshi,
+        51 to R.raw.real_bamboo_grove,
+        52 to R.raw.real_temple_rain,
+        53 to R.raw.real_furin_chimes,
+        54 to R.raw.real_bowl_small,
+        55 to R.raw.real_azure_onsen,
+        56 to R.raw.real_zen_night,
+        57 to R.raw.real_monastery_morning,
+        62 to R.raw.real_bowl_medium,
+        63 to R.raw.real_bowl_large,
+        64 to R.raw.real_sakura_spring,
+        65 to R.raw.real_desert_wind,
+        69 to R.raw.real_shamatha_gong,
     )
+
+    fun hasLoop(kind: Int): Boolean = RAW_MAP.containsKey(kind)
+
+    fun playBellCue(c: Context, rawResId: Int = R.raw.ambient_bell, gainScale: Float = 0.72f) {
+        val ctx = c.applicationContext
+        val vol = (targetVolume * gainScale).coerceIn(0f, 1f)
+        runOnMain {
+            runCatching {
+                val afd = ctx.resources.openRawResourceFd(rawResId) ?: return@runCatching
+                val mp = MediaPlayer().apply {
+                    setAudioAttributes(attrs)
+                    afd.use { setDataSource(it.fileDescriptor, it.startOffset, it.length) }
+                    prepare()
+                    setVolume(vol, vol)
+                    setOnCompletionListener { runCatching { it.release() } }
+                    start()
+                }
+                main.postDelayed({ runCatching { if (mp.isPlaying) mp.stop(); mp.release() } }, 7500L)
+            }
+        }
+    }
 
     private enum class VoiceState { FADING_IN, PLAYING, FADING_OUT, DRAINING_ZERO, STOPPED }
 
@@ -91,7 +149,8 @@ object AmbientLoops {
     }
 
     private fun createPlayer(c: Context, k: Int, initialGain: Float): MediaPlayer? = runCatching {
-        val afd = c.resources.openRawResourceFd(RES[k]) ?: return null
+        val rawId = RAW_MAP[k] ?: return null
+        val afd = c.resources.openRawResourceFd(rawId) ?: return null
         MediaPlayer().apply {
             setAudioAttributes(attrs)
             afd.use { setDataSource(it.fileDescriptor, it.startOffset, it.length) }
@@ -211,7 +270,7 @@ object AmbientLoops {
         fadeInMs: Long = DEFAULT_FADE_IN_MS,
         crossfadeOutMs: Long = CROSSFADE_OUT_MS,
     ) {
-        if (k !in 1 until RES.size) return
+        if (!RAW_MAP.containsKey(k)) return
         val ctx = c.applicationContext
         val vol = masterVolume.coerceIn(0f, 1f)
         targetVolume = vol

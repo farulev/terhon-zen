@@ -1,5 +1,6 @@
 package com.phoneuse.ui.voice
 
+import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
@@ -30,18 +31,12 @@ object ScienceAudioEngine {
         GAMMA_40HZ(15, binaural = true),
         PINK_1F(16),
         BROWN_1F2(17),
-        TIBETAN_DRONE(18),
         BREATH_478(19, isBreathPacer = true),
         BREATH_BOX(20, isBreathPacer = true),
         DELTA_2HZ(21, binaural = true),
         DRONE_432HZ(22),
         SOLFEGGIO_528HZ(23),
         OM_136HZ(24),
-        NIGHT_CRICKETS(25),
-        PINE_WIND(26),
-        WINTER_SILENCE(27),
-        DEEP_CAVE(28),
-        MONASTERY_GONG(29),
         ANAPANA_BREATH(30, isBreathPacer = true),
         SCHUMANN_783HZ(31, binaural = true),
         ISOCHRONIC_THETA_55HZ(32),
@@ -53,27 +48,16 @@ object ScienceAudioEngine {
         PRO_GAMMA_PINK(38, binaural = true),
         PRO_285HZ(39),
         PRO_852HZ(40),
-        PRO_CRYSTAL_BOWL(41),
-        PRO_SHAKUHACHI(42),
-        PRO_ZEN_DROP(43),
-        PRO_TANPURA(44),
-        PRO_AURORA_WIND(45),
-        PRO_BAMBOO_RAIN(46),
-        PRO_MIDNIGHT_OCEAN(47),
-        PRO_ALPINE_MIST(48),
-        PRO_THERMAL_SPRING(49),
-        SHISHI_ODOSHI(50),
-        KYOTO_BAMBOO_GROVE(51),
-        TEMPLE_ROOF_RAIN(52),
-        FURIN_WIND_CHIMES(53),
-        TIBETAN_SINGING_BOWL(54),
-        AZURE_ONSEN_SPRING(55),
-        ZEN_GARDEN_NIGHT(56),
-        MONASTERY_MORNING(57),
         VIPASSANA_BODY_SCAN(58, isBreathPacer = true),
         METTA_BHAVANA(59, isBreathPacer = true),
         ZEN_COUNTING(60, isBreathPacer = true),
-        COHERENT_BREATH(61, isBreathPacer = true);
+        COHERENT_BREATH(61, isBreathPacer = true),
+        VIPASSANA_BELL_5M(66, isBreathPacer = true),
+        NADI_SHODHANA(67, isBreathPacer = true),
+        PHYS_SIGH(68, isBreathPacer = true),
+        WALKING_MED(70, isBreathPacer = true),
+        GAMMA_40_PULSE(71),
+        ALPHA_10_ISO(72);
 
         companion object {
             fun fromScape(index: Int): Mode? = entries.firstOrNull { it.id == index }
@@ -104,6 +88,7 @@ object ScienceAudioEngine {
 
         private val rng = Random(System.nanoTime())
         private var sampleIndex = 0L
+        private var lastBellSlot = -1
         private val fadeInSamples = (SAMPLE_RATE * (fadeInMs / 1000.0)).coerceAtLeast(1.0)
         private var fadeOutStarted = false
         private var fadeOutStartEnv = 1.0
@@ -255,18 +240,6 @@ object ScienceAudioEngine {
                             left = brownL.coerceIn(-0.85, 0.85) * 0.55
                             right = brownR.coerceIn(-0.85, 0.85) * 0.55
                         }
-                        Mode.TIBETAN_DRONE -> {
-                            val swell = 0.82 + 0.18 * sin(2.0 * PI * 0.07 * t)
-                            val droneL = swell * (0.16 * sin(2.0 * PI * 136.1 * t) + 0.08 * sin(2.0 * PI * 272.2 * t) + 0.04 * sin(2.0 * PI * 408.3 * t))
-                            val droneR = swell * (0.16 * sin(2.0 * PI * 136.6 * t) + 0.08 * sin(2.0 * PI * 272.6 * t) + 0.04 * sin(2.0 * PI * 408.8 * t))
-                            val b = t % 18.0
-                            val strikeEnv = (b / 0.025).coerceAtMost(1.0) * exp(-0.34 * b)
-                            val beating = 1.0 + 0.12 * sin(2.0 * PI * 1.45 * b)
-                            val bowlL = strikeEnv * beating * (0.20 * sin(2.0 * PI * 216.0 * b) + 0.11 * sin(2.0 * PI * 588.0 * b) + 0.06 * sin(2.0 * PI * 1084.0 * b))
-                            val bowlR = strikeEnv * beating * (0.20 * sin(2.0 * PI * 216.4 * b + 0.2) + 0.11 * sin(2.0 * PI * 588.6 * b + 0.4) + 0.06 * sin(2.0 * PI * 1084.8 * b))
-                            left = droneL + bowlL
-                            right = droneR + bowlR
-                        }
                         Mode.BREATH_478 -> {
                             val c = t % 19.0
                             val level = when {
@@ -356,66 +329,6 @@ object ScienceAudioEngine {
                             val fluteAmp = if (corner == 3) 0.025 else (0.045 + 0.10 * level)
                             left = fluteAmp * sin(2.0 * PI * fluteFreq * t) + chime + tick
                             right = fluteAmp * sin(2.0 * PI * (fluteFreq + 0.8) * t) + chime * 0.94 + tick
-                        }
-                        Mode.NIGHT_CRICKETS -> {
-                            brownL = (brownL + rng.nextDouble(-1.0, 1.0) * 0.015) * 0.996
-                            brownR = (brownR + rng.nextDouble(-1.0, 1.0) * 0.015) * 0.996
-                            val c1 = ((t % 1.35) < 0.42).let { on -> if (on) 0.5 - 0.5 * cos(2.0 * PI * 14.0 * (t % 1.35)) else 0.0 }
-                            val c2 = (((t + 0.55) % 1.72) < 0.48).let { on -> if (on) 0.5 - 0.5 * cos(2.0 * PI * 12.5 * ((t + 0.55) % 1.72)) else 0.0 }
-                            val chirpL = 0.055 * c1 * sin(2.0 * PI * 4250.0 * t) + 0.030 * c2 * sin(2.0 * PI * 4620.0 * t)
-                            val chirpR = 0.030 * c1 * sin(2.0 * PI * 4250.0 * t + 0.6) + 0.055 * c2 * sin(2.0 * PI * 4620.0 * t + 0.2)
-                            left = brownL * 0.22 + chirpL
-                            right = brownR * 0.22 + chirpR
-                        }
-                        Mode.PINE_WIND -> {
-                            val wL = rng.nextDouble(-1.0, 1.0)
-                            val wR = rng.nextDouble(-1.0, 1.0)
-                            pb0L = 0.992 * pb0L + wL * 0.045
-                            pb1L = 0.965 * pb1L + pb0L * 0.08
-                            pb0R = 0.992 * pb0R + wR * 0.045
-                            pb1R = 0.965 * pb1R + pb0R * 0.08
-                            val gustL = 0.45 + 0.55 * (0.5 + 0.5 * sin(2.0 * PI * 0.075 * t)) * (0.7 + 0.3 * sin(2.0 * PI * 0.031 * t + 1.1))
-                            val gustR = 0.45 + 0.55 * (0.5 + 0.5 * sin(2.0 * PI * 0.068 * t + 0.9)) * (0.7 + 0.3 * sin(2.0 * PI * 0.027 * t + 2.3))
-                            left = (pb1L * 0.85).coerceIn(-0.8, 0.8) * gustL
-                            right = (pb1R * 0.85).coerceIn(-0.8, 0.8) * gustR
-                        }
-                        Mode.WINTER_SILENCE -> {
-                            brownL = (brownL + rng.nextDouble(-1.0, 1.0) * 0.012) * 0.9975
-                            brownR = (brownR + rng.nextDouble(-1.0, 1.0) * 0.012) * 0.9975
-                            val hush = 0.78 + 0.22 * sin(2.0 * PI * 0.04 * t)
-                            left = brownL.coerceIn(-0.6, 0.6) * 0.28 * hush
-                            right = brownR.coerceIn(-0.6, 0.6) * 0.28 * hush
-                        }
-                        Mode.DEEP_CAVE -> {
-                            brownL = (brownL + rng.nextDouble(-1.0, 1.0) * 0.018) * 0.997
-                            brownR = (brownR + rng.nextDouble(-1.0, 1.0) * 0.018) * 0.997
-                            val chamber = 0.09 * sin(2.0 * PI * 64.0 * t) + 0.05 * sin(2.0 * PI * 96.0 * t) * (0.8 + 0.2 * sin(2.0 * PI * 0.05 * t))
-                            val d = t % 7.4
-                            val dropEnv = if (d < 0.35) exp(-14.0 * d) else 0.0
-                            val dropFreq = 920.0 + 380.0 * (d / 0.35).coerceAtMost(1.0)
-                            val drop = 0.14 * dropEnv * sin(2.0 * PI * dropFreq * d)
-                            left = brownL * 0.28 + chamber + drop * 0.85
-                            right = brownR * 0.28 + chamber + drop * 0.55
-                        }
-                        Mode.MONASTERY_GONG -> {
-                            val g = t % 22.0
-                            val env = (g / 0.045).coerceAtMost(1.0) * exp(-0.19 * g)
-                            val shimmer = 1.0 + 0.14 * sin(2.0 * PI * 0.85 * g)
-                            val gongL = env * shimmer * (
-                                0.26 * sin(2.0 * PI * 98.0 * g) +
-                                0.14 * sin(2.0 * PI * 196.4 * g) +
-                                0.09 * sin(2.0 * PI * 287.0 * g) +
-                                0.05 * sin(2.0 * PI * 412.5 * g)
-                            )
-                            val gongR = env * shimmer * (
-                                0.26 * sin(2.0 * PI * 98.3 * g + 0.2) +
-                                0.14 * sin(2.0 * PI * 196.0 * g + 0.5) +
-                                0.09 * sin(2.0 * PI * 287.7 * g + 0.3) +
-                                0.05 * sin(2.0 * PI * 412.0 * g + 0.7)
-                            )
-                            val bed = 0.05 * sin(2.0 * PI * 98.0 * t) * (0.85 + 0.15 * sin(2.0 * PI * 0.04 * t))
-                            left = gongL + bed
-                            right = gongR + bed
                         }
                         Mode.ANAPANA_BREATH -> {
                             val c = t % 10.0
@@ -507,224 +420,6 @@ object ScienceAudioEngine {
                             val padR = 0.16 * sin(2.0 * PI * 213.25 * t) + 0.12 * sin(2.0 * PI * 426.4 * t) + 0.065 * sin(2.0 * PI * 852.5 * t)
                             left = swell * padL
                             right = swell * padR
-                        }
-                        Mode.PRO_CRYSTAL_BOWL -> {
-                            val c = t % 16.0
-                            val strike = (c / 0.06).coerceAtMost(1.0) * exp(-0.26 * c)
-                            val shimmer = 1.0 + 0.10 * sin(2.0 * PI * 1.15 * c)
-                            val bed = 0.07 * sin(2.0 * PI * 256.0 * t) * (0.85 + 0.15 * sin(2.0 * PI * 0.06 * t))
-                            left = bed + strike * shimmer * (0.18 * sin(2.0 * PI * 512.0 * c) + 0.07 * sin(2.0 * PI * 1024.0 * c) + 0.03 * sin(2.0 * PI * 1418.0 * c))
-                            right = bed + strike * shimmer * (0.18 * sin(2.0 * PI * 512.6 * c + 0.3) + 0.07 * sin(2.0 * PI * 1024.8 * c) + 0.03 * sin(2.0 * PI * 1419.2 * c))
-                        }
-                        Mode.PRO_SHAKUHACHI -> {
-                            val wL = rng.nextDouble(-1.0, 1.0)
-                            val wR = rng.nextDouble(-1.0, 1.0)
-                            pb0L = 0.985 * pb0L + wL * 0.06
-                            pb0R = 0.985 * pb0R + wR * 0.06
-                            val phrase = 0.5 - 0.5 * cos(2.0 * PI * 0.065 * t)
-                            val vib = 1.0 + 0.004 * sin(2.0 * PI * 4.2 * t)
-                            val f = (if (((t / 15.38).toInt() % 3) == 0) 293.66 else if (((t / 15.38).toInt() % 3) == 1) 261.63 else 220.0) * vib
-                            val tone = phrase * (0.14 * sin(2.0 * PI * f * t) + 0.05 * sin(2.0 * PI * (f * 2.0) * t))
-                            val breathAir = (0.04 + 0.10 * phrase)
-                            left = tone + pb0L * breathAir
-                            right = tone * 0.96 + pb0R * breathAir
-                        }
-                        Mode.PRO_ZEN_DROP -> {
-                            brownL = (brownL + rng.nextDouble(-1.0, 1.0) * 0.012) * 0.997
-                            brownR = (brownR + rng.nextDouble(-1.0, 1.0) * 0.012) * 0.997
-                            val d1 = t % 4.7
-                            val e1 = if (d1 < 0.45) exp(-11.0 * d1) else 0.0
-                            val f1 = 780.0 + 460.0 * (d1 / 0.45).coerceAtMost(1.0)
-                            val drop1 = 0.18 * e1 * sin(2.0 * PI * f1 * d1)
-                            val d2 = (t + 2.1) % 6.3
-                            val e2 = if (d2 < 0.40) exp(-12.5 * d2) else 0.0
-                            val f2 = 1040.0 + 380.0 * (d2 / 0.40).coerceAtMost(1.0)
-                            val drop2 = 0.13 * e2 * sin(2.0 * PI * f2 * d2)
-                            val echo = 0.04 * sin(2.0 * PI * 72.0 * t)
-                            left = brownL * 0.20 + echo + drop1 * 0.9 + drop2 * 0.45
-                            right = brownR * 0.20 + echo + drop1 * 0.45 + drop2 * 0.9
-                        }
-                        Mode.PRO_TANPURA -> {
-                            val sa = 130.81
-                            val pa = sa * 1.5
-                            val step = t % 8.0
-                            fun pluck(offset: Double, freq: Double): Double {
-                                val dt = (step - offset + 8.0) % 8.0
-                                val env = (dt / 0.08).coerceAtMost(1.0) * exp(-0.48 * dt)
-                                return env * (0.14 * sin(2.0 * PI * freq * dt) + 0.08 * sin(2.0 * PI * freq * 2.0 * dt) + 0.05 * sin(2.0 * PI * freq * 3.0 * dt) + 0.03 * sin(2.0 * PI * freq * 4.0 * dt))
-                            }
-                            val sL = pluck(0.0, pa) + pluck(2.0, sa * 2.0) + pluck(4.0, sa * 2.0) + pluck(6.0, sa)
-                            val sR = pluck(0.03, pa + 0.2) + pluck(2.02, sa * 2.0 + 0.25) + pluck(4.02, sa * 2.0 - 0.2) + pluck(6.03, sa + 0.15)
-                            left = sL
-                            right = sR
-                        }
-                        Mode.PRO_AURORA_WIND -> {
-                            val wL = rng.nextDouble(-1.0, 1.0)
-                            val wR = rng.nextDouble(-1.0, 1.0)
-                            pb0L = 0.995 * pb0L + wL * 0.032
-                            pb0R = 0.995 * pb0R + wR * 0.032
-                            val swell = 0.55 + 0.45 * sin(2.0 * PI * 0.04 * t)
-                            val iceL = 0.035 * swell * sin(2.0 * PI * 528.0 * t) + 0.025 * sin(2.0 * PI * 792.0 * t)
-                            val iceR = 0.035 * swell * sin(2.0 * PI * 528.7 * t) + 0.025 * sin(2.0 * PI * 792.9 * t)
-                            left = pb0L * 0.60 * swell + iceL
-                            right = pb0R * 0.60 * swell + iceR
-                        }
-                        Mode.PRO_BAMBOO_RAIN -> {
-                            val wL = rng.nextDouble(-1.0, 1.0)
-                            val wR = rng.nextDouble(-1.0, 1.0)
-                            pb0L = 0.94 * pb0L + wL * 0.18
-                            pb0R = 0.94 * pb0R + wR * 0.18
-                            val dropL = if (rng.nextDouble() < 0.0018) rng.nextDouble(-0.45, 0.45) else 0.0
-                            val dropR = if (rng.nextDouble() < 0.0018) rng.nextDouble(-0.45, 0.45) else 0.0
-                            left = (pb0L * 0.34 + dropL * 0.45).coerceIn(-0.85, 0.85)
-                            right = (pb0R * 0.34 + dropR * 0.45).coerceIn(-0.85, 0.85)
-                        }
-                        Mode.PRO_MIDNIGHT_OCEAN -> {
-                            brownL = (brownL + rng.nextDouble(-1.0, 1.0) * 0.026) * 0.997
-                            brownR = (brownR + rng.nextDouble(-1.0, 1.0) * 0.026) * 0.997
-                            val swellL = 0.25 + 0.75 * (0.5 - 0.5 * cos(2.0 * PI * 0.075 * t))
-                            val swellR = 0.25 + 0.75 * (0.5 - 0.5 * cos(2.0 * PI * 0.075 * t + 0.55))
-                            val deep = 0.06 * sin(2.0 * PI * 54.0 * t) * swellL
-                            left = brownL.coerceIn(-0.85, 0.85) * 0.62 * swellL + deep
-                            right = brownR.coerceIn(-0.85, 0.85) * 0.62 * swellR + deep
-                        }
-                        Mode.PRO_ALPINE_MIST -> {
-                            val wL = rng.nextDouble(-1.0, 1.0)
-                            val wR = rng.nextDouble(-1.0, 1.0)
-                            pb0L = 0.996 * pb0L + wL * 0.028
-                            pb1L = 0.980 * pb1L + pb0L * 0.05
-                            pb0R = 0.996 * pb0R + wR * 0.028
-                            pb1R = 0.980 * pb1R + pb0R * 0.05
-                            val drift = 0.60 + 0.40 * sin(2.0 * PI * 0.035 * t)
-                            left = pb1L * 0.75 * drift
-                            right = pb1R * 0.75 * (0.60 + 0.40 * sin(2.0 * PI * 0.035 * t + 1.2))
-                        }
-                        Mode.PRO_THERMAL_SPRING -> {
-                            brownL = (brownL + rng.nextDouble(-1.0, 1.0) * 0.022) * 0.994
-                            brownR = (brownR + rng.nextDouble(-1.0, 1.0) * 0.022) * 0.994
-                            val bubbleL = 0.04 * sin(2.0 * PI * 180.0 * t) * (0.5 + 0.5 * sin(2.0 * PI * 1.9 * t))
-                            val bubbleR = 0.04 * sin(2.0 * PI * 195.0 * t) * (0.5 + 0.5 * sin(2.0 * PI * 2.3 * t + 0.8))
-                            left = brownL.coerceIn(-0.8, 0.8) * 0.44 + bubbleL
-                            right = brownR.coerceIn(-0.8, 0.8) * 0.44 + bubbleR
-                        }
-                        Mode.SHISHI_ODOSHI -> {
-                            val wL = rng.nextDouble(-1.0, 1.0)
-                            val wR = rng.nextDouble(-1.0, 1.0)
-                            pb0L = 0.92 * pb0L + wL * 0.14
-                            pb1L = 0.985 * pb1L + pb0L * 0.12
-                            pb0R = 0.92 * pb0R + wR * 0.14
-                            pb1R = 0.985 * pb1R + pb0R * 0.12
-                            val trickleMod = 0.72 + 0.28 * sin(2.0 * PI * 0.42 * t) * sin(2.0 * PI * 1.15 * t)
-                            val waterL = (pb0L * 0.14 + pb1L * 0.22) * trickleMod
-                            val waterR = (pb0R * 0.14 + pb1R * 0.22) * trickleMod
-                            val cyc = t % 7.2
-                            var clack = 0.0
-                            if (cyc < 0.55) {
-                                clack += 0.48 * exp(-cyc * 22.0) * (0.48 * sin(2.0 * PI * 425.0 * cyc) + 0.34 * sin(2.0 * PI * 980.0 * cyc) + 0.18 * sin(2.0 * PI * 1840.0 * cyc))
-                            }
-                            if (cyc in 0.24..0.60) {
-                                val dt2 = cyc - 0.24
-                                clack += 0.16 * exp(-dt2 * 28.0) * (0.52 * sin(2.0 * PI * 440.0 * dt2) + 0.48 * sin(2.0 * PI * 1020.0 * dt2))
-                            }
-                            val splash = if (cyc > 5.8) 0.09 * ((cyc - 5.8) / 1.4) * (pb0L - pb1L) else 0.0
-                            left = waterL + clack * 0.95 + splash
-                            right = waterR + clack * 0.88 + splash
-                        }
-                        Mode.KYOTO_BAMBOO_GROVE -> {
-                            val wL = rng.nextDouble(-1.0, 1.0)
-                            val wR = rng.nextDouble(-1.0, 1.0)
-                            pb0L = 0.96 * pb0L + wL * 0.08
-                            pb1L = 0.992 * pb1L + pb0L * 0.06
-                            pb0R = 0.96 * pb0R + wR * 0.08
-                            pb1R = 0.992 * pb1R + pb0R * 0.06
-                            val gustL = 0.40 + 0.60 * (0.5 + 0.5 * sin(2.0 * PI * 0.085 * t)) * (0.7 + 0.3 * sin(2.0 * PI * 0.21 * t + 0.6))
-                            val gustR = 0.40 + 0.60 * (0.5 + 0.5 * sin(2.0 * PI * 0.078 * t + 1.2)) * (0.7 + 0.3 * sin(2.0 * PI * 0.19 * t + 2.0))
-                            val creakT = t % 9.5
-                            val creak = if (creakT < 0.7) 0.045 * sin(PI * creakT / 0.7) * sin(2.0 * PI * (285.0 + 35.0 * sin(2.0 * PI * 3.0 * creakT)) * creakT) else 0.0
-                            left = (pb0L * 0.20 + pb1L * 0.55) * gustL + creak
-                            right = (pb0R * 0.20 + pb1R * 0.55) * gustR + creak * 0.7
-                        }
-                        Mode.TEMPLE_ROOF_RAIN -> {
-                            val wL = rng.nextDouble(-1.0, 1.0)
-                            val wR = rng.nextDouble(-1.0, 1.0)
-                            pb0L = 0.88 * pb0L + wL * 0.18
-                            pb1L = 0.985 * pb1L + pb0L * 0.14
-                            pb0R = 0.88 * pb0R + wR * 0.18
-                            pb1R = 0.985 * pb1R + pb0R * 0.14
-                            val swell = 0.82 + 0.18 * sin(2.0 * PI * 0.06 * t)
-                            val dripT = t % 1.85
-                            val drip = if (dripT < 0.12) 0.10 * exp(-dripT * 36.0) * sin(2.0 * PI * (680.0 + 520.0 * dripT) * dripT) else 0.0
-                            left = (pb0L * 0.24 + pb1L * 0.38) * swell + drip
-                            right = (pb0R * 0.24 + pb1R * 0.38) * swell + drip * 0.75
-                        }
-                        Mode.FURIN_WIND_CHIMES -> {
-                            val wL = rng.nextDouble(-1.0, 1.0)
-                            val wR = rng.nextDouble(-1.0, 1.0)
-                            pb0L = 0.985 * pb0L + wL * 0.04
-                            pb0R = 0.985 * pb0R + wR * 0.04
-                            val breeze = 0.45 + 0.55 * sin(2.0 * PI * 0.09 * t)
-                            val notes = doubleArrayOf(1046.5, 1174.66, 1396.91, 1567.98, 2093.0)
-                            var chL = 0.0
-                            var chR = 0.0
-                            val periods = doubleArrayOf(4.1, 5.7, 7.3, 6.4, 8.9)
-                            for (k in notes.indices) {
-                                val dt = (t + k * 1.37) % periods[k]
-                                if (dt < 2.2) {
-                                    val e = 0.075 * exp(-dt * 2.4)
-                                    val s = sin(2.0 * PI * notes[k] * dt) + 0.32 * sin(2.0 * PI * (notes[k] * 2.41) * dt)
-                                    val pan = 0.3 + 0.4 * (k.toDouble() / 4.0)
-                                    chL += e * s * (1.0 - pan)
-                                    chR += e * s * pan
-                                }
-                            }
-                            left = pb0L * 0.28 * breeze + chL
-                            right = pb0R * 0.28 * breeze + chR
-                        }
-                        Mode.TIBETAN_SINGING_BOWL -> {
-                            val cycle = t % 12.0
-                            val strike = exp(-cycle * 0.28)
-                            val shimmer = 0.85 + 0.15 * sin(2.0 * PI * 1.6 * t)
-                            val bL = 0.22 * (0.55 + 0.45 * strike) * shimmer * (0.60 * sin(2.0 * PI * 172.0 * t) + 0.26 * sin(2.0 * PI * 474.7 * t) + 0.14 * sin(2.0 * PI * 928.0 * t))
-                            val bR = 0.22 * (0.55 + 0.45 * strike) * shimmer * (0.60 * sin(2.0 * PI * 173.2 * t) + 0.26 * sin(2.0 * PI * 476.1 * t) + 0.14 * sin(2.0 * PI * 930.0 * t))
-                            val gongT = t % 24.0
-                            val gong = if (gongT < 6.0) 0.12 * exp(-gongT * 0.55) * (0.7 * sin(2.0 * PI * 86.0 * gongT) + 0.3 * sin(2.0 * PI * 129.0 * gongT)) else 0.0
-                            left = bL + gong
-                            right = bR + gong
-                        }
-                        Mode.AZURE_ONSEN_SPRING -> {
-                            val wL = rng.nextDouble(-1.0, 1.0)
-                            val wR = rng.nextDouble(-1.0, 1.0)
-                            brownL = (brownL + wL * 0.020) * 0.994
-                            brownR = (brownR + wR * 0.020) * 0.994
-                            pb0L = 0.94 * pb0L + wL * 0.07
-                            pb0R = 0.94 * pb0R + wR * 0.07
-                            val b1 = (t % 1.45).let { dt -> if (dt < 0.14) 0.08 * exp(-dt * 26.0) * sin(2.0 * PI * (240.0 + 380.0 * dt) * dt) else 0.0 }
-                            val b2 = ((t + 0.65) % 2.15).let { dt -> if (dt < 0.16) 0.07 * exp(-dt * 24.0) * sin(2.0 * PI * (190.0 + 320.0 * dt) * dt) else 0.0 }
-                            left = brownL * 0.36 + pb0L * 0.14 + b1 + b2 * 0.6
-                            right = brownR * 0.36 + pb0R * 0.14 + b1 * 0.6 + b2
-                        }
-                        Mode.ZEN_GARDEN_NIGHT -> {
-                            brownL = (brownL + rng.nextDouble(-1.0, 1.0) * 0.014) * 0.996
-                            brownR = (brownR + rng.nextDouble(-1.0, 1.0) * 0.014) * 0.996
-                            val c1 = ((t % 1.60) < 0.38).let { on -> if (on) 0.5 - 0.5 * cos(2.0 * PI * 13.0 * (t % 1.60)) else 0.0 }
-                            val c2 = (((t + 0.72) % 2.10) < 0.45).let { on -> if (on) 0.5 - 0.5 * cos(2.0 * PI * 11.5 * ((t + 0.72) % 2.10)) else 0.0 }
-                            val rippleT = t % 5.4
-                            val ripple = if (rippleT < 0.25) 0.07 * exp(-rippleT * 18.0) * sin(2.0 * PI * (520.0 + 420.0 * rippleT) * rippleT) else 0.0
-                            left = brownL * 0.24 + 0.042 * c1 * sin(2.0 * PI * 4120.0 * t) + 0.025 * c2 * sin(2.0 * PI * 4480.0 * t) + ripple
-                            right = brownR * 0.24 + 0.025 * c1 * sin(2.0 * PI * 4120.0 * t + 0.5) + 0.042 * c2 * sin(2.0 * PI * 4480.0 * t + 0.2) + ripple * 0.8
-                        }
-                        Mode.MONASTERY_MORNING -> {
-                            val wL = rng.nextDouble(-1.0, 1.0)
-                            val wR = rng.nextDouble(-1.0, 1.0)
-                            pb0L = 0.988 * pb0L + wL * 0.04
-                            pb0R = 0.988 * pb0R + wR * 0.04
-                            val wind = 0.55 + 0.45 * sin(2.0 * PI * 0.05 * t)
-                            val birdT = t % 6.8
-                            val bird = if (birdT < 0.32) 0.045 * sin(PI * birdT / 0.32) * sin(2.0 * PI * (2450.0 + 520.0 * sin(2.0 * PI * 9.0 * birdT)) * birdT) else 0.0
-                            val bellT = t % 18.0
-                            val bell = if (bellT < 5.5) 0.14 * exp(-bellT * 0.65) * (0.65 * sin(2.0 * PI * 216.0 * bellT) + 0.25 * sin(2.0 * PI * 594.0 * bellT) + 0.10 * sin(2.0 * PI * 432.0 * bellT)) else 0.0
-                            left = pb0L * 0.36 * wind + bird + bell
-                            right = pb0R * 0.36 * wind + bird * 0.7 + bell * 0.95
                         }
                         Mode.VIPASSANA_BODY_SCAN -> {
                             val regionSec = 18.0
@@ -827,6 +522,140 @@ object ScienceAudioEngine {
                             left = amp * (0.70 * sin(2.0 * PI * freq * t) + 0.30 * sin(2.0 * PI * (freq * 1.5) * t))
                             right = amp * (0.70 * sin(2.0 * PI * (freq + 0.5) * t) + 0.30 * sin(2.0 * PI * (freq * 1.5 + 0.3) * t))
                         }
+                        Mode.VIPASSANA_BELL_5M -> {
+                            val interval = 300.0
+                            val slot = (t / interval).toInt()
+                            val inSlot = t % interval
+                            val remSec = (interval - inSlot).toInt().coerceIn(0, 300)
+                            if (i == 0 && isActiveVoice) {
+                                if (slot != lastBellSlot) {
+                                    lastBellSlot = slot
+                                    appContext?.let { AmbientLoops.playBellCue(it) }
+                                }
+                                breathLevel.floatValue = if (inSlot < 6.0) (1.0 - inSlot / 6.0).toFloat() else 0.12f
+                                val ru = com.phoneuse.i18n.Lang.tag == "ru"
+                                val mm = remSec / 60
+                                val ss = remSec % 60
+                                val clock = String.format("%d:%02d", mm, ss)
+                                breathPhaseLabel.value = if (inSlot < 5.0) {
+                                    if (ru) "Колокол · Тихая практика" else "Bell · Silent Sitting"
+                                } else {
+                                    if (ru) "Тишина · до колокола $clock" else "Silence · Next bell $clock"
+                                }
+                            }
+                            left = 0.0
+                            right = 0.0
+                        }
+                        Mode.NADI_SHODHANA -> {
+                            // 24s cycle: Left Inhale 4s, Hold 4s, Right Exhale 4s, Right Inhale 4s, Hold 4s, Left Exhale 4s
+                            val c = t % 24.0
+                            val phase = (c / 4.0).toInt().coerceIn(0, 5)
+                            val pT = c % 4.0
+                            val level = when (phase) {
+                                0, 3 -> 0.5 - 0.5 * cos(PI * pT / 4.0)
+                                1, 4 -> 1.0
+                                else -> 0.5 + 0.5 * cos(PI * pT / 4.0)
+                            }
+                            if (i == 0 && isActiveVoice) {
+                                val slot = (t / 12.0).toInt()
+                                if (slot != lastBellSlot) {
+                                    lastBellSlot = slot
+                                    appContext?.let { AmbientLoops.playBellCue(it, gainScale = 0.35f) }
+                                }
+                                breathLevel.floatValue = level.toFloat()
+                                val ru = com.phoneuse.i18n.Lang.tag == "ru"
+                                val rem = (4 - pT.toInt()).coerceIn(1, 4)
+                                breathPhaseLabel.value = when (phase) {
+                                    0 -> if (ru) "Левая ноздря · Вдох · $rem" else "Left Nostril · Inhale · $rem"
+                                    1 -> if (ru) "Задержка · $rem" else "Hold · $rem"
+                                    2 -> if (ru) "Правая ноздря · Выдох · $rem" else "Right Nostril · Exhale · $rem"
+                                    3 -> if (ru) "Правая ноздря · Вдох · $rem" else "Right Nostril · Inhale · $rem"
+                                    4 -> if (ru) "Задержка · $rem" else "Hold · $rem"
+                                    else -> if (ru) "Левая ноздря · Выдох · $rem" else "Left Nostril · Exhale · $rem"
+                                }
+                            }
+                            val freq = 174.0 + 36.0 * level
+                            val amp = 0.05 + 0.09 * level
+                            val panL = if (phase in listOf(0, 5)) 1.0 else 0.72
+                            val panR = if (phase in listOf(2, 3)) 1.0 else 0.72
+                            val tone = amp * (0.75 * sin(2.0 * PI * freq * t) + 0.25 * sin(2.0 * PI * freq * 1.5 * t))
+                            left = tone * panL
+                            right = tone * panR
+                        }
+                        Mode.PHYS_SIGH -> {
+                            // Stanford / Balban et al. 2023: Inhale 2.5s + Top-up Inhale 1.5s + Long Exhale 6.0s = 10.0s
+                            val c = t % 10.0
+                            val level = when {
+                                c < 2.5 -> 0.72 * (0.5 - 0.5 * cos(PI * c / 2.5))
+                                c < 4.0 -> 0.72 + 0.28 * (0.5 - 0.5 * cos(PI * (c - 2.5) / 1.5))
+                                else -> 0.5 + 0.5 * cos(PI * (c - 4.0) / 6.0)
+                            }
+                            if (i == 0 && isActiveVoice) {
+                                breathLevel.floatValue = level.toFloat()
+                                val ru = com.phoneuse.i18n.Lang.tag == "ru"
+                                breathPhaseLabel.value = when {
+                                    c < 2.5 -> {
+                                        val rem = String.format("%.1f", (2.5 - c).coerceIn(0.1, 2.5))
+                                        if (ru) "Вдох · $rem с" else "Inhale · $rem s"
+                                    }
+                                    c < 4.0 -> {
+                                        val rem = String.format("%.1f", (4.0 - c).coerceIn(0.1, 1.5))
+                                        if (ru) "Довдох · $rem с" else "Top-up Inhale · $rem s"
+                                    }
+                                    else -> {
+                                        val rem = String.format("%.1f", (10.0 - c).coerceIn(0.1, 6.0))
+                                        if (ru) "Длинный выдох · $rem с" else "Long Exhale · $rem s"
+                                    }
+                                }
+                            }
+                            val freq = 160.0 + 48.0 * level
+                            val amp = 0.06 + 0.11 * level
+                            left = amp * sin(2.0 * PI * freq * t)
+                            right = amp * sin(2.0 * PI * (freq + 0.4) * t)
+                        }
+                        Mode.WALKING_MED -> {
+                            // Chankrama mindful walking: 6s per step (Lift 2s, Move 2s, Place 2s)
+                            val c = t % 6.0
+                            val phase = (c / 2.0).toInt().coerceIn(0, 2)
+                            val pT = c % 2.0
+                            val level = when (phase) {
+                                0 -> 0.5 - 0.5 * cos(PI * pT / 2.0)
+                                1 -> 0.85
+                                else -> 0.5 + 0.5 * cos(PI * pT / 2.0)
+                            }
+                            if (i == 0 && isActiveVoice) {
+                                breathLevel.floatValue = level.toFloat()
+                                val ru = com.phoneuse.i18n.Lang.tag == "ru"
+                                breathPhaseLabel.value = when (phase) {
+                                    0 -> if (ru) "Подъём стопы" else "Lift Foot"
+                                    1 -> if (ru) "Плавный перенос" else "Move Slowly"
+                                    else -> if (ru) "Мягкая опора" else "Place Gently"
+                                }
+                            }
+                            // Gentle soft wooden mokugyo tap at step placement (phase 2 start)
+                            val mokugyo = if (phase == 2 && pT < 0.25) {
+                                0.16 * exp(-pT * 22.0) * (0.7 * sin(2.0 * PI * 310.0 * pT) + 0.3 * sin(2.0 * PI * 625.0 * pT))
+                            } else 0.0
+                            left = mokugyo
+                            right = mokugyo * 0.96
+                        }
+                        Mode.GAMMA_40_PULSE -> {
+                            // MIT GENUS-style gentle 40 Hz amplitude-modulated auditory entrainment (no headphones required)
+                            val mod = 0.55 + 0.45 * sin(2.0 * PI * 40.0 * t)
+                            val carrier = 0.65 * sin(2.0 * PI * 200.0 * t) + 0.25 * sin(2.0 * PI * 400.0 * t) + 0.10 * sin(2.0 * PI * 300.0 * t)
+                            val sig = 0.16 * mod * carrier
+                            left = sig
+                            right = sig
+                        }
+                        Mode.ALPHA_10_ISO -> {
+                            // Gentle 10 Hz ASSR isochronic calm-focus entrainment (no headphones required)
+                            val mod = 0.50 + 0.50 * sin(2.0 * PI * 10.0 * t)
+                            val smoothMod = mod * mod
+                            val carrier = 0.70 * sin(2.0 * PI * 216.0 * t) + 0.30 * sin(2.0 * PI * 324.0 * t)
+                            val sig = 0.17 * (0.25 + 0.75 * smoothMod) * carrier
+                            left = sig
+                            right = sig
+                        }
                     }
 
                 mixL[i] += left * env
@@ -843,6 +672,8 @@ object ScienceAudioEngine {
     @Volatile private var mixerRunning = false
     private var mixerThread: Thread? = null
     @Volatile private var targetVolume = OrganismSound.DEFAULT_VOLUME
+    @Volatile private var appContext: Context? = null
+    fun setAppContext(c: Context) { appContext = c.applicationContext }
     private var bellThread: Thread? = null
 
     fun isPlaying(): Boolean = activeVoice != null

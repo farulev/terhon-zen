@@ -114,7 +114,18 @@ object SceneImages {
         R.drawable.scene_v14_vipassana_scan, // 58: Vipassana Body Scan (Golden Buddhist Temple)
         R.drawable.scene_v14_metta_lotus,    // 59: Metta Bhavana (Sacred Pink Lotus on Pond)
         R.drawable.scene_v14_zen_counting,   // 60: Zen Breath Counting 1–10 (Ryōan-ji Zen Sand Garden)
-        R.drawable.scene_v14_coherent_breath,// 61: Coherent Breathing 5.5s (Itsukushima Torii Sunrise)
+        R.drawable.scene_v14_coherent_breath,// 61: Coherent Breathing 5.5s (EHT Black Hole on pure black space)
+        R.drawable.scene_v15_bowl_medium,    // 62: Medium Tibetan Singing Bowl
+        R.drawable.scene_v15_bowl_large,     // 63: Large Tibetan Singing Bowl
+        R.drawable.scene_v15_sakura,         // 64: Sakura Blossom
+        R.drawable.scene_v15_desert_wind,    // 65: Desert Wind
+        R.drawable.scene_v15_vipassana_bell, // 66: Vipassana Interval Bell (5 min)
+        R.drawable.scene_v15_nadi_shodhana,  // 67: Nadi Shodhana
+        R.drawable.scene_v15_phys_sigh,      // 68: Physiological Sigh
+        R.drawable.scene_v15_shamatha_gong,  // 69: Shamatha Gong (Itsukushima Torii Sunrise)
+        R.drawable.scene_v15_walking_med,    // 70: Walking Meditation (Chankrama)
+        R.drawable.scene_v15_gamma_40_pulse, // 71: Gamma 40 Hz Pulse (NASA MESSENGER Mercury)
+        R.drawable.scene_v15_alpha_10_iso,   // 72: Alpha 10 Hz Isochronic (NASA Clementine Moon)
     )
 
     fun resFor(scapeIndex: Int, silent: Boolean): Int =

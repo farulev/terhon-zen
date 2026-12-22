@@ -126,7 +126,7 @@ object OrganismSound {
         Scape("Resonance", "174 Hz Grounding", Category.SCIENCE_MEDITATION, noteEn = "Low body-scan grounding drone", noteRu = "Заземление 174 Гц для скана тела"),
         Scape("Resonance", "396 Hz Release", Category.SCIENCE_MEDITATION, noteEn = "Warm tension-release harmonic drone", noteRu = "Освобождение 396 Гц (тёплый дрон)"),
         // Pro-Exclusive Professional Collection (35..49)
-        Scape("Binaural", "SMR 14 Hz", Category.BINAURAL, binaural = true, noteEn = "220/234 Hz · Calm alert focus (headphones)", noteRu = "220/234 Гц · Спокойный фокус (наушники)", isProOnly = true, requiresHeadphones = true),
+        Scape("Binaural", "SMR 14 Hz Focus", Category.BINAURAL, binaural = true, noteEn = "14 Hz sensorimotor rhythm · Calm sustained attention (headphones)", noteRu = "СМР 14 Гц · Спокойная концентрация (наушники)"),
         Scape("Binaural", "Deep Theta 4.5 Hz", Category.BINAURAL, binaural = true, noteEn = "160/164.5 Hz · Deep Vipassana insight (headphones)", noteRu = "160/164.5 Гц · Глубокий инсайт (наушники)", isProOnly = true, requiresHeadphones = true),
         Scape("Binaural", "Epsilon 0.5 Hz", Category.BINAURAL, binaural = true, noteEn = "120/120.5 Hz · Ultra-deep stillness (headphones)", noteRu = "120/120.5 Гц · Сверхглубокий покой (наушники)", isProOnly = true, requiresHeadphones = true),
         Scape("Binaural", "40 Hz + Pink Mask", Category.BINAURAL, binaural = true, noteEn = "MIT GENUS 40 Hz + 1/f pink mask (headphones)", noteRu = "MIT 40 Гц + розовая маска 1/f (наушники)", isProOnly = true, requiresHeadphones = true),
@@ -146,7 +146,7 @@ object OrganismSound {
         Scape("Nature", "Kyoto Bamboo Grove", Category.NATURE, noteEn = "Gentle breeze rustling tall Kyoto bamboo stalks", noteRu = "Ветер в высокой бамбуковой роще Киото"),
         Scape("Nature", "Temple Roof Rain", Category.NATURE, noteEn = "Warm rain on wooden temple eaves & garden stones", noteRu = "Тёплый дождь по крыше храма и камням сада"),
         Scape("Nature", "Fūrin Wind Chimes", Category.NATURE, noteEn = "Crystalline Japanese glass chimes in summer breeze", noteRu = "Хрустальные японские колокольчики фурин"),
-        Scape("Meditation", "Tibetan Singing Bowl", Category.SCIENCE_MEDITATION, noteEn = "Warm bronze singing bowl overtones & distant gong", noteRu = "Тёплые обертоны тибетской чаши и гонга"),
+        Scape("Meditation", "Small Tibetan Singing Bowl", Category.SCIENCE_MEDITATION, noteEn = "128 mm hand-forged Nepalese bowl · High crystalline overtones", noteRu = "Маленькая непальская чаша 128 мм · Высокий звон"),
         Scape("Nature", "Azure Onsen Spring", Category.NATURE, noteEn = "Gentle bubbling azure geothermal mineral pool", noteRu = "Лазурный горячий источник и мягкий пар"),
         Scape("Nature", "Zen Garden Night", Category.NATURE, noteEn = "Summer evening crickets, pond ripples & cicadas", noteRu = "Ночной японский сад, сверчки и тихий пруд"),
         Scape("Nature", "Monastery Morning", Category.NATURE, noteEn = "Mountain dawn wind, birdsong & distant temple bell", noteRu = "Горный рассвет, птицы и далёкий колокол"),
@@ -155,6 +155,17 @@ object OrganismSound {
         Scape("Vipassana", "Metta Bhavana", Category.VIPASSANA_BREATH, noteEn = "Warm loving-kindness practice & gentle prompts", noteRu = "Практика любящей доброты (Метта)"),
         Scape("Breath", "Zen Breath Counting 1–10", Category.VIPASSANA_BREATH, noteEn = "Classic Susokukan counting 1–10 with breath pacer", noteRu = "Дзен-счёт дыхания от 1 до 10 с ритмом"),
         Scape("Breath", "Coherent Breathing 5.5s", Category.VIPASSANA_BREATH, noteEn = "5.5s inhale · 5.5s exhale heart-rate coherence", noteRu = "Вдох 5.5 с · Выдох 5.5 с для гармонии сердца"),
+        Scape("Meditation", "Medium Tibetan Singing Bowl", Category.SCIENCE_MEDITATION, noteEn = "160 mm hand-forged Nepalese bowl · Warm balanced resonance", noteRu = "Средняя непальская чаша 160 мм · Тёплый резонанс"),
+        Scape("Meditation", "Large Tibetan Singing Bowl", Category.SCIENCE_MEDITATION, noteEn = "301 mm hand-forged Nepalese bowl · Deep low fundamental", noteRu = "Большая непальская чаша 301 мм · Глубокий низкий тон"),
+        Scape("Nature", "Sakura Blossom", Category.NATURE, noteEn = "Spring cherry blossom breeze & gentle morning birdsong", noteRu = "Весенний ветер в цветущей сакуре и пение птиц"),
+        Scape("Nature", "Desert Wind", Category.NATURE, noteEn = "Open Sahara dunes · Natural acoustic desert wind", noteRu = "Открытые дюны Сахары · Живой ветер пустыни"),
+        Scape("Vipassana", "Vipassana Interval Bell (5 min)", Category.VIPASSANA_BREATH, noteEn = "Pure silence with real Buddhist bell every 5 minutes", noteRu = "Чистая тишина и живой буддийский колокол каждые 5 минут"),
+        Scape("Vipassana", "Nadi Shodhana", Category.VIPASSANA_BREATH, noteEn = "Alternate-nostril pranayama · Calm autonomic balance", noteRu = "Поочерёдное дыхание через ноздри · Баланс нервной системы"),
+        Scape("Vipassana", "Physiological Sigh", Category.VIPASSANA_BREATH, noteEn = "Stanford double-inhale + long exhale · Rapid stress reset", noteRu = "Двойной вдох и длинный выдох · Быстрое снятие стресса"),
+        Scape("Vipassana", "Shamatha Gong", Category.VIPASSANA_BREATH, noteEn = "Real bronze monastery gong · Calm-abiding single focus", noteRu = "Живой монастырский гонг · Практика спокойного сосредоточения"),
+        Scape("Vipassana", "Walking Meditation (Chankrama)", Category.VIPASSANA_BREATH, noteEn = "Mindful slow step cadence · Lift · Move · Place", noteRu = "Осознанный медленный шаг · Подъём · Перенос · Опора"),
+        Scape("Science", "Gamma 40 Hz Pulse (No Headphones)", Category.BINAURAL, binaural = false, noteEn = "MIT GENUS-style 40 Hz auditory pulse · Works on speakers", noteRu = "Пульсация 40 Гц по методу MIT GENUS · Без наушников"),
+        Scape("Science", "Alpha 10 Hz Isochronic (No Headphones)", Category.BINAURAL, binaural = false, noteEn = "10 Hz ASSR calm-focus pulse · Works on speakers", noteRu = "Изохронная альфа 10 Гц · Спокойный фокус без наушников"),
     )
     val SCAPES = SOUNDS.map { it.name }
     const val DSP_FIRST = 13
@@ -220,7 +231,7 @@ object OrganismSound {
         "Isochronic Theta 5.5 Hz" -> "Изохронная тета 5.5 Гц"
         "174 Hz Grounding" -> "Заземление 174 Гц"
         "396 Hz Release" -> "Освобождение 396 Гц"
-        "SMR 14 Hz" -> "SMR 14 Гц"
+        "SMR 14 Hz Focus" -> "SMR 14 Гц · Концентрация"
         "Deep Theta 4.5 Hz" -> "Глубокая тета 4.5 Гц"
         "Epsilon 0.5 Hz" -> "Эпсилон 0.5 Гц"
         "40 Hz + Pink Mask" -> "40 Гц + розовая маска"
@@ -240,7 +251,7 @@ object OrganismSound {
         "Kyoto Bamboo Grove" -> "Бамбуковая роща Киото"
         "Temple Roof Rain" -> "Дождь в храме"
         "Fūrin Wind Chimes" -> "Колокольчики фурин"
-        "Tibetan Singing Bowl" -> "Тибетская чаша"
+        "Small Tibetan Singing Bowl" -> "Маленькая тибетская чаша"
         "Azure Onsen Spring" -> "Лазурный источник"
         "Zen Garden Night" -> "Ночной сад дзен"
         "Monastery Morning" -> "Утро в монастыре"
@@ -248,6 +259,17 @@ object OrganismSound {
         "Metta Bhavana" -> "Метта · Доброта"
         "Zen Breath Counting 1–10" -> "Дзен-счёт дыхания 1–10"
         "Coherent Breathing 5.5s" -> "Когерентное 5.5 с"
+        "Medium Tibetan Singing Bowl" -> "Средняя тибетская чаша"
+        "Large Tibetan Singing Bowl" -> "Большая тибетская чаша"
+        "Sakura Blossom" -> "Цветущая сакура"
+        "Desert Wind" -> "Ветер пустыни"
+        "Vipassana Interval Bell (5 min)" -> "Колокол Випассаны · 5 мин"
+        "Nadi Shodhana" -> "Нади Шодхана"
+        "Physiological Sigh" -> "Физиологический вздох"
+        "Shamatha Gong" -> "Шаматха · Гонг"
+        "Walking Meditation (Chankrama)" -> "Медитация при ходьбе"
+        "Gamma 40 Hz Pulse (No Headphones)" -> "Гамма 40 Гц · Без наушников"
+        "Alpha 10 Hz Isochronic (No Headphones)" -> "Альфа 10 Гц · Без наушников" 
         else -> s
     }
 
@@ -333,7 +355,7 @@ object OrganismSound {
                     onDone?.invoke()
                 }
             }
-            kind in 1..12 -> {
+            AmbientLoops.hasLoop(kind) -> {
                 AmbientLoops.fadeOutAndStop(durationMs = 1200L) {
                     setEnabled(c, false)
                     onDone?.invoke()
@@ -414,10 +436,11 @@ object OrganismSound {
             when {
                 dspMode != null -> {
                     if (activeEngine == "loop") AmbientLoops.fadeOutAndStop(crossfadeOutMs)
+                    ScienceAudioEngine.setAppContext(context)
                     ScienceAudioEngine.start(dspMode, vol, fadeInMs = fadeInMs, crossfadeOutMs = crossfadeOutMs)
                     activeEngine = "dsp"
                 }
-                kind in 1..12 -> {
+                AmbientLoops.hasLoop(kind) -> {
                     if (activeEngine == "dsp") ScienceAudioEngine.fadeOutAndStop(crossfadeOutMs)
                     AmbientLoops.start(context, kind, vol, fadeInMs = fadeInMs, crossfadeOutMs = crossfadeOutMs)
                     activeEngine = "loop"
