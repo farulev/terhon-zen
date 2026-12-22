@@ -35,7 +35,7 @@ class TerhonZenV105Test {
     @Test
     fun scientificSounds_allPresentAndMapped() {
         assertEquals(50, OrganismSound.SOUNDS.size)
-        assertEquals(37, ScienceAudioEngine.Mode.entries.size)
+        assertEquals(38, ScienceAudioEngine.Mode.entries.size)
         assertEquals(35, OrganismSound.SOUNDS.count { !it.isProOnly })
         assertEquals(15, OrganismSound.SOUNDS.count { it.isProOnly })
         for (i in 0 until 35) assertFalse("Sound $i must remain Free", OrganismSound.SOUNDS[i].isProOnly)

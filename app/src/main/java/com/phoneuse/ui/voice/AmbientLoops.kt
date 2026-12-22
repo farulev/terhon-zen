@@ -18,7 +18,7 @@ object AmbientLoops {
     const val DEFAULT_FADE_OUT_MS = 700L
     const val CROSSFADE_IN_MS = 900L
     const val CROSSFADE_OUT_MS = 1050L
-    private const val TICK_MS = 25L
+    private const val TICK_MS = 16L
     private const val EXPEDITE_MS = 160L
     private const val MAX_FADING_VOICES = 2
 

@@ -5,12 +5,14 @@ import android.media.AudioFormat
 import android.media.AudioTrack
 import android.os.Handler
 import android.os.Looper
+import android.os.Process
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.exp
 import kotlin.math.sin
+import kotlin.math.tanh
 import kotlin.random.Random
 
 /**
@@ -22,6 +24,7 @@ object ScienceAudioEngine {
         val binaural: Boolean = false,
         val isBreathPacer: Boolean = false,
     ) {
+        ORGANISM(0),
         THETA_6HZ(13, binaural = true),
         ALPHA_10HZ(14, binaural = true),
         GAMMA_40HZ(15, binaural = true),
@@ -262,12 +265,15 @@ object ScienceAudioEngine {
     }
 
     private fun renderLoop(voice: Voice) {
+        runCatching { Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO) }
         val mode = voice.mode
         val minBuf = AudioTrack.getMinBufferSize(
             SAMPLE_RATE,
             AudioFormat.CHANNEL_OUT_STEREO,
             AudioFormat.ENCODING_PCM_16BIT,
         ).coerceAtLeast(FRAMES_PER_BUF * 4)
+        // Generous ~185 ms ring buffer prevents audio thread underruns and crackles on all devices.
+        val bufBytes = maxOf(minBuf * 3, FRAMES_PER_BUF * 4 * 4)
 
         val track = runCatching {
             AudioTrack.Builder()
@@ -284,7 +290,7 @@ object ScienceAudioEngine {
                         .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
                         .build()
                 )
-                .setBufferSizeInBytes(minBuf)
+                .setBufferSizeInBytes(bufBytes)
                 .setTransferMode(AudioTrack.MODE_STREAM)
                 .build()
         }.getOrNull() ?: return
@@ -333,6 +339,38 @@ object ScienceAudioEngine {
                     var right = 0.0
 
                     when (mode) {
+                        Mode.ORGANISM -> {
+                            // Native 3-lobe cello-tuned living organism (C2 / G2 / D3 + warm fifth & octave shimmer).
+                            val breath1 = 0.72 + 0.28 * sin(2.0 * PI * 0.11 * t)
+                            val breath2 = 0.74 + 0.26 * sin(2.0 * PI * 0.13 * t + 1.4)
+                            val breath3 = 0.72 + 0.28 * sin(2.0 * PI * 0.17 * t + 2.8)
+                            // Gentle organic sub-pulse (~33 bpm, completely click-free).
+                            val pulse = 0.88 + 0.12 * (0.5 - 0.5 * cos(2.0 * PI * 0.55 * t))
+                            // Lobe 1: C2 (65.41 Hz) + C3 (130.81 Hz) warm cello fundamental
+                            val lobeC = breath1 * (
+                                0.20 * sin(2.0 * PI * 65.41 * t) +
+                                0.11 * sin(2.0 * PI * 130.81 * t + 0.2) +
+                                0.04 * sin(2.0 * PI * 196.23 * t)
+                            )
+                            // Lobe 2: G2 (98.00 Hz) + G3 (196.00 Hz) resonant center
+                            val lobeG = breath2 * (
+                                0.18 * sin(2.0 * PI * 98.00 * t + 0.5) +
+                                0.10 * sin(2.0 * PI * 196.18 * t) +
+                                0.035 * sin(2.0 * PI * 294.00 * t)
+                            )
+                            // Lobe 3: D3 (146.83 Hz) + D4 (293.66 Hz) airy upper voice
+                            val lobeD = breath3 * (
+                                0.15 * sin(2.0 * PI * 146.83 * t + 1.1) +
+                                0.08 * sin(2.0 * PI * 293.84 * t) +
+                                0.03 * sin(2.0 * PI * 440.49 * t)
+                            )
+                            // Delicate high harmonic shimmer (A4 / G4) drifting slowly in stereo
+                            val shimmerEnv = 0.5 + 0.5 * sin(2.0 * PI * 0.045 * t)
+                            val shimmerL = 0.028 * shimmerEnv * sin(2.0 * PI * 392.00 * t)
+                            val shimmerR = 0.028 * (1.0 - 0.4 * shimmerEnv) * sin(2.0 * PI * 440.00 * t + 0.9)
+                            left = pulse * (lobeC * 0.85 + lobeG * 0.65 + lobeD * 0.35) + shimmerL
+                            right = pulse * (lobeC * 0.35 + lobeG * 0.65 + lobeD * 0.85) + shimmerR
+                        }
                         Mode.DELTA_2HZ -> {
                             val bed = 0.06 * sin(2.0 * PI * 68.05 * t) * (0.85 + 0.15 * sin(2.0 * PI * 0.06 * t))
                             left = 0.30 * sin(2.0 * PI * 136.1 * t) + bed
@@ -716,8 +754,10 @@ object ScienceAudioEngine {
                         }
                     }
 
-                    buf[i * 2] = ((left * masterGain).coerceIn(-0.92, 0.92) * 32767.0).toInt().toShort()
-                    buf[i * 2 + 1] = ((right * masterGain).coerceIn(-0.92, 0.92) * 32767.0).toInt().toShort()
+                    val outL = tanh(left * masterGain) * 0.92
+                    val outR = tanh(right * masterGain) * 0.92
+                    buf[i * 2] = (outL * 32767.0).toInt().toShort()
+                    buf[i * 2 + 1] = (outR * 32767.0).toInt().toShort()
                     sampleIndex++
                 }
                 if (!voice.running) break

@@ -4,17 +4,8 @@ import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
-import android.util.Log
-import android.webkit.WebChromeClient
-import android.webkit.ConsoleMessage
-import android.webkit.WebView
-import android.webkit.WebViewClient
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 
@@ -378,14 +369,11 @@ object OrganismSound {
         val dspMode = ScienceAudioEngine.Mode.fromScape(kind)
         val shouldPlay = allowed && focus
         var activeEngine by remember { mutableStateOf("none") }
-        var webWantPlaying by remember { mutableStateOf(false) }
-        var webMounted by remember { mutableStateOf(false) }
 
         LaunchedEffect(shouldPlay, kind) {
             if (!shouldPlay) {
                 AmbientLoops.fadeOutAndStop(AmbientLoops.DEFAULT_FADE_OUT_MS)
                 ScienceAudioEngine.fadeOutAndStop(ScienceAudioEngine.DEFAULT_FADE_OUT_MS)
-                webWantPlaying = false
                 activeEngine = "none"
                 return@LaunchedEffect
             }
@@ -395,100 +383,13 @@ object OrganismSound {
             when {
                 dspMode != null -> {
                     if (activeEngine == "loop") AmbientLoops.fadeOutAndStop(crossfadeOutMs)
-                    if (activeEngine == "web") webWantPlaying = false
                     ScienceAudioEngine.start(dspMode, vol, fadeInMs = fadeInMs, crossfadeOutMs = crossfadeOutMs)
                     activeEngine = "dsp"
                 }
                 kind in 1..12 -> {
                     if (activeEngine == "dsp") ScienceAudioEngine.fadeOutAndStop(crossfadeOutMs)
-                    if (activeEngine == "web") webWantPlaying = false
                     AmbientLoops.start(context, kind, vol, fadeInMs = fadeInMs, crossfadeOutMs = crossfadeOutMs)
                     activeEngine = "loop"
-                }
-                else -> {
-                    if (activeEngine == "dsp") ScienceAudioEngine.fadeOutAndStop(crossfadeOutMs)
-                    if (activeEngine == "loop") AmbientLoops.fadeOutAndStop(crossfadeOutMs)
-                    webWantPlaying = true
-                    webMounted = true
-                    activeEngine = "web"
-                }
-            }
-        }
-
-        // Keep WebView mounted for ~900 ms after terhonStop() so WebAudio's fadeOut finishes smoothly.
-        LaunchedEffect(webWantPlaying) {
-            if (webWantPlaying) {
-                webMounted = true
-            } else if (webMounted) {
-                kotlinx.coroutines.delay(900)
-                webMounted = false
-            }
-        }
-
-        if (!webMounted) return
-        val currentMode by rememberUpdatedState(if (working) "thinking" else "idle")
-        val latestWantPlaying by rememberUpdatedState(webWantPlaying)
-        val latestVol by rememberUpdatedState(vol)
-        var ready by remember { mutableStateOf(false) }
-        var generation by remember { mutableStateOf(0) }
-        if (generation > 3) return
-        val web = remember(generation) {
-            ready = false
-            WebView(context.applicationContext).apply {
-                settings.javaScriptEnabled = true
-                settings.mediaPlaybackRequiresUserGesture = false
-                settings.allowFileAccess = false
-                settings.allowContentAccess = false
-                settings.blockNetworkLoads = true
-                webChromeClient = object : WebChromeClient() {
-                    override fun onConsoleMessage(message: ConsoleMessage): Boolean {
-                        if (message.message().startsWith("TERHON_SONIC")) Log.i("TerhonSonic", message.message())
-                        return true
-                    }
-                }
-                webViewClient = object : WebViewClient() {
-                    override fun onPageFinished(view: WebView, url: String) {
-                        ready = true
-                        if (latestWantPlaying) {
-                            view.evaluateJavascript(
-                                "window.terhonSetVolume && window.terhonSetVolume(" + latestVol + ");" +
-                                    "window.terhonStart && window.terhonStart('" + currentMode + "', " + latestVol + ");",
-                                null,
-                            )
-                        }
-                    }
-                    override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
-                        ready = false
-                        (view.parent as? android.view.ViewGroup)?.removeView(view)
-                        view.destroy()
-                        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ generation++ }, 3000)
-                        return true
-                    }
-                }
-                val html = context.assets.open("terhon_sonic/sonic.html").bufferedReader().use { it.readText() }
-                loadDataWithBaseURL("https://appassets.androidplatform.net/", html, "text/html", "UTF-8", null)
-            }
-        }
-        key(generation) { AndroidView(factory = { web }, modifier = Modifier.size(1.dp)) }
-        LaunchedEffect(web, ready, webWantPlaying, currentMode, vol) {
-            if (ready) {
-                if (webWantPlaying) {
-                    web.evaluateJavascript(
-                        "window.terhonSetVolume && window.terhonSetVolume(" + vol + ");" +
-                            "window.terhonStart && window.terhonStart('" + currentMode + "', " + vol + ");",
-                        null,
-                    )
-                } else {
-                    web.evaluateJavascript("window.terhonStop && window.terhonStop();", null)
-                }
-            }
-        }
-        DisposableEffect(web) {
-            onDispose {
-                runCatching {
-                    web.evaluateJavascript("window.terhonStop && window.terhonStop();", null)
-                    (web.parent as? android.view.ViewGroup)?.removeView(web)
-                    web.destroy()
                 }
             }
         }

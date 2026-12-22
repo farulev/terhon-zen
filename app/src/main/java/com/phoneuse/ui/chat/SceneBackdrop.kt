@@ -53,7 +53,7 @@ object SceneImages {
 
     /** Exact 1-to-1 order matching OrganismSound.SOUNDS (indices 0..24). */
     val SOUND_PHOTOS = intArrayOf(
-        R.drawable.scene_organism,      // 0: Organism (JWST Pillars of Creation deep space)
+        R.drawable.scene_organism,      // 0: Organism (bioluminescent golden filaments in obsidian midnight water)
         R.drawable.scene_bowl,          // 1: Singing bowl (mirror alpine lake)
         R.drawable.scene_bell,          // 2: Temple bell (Himalayan monastery under Milky Way)
         R.drawable.scene_rain,          // 3: Rain (raindrops on glass)

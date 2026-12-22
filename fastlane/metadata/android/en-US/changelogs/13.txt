@@ -1,0 +1,2 @@
+• Completely removed the old WebView Organism engine and rebuilt Organism from scratch as a 100% native PCM cello-harmonic soundscape with a brand-new unique dark atmospheric photo.
+• Eliminated audio crackles/underruns across all 38 native DSP modes using THREAD_PRIORITY_AUDIO, larger AudioTrack ring buffers, and smooth tanh soft-limiting.
