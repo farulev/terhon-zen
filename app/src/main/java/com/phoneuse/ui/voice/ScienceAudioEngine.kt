@@ -3,6 +3,8 @@ package com.phoneuse.ui.voice
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
+import android.os.Handler
+import android.os.Looper
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import kotlin.math.PI
@@ -66,49 +68,128 @@ object ScienceAudioEngine {
     val breathLevel = mutableFloatStateOf(0f)
     val breathPhaseLabel = mutableStateOf("")
 
+    const val DEFAULT_FADE_IN_MS = 800L
+    const val DEFAULT_FADE_OUT_MS = 700L
+    const val CROSSFADE_IN_MS = 900L
+    const val CROSSFADE_OUT_MS = 1050L
+    private const val EXPEDITE_MS = 160L
+    private const val MAX_FADING_VOICES = 2
+
     private const val SAMPLE_RATE = 44100
     private const val FRAMES_PER_BUF = 2048
 
-    @Volatile private var running = false
+    private class Voice(
+        val mode: Mode,
+        val fadeInMs: Long,
+    ) {
+        @Volatile var running = true
+        @Volatile var fadingOut = false
+        @Volatile var fadeOutDurationMs = DEFAULT_FADE_OUT_MS
+        @Volatile var onFadeDone: (() -> Unit)? = null
+        @Volatile var thread: Thread? = null
+    }
+
+    private val lock = Any()
+    private val mainHandler = Handler(Looper.getMainLooper())
+    @Volatile private var activeVoice: Voice? = null
+    private val fadingVoices = mutableListOf<Voice>()
     @Volatile private var targetVolume = OrganismSound.DEFAULT_VOLUME
-    @Volatile private var fadingOut = false
-    private var worker: Thread? = null
     private var bellThread: Thread? = null
+
+    fun isPlaying(): Boolean = activeVoice != null
 
     fun setMasterVolume(vol: Float) {
         targetVolume = vol.coerceIn(0f, 1f)
     }
 
-    fun start(mode: Mode, masterVolume: Float = targetVolume) {
-        stop()
+    fun start(
+        mode: Mode,
+        masterVolume: Float = targetVolume,
+        fadeInMs: Long = DEFAULT_FADE_IN_MS,
+        crossfadeOutMs: Long = CROSSFADE_OUT_MS,
+    ) {
         targetVolume = masterVolume.coerceIn(0f, 1f)
-        fadingOut = false
-        running = true
-        worker = Thread({ renderLoop(mode) }, "ScienceAudioEngine-" + mode.name).apply {
-            priority = Thread.MAX_PRIORITY
-            isDaemon = true
-            start()
+        val newVoice: Voice
+        synchronized(lock) {
+            val current = activeVoice
+            if (current != null && current.mode == mode && current.running && !current.fadingOut) {
+                return
+            }
+            if (current != null) {
+                current.fadeOutDurationMs = crossfadeOutMs.coerceAtLeast(80L)
+                current.fadingOut = true
+                if (current !in fadingVoices) fadingVoices.add(current)
+                activeVoice = null
+            }
+            if (fadingVoices.size > MAX_FADING_VOICES) {
+                val excess = fadingVoices.size - MAX_FADING_VOICES
+                for (idx in 0 until excess) {
+                    fadingVoices[idx].fadeOutDurationMs = EXPEDITE_MS
+                    fadingVoices[idx].fadingOut = true
+                }
+            }
+            if (!mode.isBreathPacer) {
+                breathLevel.floatValue = 0f
+                breathPhaseLabel.value = ""
+            }
+            newVoice = Voice(mode = mode, fadeInMs = fadeInMs.coerceAtLeast(80L))
+            activeVoice = newVoice
+            newVoice.thread = Thread({ renderLoop(newVoice) }, "ScienceAudioEngine-" + mode.name).apply {
+                priority = Thread.MAX_PRIORITY
+                isDaemon = true
+                start()
+            }
         }
     }
 
-    fun fadeOutAndStop(onDone: (() -> Unit)? = null) {
-        if (!running) {
-            onDone?.invoke()
-            return
+    fun fadeOutAndStop(durationMs: Long = DEFAULT_FADE_OUT_MS, onDone: (() -> Unit)? = null) {
+        val dur = durationMs.coerceAtLeast(80L)
+        var attached = false
+        synchronized(lock) {
+            val current = activeVoice
+            activeVoice = null
+            if (current != null) {
+                current.fadeOutDurationMs = dur
+                if (onDone != null) {
+                    val prev = current.onFadeDone
+                    current.onFadeDone = if (prev == null) onDone else { { prev(); onDone() } }
+                }
+                current.fadingOut = true
+                if (current !in fadingVoices) fadingVoices.add(current)
+                attached = true
+            } else if (fadingVoices.isNotEmpty()) {
+                val last = fadingVoices.last()
+                if (last.fadeOutDurationMs > dur) last.fadeOutDurationMs = dur
+                if (onDone != null) {
+                    val prev = last.onFadeDone
+                    last.onFadeDone = if (prev == null) onDone else { { prev(); onDone() } }
+                }
+                attached = true
+            }
+            breathLevel.floatValue = 0f
+            breathPhaseLabel.value = ""
         }
-        fadingOut = true
-        Thread({
-            runCatching { Thread.sleep(1900) }
-            stop()
-            onDone?.invoke()
-        }, "ScienceAudioEngine-FadeOut").apply { isDaemon = true; start() }
+        if (!attached && onDone != null) {
+            mainHandler.post { onDone() }
+        }
     }
 
     fun stop() {
-        running = false
-        fadingOut = false
-        worker?.let { t -> runCatching { t.join(250) } }
-        worker = null
+        val toJoin: List<Thread>
+        synchronized(lock) {
+            val voices = mutableListOf<Voice>()
+            activeVoice?.let { voices.add(it) }
+            activeVoice = null
+            voices.addAll(fadingVoices)
+            fadingVoices.clear()
+            voices.forEach { v ->
+                v.onFadeDone = null
+                v.running = false
+                v.fadingOut = false
+            }
+            toJoin = voices.mapNotNull { it.thread }
+        }
+        toJoin.forEach { t -> runCatching { t.join(200) } }
         breathLevel.floatValue = 0f
         breathPhaseLabel.value = ""
     }
@@ -180,7 +261,8 @@ object ScienceAudioEngine {
         }, "VipassanaBell").apply { isDaemon = true; start() }
     }
 
-    private fun renderLoop(mode: Mode) {
+    private fun renderLoop(voice: Voice) {
+        val mode = voice.mode
         val minBuf = AudioTrack.getMinBufferSize(
             SAMPLE_RATE,
             AudioFormat.CHANNEL_OUT_STEREO,
@@ -216,23 +298,36 @@ object ScienceAudioEngine {
         var brownL = 0.0; var brownR = 0.0
 
         var smoothVol = targetVolume.toDouble()
-        var fadeOutEnv = 1.0
-        val fadeInSamples = SAMPLE_RATE * 1.5
-        val fadeOutStep = 1.0 / (SAMPLE_RATE * 1.8)
+        var fadeOutStarted = false
+        var fadeOutStartEnv = 1.0
+        var fadeOutProgress = 0.0
+        val fadeInSamples = (SAMPLE_RATE * (voice.fadeInMs / 1000.0)).coerceAtLeast(1.0)
 
         try {
             track.play()
-            while (running) {
+            while (voice.running) {
                 val desiredVol = targetVolume.toDouble()
-                val isFadingOut = fadingOut
+                val isFadingOut = voice.fadingOut
+                val fadeOutStep = 1.0 / (SAMPLE_RATE * (voice.fadeOutDurationMs / 1000.0)).coerceAtLeast(1.0)
+                var finishedFadeOut = false
                 for (i in 0 until FRAMES_PER_BUF) {
                     val t = sampleIndex.toDouble() / SAMPLE_RATE
-                    val fadeIn = (sampleIndex.toDouble() / fadeInSamples).coerceIn(0.0, 1.0)
+                    val inProgress = (sampleIndex.toDouble() / fadeInSamples).coerceIn(0.0, 1.0)
+                    val fadeIn = 0.5 - 0.5 * cos(PI * inProgress)
                     smoothVol += (desiredVol - smoothVol) * 0.0005
+                    val env: Double
                     if (isFadingOut) {
-                        fadeOutEnv = (fadeOutEnv - fadeOutStep).coerceAtLeast(0.0)
+                        if (!fadeOutStarted) {
+                            fadeOutStarted = true
+                            fadeOutStartEnv = fadeIn
+                        }
+                        fadeOutProgress = (fadeOutProgress + fadeOutStep).coerceAtMost(1.0)
+                        env = fadeOutStartEnv * (0.5 + 0.5 * cos(PI * fadeOutProgress))
+                        if (fadeOutProgress >= 1.0) finishedFadeOut = true
+                    } else {
+                        env = fadeIn
                     }
-                    val masterGain = fadeIn * fadeOutEnv * smoothVol
+                    val masterGain = env * smoothVol
 
                     var left = 0.0
                     var right = 0.0
@@ -338,7 +433,7 @@ object ScienceAudioEngine {
                                 c < 11.0 -> 1.0
                                 else -> 0.5 + 0.5 * cos(PI * (c - 11.0) / 8.0)
                             }
-                            if (i == 0) {
+                            if (i == 0 && activeVoice === voice) {
                                 breathLevel.floatValue = level.toFloat()
                                 val ru = com.phoneuse.i18n.Lang.tag == "ru"
                                 breathPhaseLabel.value = when {
@@ -360,7 +455,7 @@ object ScienceAudioEngine {
                                 c < 12.0 -> 0.5 + 0.5 * cos(PI * (c - 8.0) / 4.0)
                                 else -> 0.0
                             }
-                            if (i == 0) {
+                            if (i == 0 && activeVoice === voice) {
                                 breathLevel.floatValue = level.toFloat()
                                 val ru = com.phoneuse.i18n.Lang.tag == "ru"
                                 breathPhaseLabel.value = when {
@@ -438,7 +533,7 @@ object ScienceAudioEngine {
                         Mode.ANAPANA_BREATH -> {
                             val c = t % 10.0
                             val level = if (c < 5.0) 0.5 - 0.5 * cos(PI * c / 5.0) else 0.5 + 0.5 * cos(PI * (c - 5.0) / 5.0)
-                            if (i == 0) {
+                            if (i == 0 && activeVoice === voice) {
                                 breathLevel.floatValue = level.toFloat()
                                 val ru = com.phoneuse.i18n.Lang.tag == "ru"
                                 breathPhaseLabel.value = if (c < 5.0) (if (ru) "Вдох · Анапана" else "Inhale · Anapana") else (if (ru) "Выдох · Анапана" else "Exhale · Anapana")
@@ -625,14 +720,22 @@ object ScienceAudioEngine {
                     buf[i * 2 + 1] = ((right * masterGain).coerceIn(-0.92, 0.92) * 32767.0).toInt().toShort()
                     sampleIndex++
                 }
-                if (!running) break
+                if (!voice.running) break
                 track.write(buf, 0, buf.size)
-                if (isFadingOut && fadeOutEnv <= 0.0001) break
+                if (finishedFadeOut) break
             }
         } catch (_: Throwable) {
         } finally {
             runCatching { track.stop() }
             runCatching { track.release() }
+            val cb: (() -> Unit)?
+            synchronized(lock) {
+                fadingVoices.remove(voice)
+                if (activeVoice === voice) activeVoice = null
+                cb = voice.onFadeDone
+                voice.onFadeDone = null
+            }
+            if (cb != null) mainHandler.post { cb() }
         }
     }
 }

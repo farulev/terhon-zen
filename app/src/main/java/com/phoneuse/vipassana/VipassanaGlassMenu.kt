@@ -6,7 +6,9 @@ import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -24,7 +26,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -72,13 +76,25 @@ fun VipassanaGlassMenu(
     val accent = Color(0xFFF69915)
     val divider = ink.copy(alpha = 0.09f)
 
+    val handleDismissThresholdPx = with(LocalDensity.current) { 64.dp.toPx() }
+    val sheetScrollState = rememberScrollState()
+
     Box(
-        Modifier
-            .fillMaxSize()
-            .background(Color(0x7A000000))
-            .clickable(onClick = onDismiss),
+        Modifier.fillMaxSize(),
         contentAlignment = Alignment.BottomCenter,
     ) {
+        // Scrim behind the sheet: tapping outside the menu dismisses cleanly.
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(Color(0x7A000000))
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onDismiss,
+                ),
+        )
+
         Column(
             Modifier
                 .fillMaxWidth()
@@ -86,41 +102,72 @@ fun VipassanaGlassMenu(
                 .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
                 .glass(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
                 .background(bg)
-                .clickable(enabled = false) {}
-                .padding(horizontal = 24.dp, vertical = 16.dp)
-                .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = {},
+                )
+                .padding(horizontal = 24.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            // Minimal drag handle
-            Box(
+            // Fixed top handle + header bar: ONLY dragging down here dismisses the sheet,
+            // never scrolling up/down inside the scrollable content below.
+            Column(
                 Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .width(36.dp)
-                    .height(3.5.dp)
-                    .clip(RoundedCornerShape(2.dp))
-                    .background(inkSub.copy(alpha = 0.35f)),
-            )
+                    .fillMaxWidth()
+                    .pointerInput(Unit) {
+                        var totalDownDrag = 0f
+                        detectVerticalDragGestures(
+                            onDragStart = { totalDownDrag = 0f },
+                            onDragCancel = { totalDownDrag = 0f },
+                            onDragEnd = {
+                                if (totalDownDrag > handleDismissThresholdPx) onDismiss()
+                                totalDownDrag = 0f
+                            },
+                            onVerticalDrag = { _, dragAmount ->
+                                if (dragAmount > 0f) totalDownDrag += dragAmount
+                            },
+                        )
+                    },
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Box(
+                    Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .width(36.dp)
+                        .height(3.5.dp)
+                        .clip(RoundedCornerShape(2.dp))
+                        .background(inkSub.copy(alpha = 0.35f)),
+                )
 
-            // Clean header
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    "Terhon Zen",
-                    color = ink,
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(
-                    if (ru) "Готово" else "Done",
-                    color = accent,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
-                        .clickable(onClick = onDismiss)
-                        .padding(horizontal = 10.dp, vertical = 4.dp),
-                )
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "Terhon Zen",
+                        color = ink,
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        if (ru) "Готово" else "Done",
+                        color = accent,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable(onClick = onDismiss)
+                            .padding(horizontal = 10.dp, vertical = 4.dp),
+                    )
+                }
             }
+
+            Column(
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(sheetScrollState),
+                verticalArrangement = Arrangement.spacedBy(20.dp),
+            ) {
 
             // 1. Sounds (including No Sound right at the top)
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -453,6 +500,7 @@ fun VipassanaGlassMenu(
                     },
                 )
             }
+            }
         }
 
         // Offline License Code Dialog
@@ -470,7 +518,7 @@ fun VipassanaGlassMenu(
                         .fillMaxWidth(0.88f)
                         .clip(RoundedCornerShape(24.dp))
                         .background(if (darkTheme) Color(0xFF16151B) else Color(0xFFFDFBF7))
-                        .clickable(enabled = false) {}
+                        .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
                         .padding(22.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
@@ -540,7 +588,7 @@ fun VipassanaGlassMenu(
                         .clip(RoundedCornerShape(22.dp))
                         .background(if (darkTheme) Color(0xF5121215) else Color(0xFAFFFFFF))
                         .border(0.8.dp, accent.copy(alpha = 0.45f), RoundedCornerShape(22.dp))
-                        .clickable(enabled = false) {}
+                        .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
                         .padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {

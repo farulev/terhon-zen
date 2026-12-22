@@ -1,0 +1,3 @@
+• Fixed menu accidentally closing when scrolling to the bottom and scrolling back up.
+• Added smooth cosine fade-out on pause/stop, smooth fade-in on play/resume, and genuine overlapping crossfades when switching between any recorded or scientific/binaural soundscapes.
+• Improved rapid-tap concurrency safety and system Back dismissal for the glass menu.

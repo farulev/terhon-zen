@@ -54,8 +54,8 @@ object OrganismSound {
         silentModeState.value = silent
         if (silent) {
             setEnabled(c, false)
-            AmbientLoops.stop()
-            ScienceAudioEngine.stop()
+            AmbientLoops.fadeOutAndStop()
+            ScienceAudioEngine.fadeOutAndStop()
         }
     }
 
@@ -309,13 +309,13 @@ object OrganismSound {
         val kind = scape(c)
         when {
             ScienceAudioEngine.Mode.fromScape(kind) != null -> {
-                ScienceAudioEngine.fadeOutAndStop {
+                ScienceAudioEngine.fadeOutAndStop(durationMs = 1200L) {
                     setEnabled(c, false)
                     onDone?.invoke()
                 }
             }
             kind in 1..12 -> {
-                AmbientLoops.fadeOutAndStop {
+                AmbientLoops.fadeOutAndStop(durationMs = 1200L) {
                     setEnabled(c, false)
                     onDone?.invoke()
                 }
@@ -343,10 +343,6 @@ object OrganismSound {
         val vol = volume(context)
         val audio = remember { context.getSystemService(Context.AUDIO_SERVICE) as AudioManager }
         val allowed = on && !silent && !muted && foreground && !recording.value
-        if (!allowed) {
-            LaunchedEffect(Unit) { AmbientLoops.stop(); ScienceAudioEngine.stop() }
-            return
-        }
         var focus by remember { mutableStateOf(false) }
         val request = remember(audio) {
             AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
@@ -354,34 +350,83 @@ object OrganismSound {
                 .setOnAudioFocusChangeListener { change -> focus = change == AudioManager.AUDIOFOCUS_GAIN }
                 .build()
         }
-        LaunchedEffect(request, focus) {
-            while (!focus) {
-                if (audio.mode == AudioManager.MODE_NORMAL && audio.activeRecordingConfigurations.isEmpty()) {
-                    focus = audio.requestAudioFocus(request) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+        // Keep audio focus alive during fade-out drain (~900 ms) so pauses & stops never clip.
+        LaunchedEffect(allowed, request) {
+            if (allowed) {
+                while (!focus) {
+                    if (audio.mode == AudioManager.MODE_NORMAL && audio.activeRecordingConfigurations.isEmpty()) {
+                        focus = audio.requestAudioFocus(request) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+                    }
+                    if (!focus) kotlinx.coroutines.delay(1500)
                 }
-                if (!focus) kotlinx.coroutines.delay(1500)
+            } else {
+                kotlinx.coroutines.delay(900)
+                if (focus) {
+                    runCatching { audio.abandonAudioFocusRequest(request) }
+                    focus = false
+                }
             }
         }
-        DisposableEffect(request) { onDispose { audio.abandonAudioFocusRequest(request) } }
-        if (!focus) return
+        DisposableEffect(request) {
+            onDispose {
+                AmbientLoops.fadeOutAndStop(durationMs = 250L)
+                ScienceAudioEngine.fadeOutAndStop(durationMs = 250L)
+                runCatching { audio.abandonAudioFocusRequest(request) }
+            }
+        }
+
         val kind = scape(context)
         val dspMode = ScienceAudioEngine.Mode.fromScape(kind)
-        if (dspMode != null) {
-            DisposableEffect(dspMode) {
-                AmbientLoops.stop()
-                ScienceAudioEngine.start(dspMode, vol)
-                onDispose { ScienceAudioEngine.stop() }
+        val shouldPlay = allowed && focus
+        var activeEngine by remember { mutableStateOf("none") }
+        var webWantPlaying by remember { mutableStateOf(false) }
+        var webMounted by remember { mutableStateOf(false) }
+
+        LaunchedEffect(shouldPlay, kind) {
+            if (!shouldPlay) {
+                AmbientLoops.fadeOutAndStop(AmbientLoops.DEFAULT_FADE_OUT_MS)
+                ScienceAudioEngine.fadeOutAndStop(ScienceAudioEngine.DEFAULT_FADE_OUT_MS)
+                webWantPlaying = false
+                activeEngine = "none"
+                return@LaunchedEffect
             }
-            return
-        }
-        if (kind in 1..12) {
-            DisposableEffect(kind) {
-                ScienceAudioEngine.stop()
-                AmbientLoops.start(context, kind, vol)
-                onDispose { AmbientLoops.stop() }
+            val switching = activeEngine != "none"
+            val fadeInMs = if (switching) ScienceAudioEngine.CROSSFADE_IN_MS else ScienceAudioEngine.DEFAULT_FADE_IN_MS
+            val crossfadeOutMs = ScienceAudioEngine.CROSSFADE_OUT_MS
+            when {
+                dspMode != null -> {
+                    if (activeEngine == "loop") AmbientLoops.fadeOutAndStop(crossfadeOutMs)
+                    if (activeEngine == "web") webWantPlaying = false
+                    ScienceAudioEngine.start(dspMode, vol, fadeInMs = fadeInMs, crossfadeOutMs = crossfadeOutMs)
+                    activeEngine = "dsp"
+                }
+                kind in 1..12 -> {
+                    if (activeEngine == "dsp") ScienceAudioEngine.fadeOutAndStop(crossfadeOutMs)
+                    if (activeEngine == "web") webWantPlaying = false
+                    AmbientLoops.start(context, kind, vol, fadeInMs = fadeInMs, crossfadeOutMs = crossfadeOutMs)
+                    activeEngine = "loop"
+                }
+                else -> {
+                    if (activeEngine == "dsp") ScienceAudioEngine.fadeOutAndStop(crossfadeOutMs)
+                    if (activeEngine == "loop") AmbientLoops.fadeOutAndStop(crossfadeOutMs)
+                    webWantPlaying = true
+                    webMounted = true
+                    activeEngine = "web"
+                }
             }
-            return
         }
+
+        // Keep WebView mounted for ~900 ms after terhonStop() so WebAudio's fadeOut finishes smoothly.
+        LaunchedEffect(webWantPlaying) {
+            if (webWantPlaying) {
+                webMounted = true
+            } else if (webMounted) {
+                kotlinx.coroutines.delay(900)
+                webMounted = false
+            }
+        }
+
+        if (!webMounted) return
         val currentMode by rememberUpdatedState(if (working) "thinking" else "idle")
         var ready by remember { mutableStateOf(false) }
         var generation by remember { mutableStateOf(0) }
@@ -423,10 +468,14 @@ object OrganismSound {
             }
         }
         key(generation) { AndroidView(factory = { web }, modifier = Modifier.size(1.dp)) }
-        LaunchedEffect(web, ready, currentMode, vol) {
+        LaunchedEffect(web, ready, webWantPlaying, currentMode, vol) {
             if (ready) {
-                web.evaluateJavascript("window.terhonSetVolume && window.terhonSetVolume(" + vol + ");", null)
-                web.evaluateJavascript("window.terhonStart && window.terhonStart('" + currentMode + "');", null)
+                if (webWantPlaying) {
+                    web.evaluateJavascript("window.terhonSetVolume && window.terhonSetVolume(" + vol + ");", null)
+                    web.evaluateJavascript("window.terhonStart && window.terhonStart('" + currentMode + "');", null)
+                } else {
+                    web.evaluateJavascript("window.terhonStop && window.terhonStop();", null)
+                }
             }
         }
         DisposableEffect(web) {

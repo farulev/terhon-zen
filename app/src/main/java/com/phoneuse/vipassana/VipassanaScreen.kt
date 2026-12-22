@@ -17,6 +17,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -245,7 +246,7 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                 .navigationBarsPadding()
                 .imePadding()
                 .pointerInput(messages.isEmpty(), sceneOn, glassMenuOpen) {
-                    if (messages.isNotEmpty()) return@pointerInput
+                    if (messages.isNotEmpty() || glassMenuOpen) return@pointerInput
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
                         var dx = 0f
@@ -279,11 +280,9 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                                     glassMenuOpen = true
                                 }
                             }
-                            // Swipe down: closes menu or turns OFF scene backdrop
+                            // Swipe down: turns OFF scene backdrop (when menu is closed)
                             dy > vThresh && abs(dy) > abs(dx) * 1.4f -> {
-                                if (glassMenuOpen) {
-                                    glassMenuOpen = false
-                                } else if (OrganismSound.scene(context)) {
+                                if (OrganismSound.scene(context)) {
                                     OrganismSound.setScene(context, false)
                                 }
                             }
@@ -718,6 +717,8 @@ fun VipassanaAppRoot(darkTheme: Boolean) {
                     }
                 }
             }
+
+            BackHandler(enabled = glassMenuOpen) { glassMenuOpen = false }
 
             // Minimalist Glass Menu Sheet
             if (glassMenuOpen) {
