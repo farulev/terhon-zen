@@ -4,6 +4,7 @@ import android.app.ActivityManager
 import android.content.Context
 import android.util.Log
 import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.google.mediapipe.tasks.genai.llminference.LlmInferenceSession
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -340,7 +341,7 @@ object VipassanaOfflineAi {
                 instanceFollowRedirects = false
                 connectTimeout = 20_000
                 readTimeout = 30_000
-                setRequestProperty("User-Agent", "TerhonZen/1.0.9")
+                setRequestProperty("User-Agent", "TerhonZen/1.0.18")
                 if (rangeStart > 0L) {
                     setRequestProperty("Range", "bytes=" + rangeStart + "-")
                 }
@@ -387,24 +388,43 @@ object VipassanaOfflineAi {
     ): String = withContext(Dispatchers.Default) {
         val ru = isRussian(userMessage)
         val profile = detectProfile(context)
-        val kbHits = retrieveKnowledge(userMessage, ru, profile.tier.kbSnippets)
+        val kbHits = VipassanaKnowledgeBase.search(userMessage, profile.tier.kbSnippets)
+
+        // Isolate pure short greetings so a small on-device model never produces broken grammar or hallucinations.
+        if (kbHits.isEmpty() && VipassanaKnowledgeBase.isSimpleGreeting(userMessage)) {
+            return@withContext VipassanaKnowledgeBase.greetingReply(ru)
+        }
 
         val fileReady = modelFile(context).let { it.isFile && it.length() == EXPECTED_BYTES }
         if (!fileReady) {
-            return@withContext directKbReply(userMessage, ru, kbHits, unpacking = _state.value.unpacking)
+            return@withContext VipassanaKnowledgeBase.directKbReply(
+                query = userMessage,
+                ru = ru,
+                hits = kbHits,
+                unpacking = _state.value.unpacking,
+            )
         }
 
         inferMutex.withLock {
             try {
                 val engine = getOrCreateEngine(context.applicationContext, profile.tier.maxTokens)
                 val prompt = buildQwenPrompt(userMessage, history.takeLast(profile.tier.historyTurns * 2), kbHits, ru, companionMode)
-                val raw = engine.generateResponse(prompt).trim()
+                val sessionOpts = LlmInferenceSession.LlmInferenceSessionOptions.builder()
+                    .setTemperature(0.42f)
+                    .setTopP(0.85f)
+                    .setTopK(32)
+                    .build()
+                val raw = LlmInferenceSession.createFromOptions(engine, sessionOpts).use { session ->
+                    session.addQueryChunk(prompt)
+                    session.generateResponse().trim()
+                }
                 val cleaned = cleanResponse(raw)
-                if (cleaned.length >= 12) cleaned else directKbReply(userMessage, ru, kbHits, unpacking = false)
+                if (cleaned.length >= 12) cleaned
+                else VipassanaKnowledgeBase.directKbReply(userMessage, ru, kbHits, unpacking = false)
             } catch (e: Throwable) {
                 Log.w(TAG, "Local LLM inference fallback", e)
                 releaseEngine()
-                directKbReply(userMessage, ru, kbHits, unpacking = false)
+                VipassanaKnowledgeBase.directKbReply(userMessage, ru, kbHits, unpacking = false)
             }
         }
     }
@@ -426,32 +446,11 @@ object VipassanaOfflineAi {
     private fun buildQwenPrompt(
         userMessage: String,
         recent: List<ChatTurn>,
-        kbHits: List<KbEntry>,
+        kbHits: List<VipassanaKnowledgeBase.KbEntry>,
         ru: Boolean,
         companionMode: String,
     ): String {
-        val modeHint = when (companionMode) {
-            "organism" -> if (ru) "Фокус на телесных ощущениях, естественном дыхании и спокойном присутствии." else "Focus on somatic presence, natural breath, and calm awareness."
-            "swarm" -> if (ru) "Давай ясный взгляд: практика випассаны, нейронаука и бережный совет." else "Offer a clear perspective: Vipassana practice, neuroscience, and gentle advice."
-            else -> if (ru) "Ты спокойный, точный наставник по випассане и научной медитации." else "You are a calm, accurate Vipassana and science-backed meditation guide."
-        }
-        val sys = buildString {
-            if (ru) {
-                append("Ты — Terhon Zen, оффлайн-помощник по випассане и осознанной медитации. ")
-                append(modeHint)
-                append(" Помни точно: Анапана — это наблюдение естественного дыхания у ноздрей и верхней губы; сканирование тела — последовательное наблюдение ощущений с макушки до кончиков пальцев ног с уравновешенностью (Упеккха) и осознанием непостоянства (Аничча). Отвечай на русском языке, коротко (3-5 пунктов или 3-5 предложений), всегда завершай последнюю фразу, без лишнего форматирования.")
-            } else {
-                append("You are Terhon Zen, an offline Vipassana and mindfulness meditation companion. ")
-                append(modeHint)
-                append(" Keep facts accurate: Anapana is observing natural breath at the nostrils and upper lip (not the top of the head); Vipassana body scanning moves attention part by part from the crown of the head to the tips of the toes, observing sensations with equanimity (Upekkha) and impermanence (Anicca). Reply concisely in 3-5 short steps or sentences, and always finish your final sentence.")
-            }
-            if (kbHits.isNotEmpty()) {
-                append("\n\nReference:\n")
-                for (k in kbHits) {
-                    append("- ").append(if (ru) k.ru else k.en).append("\n")
-                }
-            }
-        }
+        val sys = VipassanaKnowledgeBase.buildSystemPrompt(ru, kbHits, companionMode)
         return buildString {
             append("<|im_start|>system\n").append(sys).append("<|im_end|>\n")
             for (turn in recent) {
@@ -492,63 +491,5 @@ object VipassanaOfflineAi {
         val cyr = text.count { it in 'Ѐ'..'ӿ' }
         if (cyr > 0) return true
         return com.phoneuse.i18n.Lang.tag == "ru" && text.none { it in 'a'..'z' || it in 'A'..'Z' }
-    }
-
-    data class KbEntry(val tags: List<String>, val ru: String, val en: String)
-
-    private val KB = listOf(
-        KbEntry(
-            listOf("анапана", "anapana", "дыхан", "breath", "нос", "nostril", "начат", "start", "новичок", "beginner"),
-            ru = "Анапана — первый шаг випассаны: сядьте с прямой, но расслабленной спиной, закройте глаза и наблюдайте за естественным дыханием у входа в ноздри и в области треугольника над верхней губой. Не управляйте дыханием и не углубляйте его — просто замечайте вдох и выдох такими, какие они есть. Когда ум уходит в мысли, спокойно и без раздражения верните внимание к дыханию.",
-            en = "Anapana is the first step of Vipassana: sit with a straight yet relaxed spine, close your eyes, and observe your natural breath at the entrance of the nostrils and the triangle above the upper lip. Do not force or control the breath — simply notice it as it is. Whenever the mind wanders, gently return attention to the breath without self-judgment.",
-        ),
-        KbEntry(
-            listOf("випассан", "vipassana", "скан", "scan", "тело", "body", "ощущен", "sensation", "техник", "technique", "инструкц", "guide"),
-            ru = "Практика сканирования тела в випассане: после 5-10 минут анапаны переведите внимание на макушку головы и медленно, участок за участком, наблюдайте телесные ощущения — тепло, прохладу, покалывание, давление, вибрацию, онемение или их отсутствие — двигаясь к кончикам пальцев ног, а затем обратно. Не ищите особых переживаний и не оценивайте ощущения: просто наблюдайте их возникновение и исчезновение (Аничча) с уравновешенностью (Упеккха).",
-            en = "Vipassana body scanning: after 5-10 minutes of Anapana, bring awareness to the top of your head and move systematically part by part down to your toes and back up. Observe whatever physical sensations appear — warmth, coolness, tingling, pressure, vibration, numbness, or neutrality — without craving pleasant ones or resisting unpleasant ones. Simply notice their impermanence (Anicca) with calm equanimity (Upekkha).",
-        ),
-        KbEntry(
-            listOf("аничча", "anicca", "упеккха", "upekkha", "уравновеш", "equanimity", "непостоян", "impermanence", "привязан", "craving", "отвращен", "aversion"),
-            ru = "Два столпа випассаны — Аничча (непостоянство) и Упеккха (уравновешенность). Любое ощущение, приятное или неприятное, возникает, длится мгновение и проходит. Когда вы наблюдаете это без реакции — не цепляясь за приятное и не борясь с дискомфортом — нервная система учится глубокому спокойствию и ясности.",
-            en = "Two pillars of Vipassana are Anicca (impermanence) and Upekkha (equanimity). Every sensation, pleasant or unpleasant, arises, lingers briefly, and passes away. Observing this without reacting — neither clinging to pleasure nor fighting discomfort — trains deep emotional balance and clarity.",
-        ),
-        KbEntry(
-            listOf("поза", "posture", "сидеть", "sit", "спина", "spine", "колен", "knee", "боль", "pain", "дискомфорт", "discomfort", "стул", "chair"),
-            ru = "Поза для медитации должна быть устойчивой и удобной: прямая спина, расслабленные плечи, слегка опущенный подбородок, руки на коленях. Можно сидеть на подушке со скрещёнными ногами или на обычном стуле со стопами на полу. При лёгком дискомфорте понаблюдайте его как нейтральное ощущение 1-2 минуты; если боль острая или немеют ноги — спокойно и осознанно измените положение.",
-            en = "Choose a steady, comfortable posture: straight spine without stiffness, relaxed shoulders, softly tucked chin, hands resting on your lap or knees. Sitting on a cushion or a straight-backed chair with feet flat on the floor works equally well. Observe mild discomfort calmly as a changing sensation; if you feel sharp pain, adjust your posture mindfully.",
-        ),
-        KbEntry(
-            listOf("мысл", "thought", "отвлек", "wander", "ум", "mind", "сонлив", "drowsy", "спать", "sleep", "беспокой", "restless", "тревог", "anxiety", "стресс", "stress"),
-            ru = "Блуждающие мысли — это не ошибка, а естественная работа мозга. Каждый момент, когда вы заметили отвлечение и мягко вернулись к дыханию, укрепляет внимание. При сонливости выпрямите спину и сделайте 2-3 чуть более глубоких вдоха. При тревоге попробуйте звук «Дыхание 4-7-8» или «Коричневый шум 1/f²» — удлинённый выдох быстро активирует парасимпатическую систему.",
-            en = "A wandering mind is not a mistake — noticing the drift and gently returning to the breath is the exact mental repetition that builds mindfulness. For drowsiness, straighten your posture and take two deeper breaths. For anxiety or restlessness, try the 4-7-8 Breathing pacer or Brown Noise 1/f² to down-regulate your nervous system.",
-        ),
-        KbEntry(
-            listOf("звук", "sound", "тета", "theta", "альфа", "alpha", "гамма", "gamma", "бинаурал", "binaural", "розов", "pink", "коричнев", "brown", "чаша", "bowl", "4-7-8", "квадрат", "box"),
-            ru = "Научные звуки в приложении: Тета 6 Гц (глубокая медитация, нужны наушники), Альфа 10 Гц (спокойный фокус, нужны наушники), Гамма 40 Гц (ясность внимания, нужны наушники), Розовый шум 1/f (мягкая маскировка шумов и концентрация), Коричневый шум 1/f² (глубокое заземление и снятие тревоги), Тибетская чаша (гармонический дрон 136.1 Гц) и дыхательные пейсеры 4-7-8 / 4-4-4-4, синхронизированные с пульсом Организма. Свайпайте влево/вправо по экрану для переключения.",
-            en = "Science-backed soundscapes included: Theta 6 Hz (deep meditation, use headphones), Alpha 10 Hz (calm alertness, use headphones), Gamma 40 Hz (cognitive clarity, use headphones), Pink Noise 1/f (focus and distraction masking), Brown Noise 1/f² (grounding and anxiety relief), Tibetan Bowl Drone (136.1 Hz harmonics), and 4-7-8 / Box Breathing pacers synced to the central Organism pulse. Swipe left or right on the screen to switch.",
-        ),
-        KbEntry(
-            listOf("сколько", "длительн", "время", "duration", "минут", "minute", "утром", "вечером", "routine", "таймер", "timer", "колокол", "bell"),
-            ru = "Для устойчивой привычки лучше сидеть каждый день по 10-20 минут утром и вечером, постепенно увеличивая до 30-60 минут (классический формат випассаны — час утром и час вечером). В стеклянном меню (свайп вверх) можно включить таймер на 10, 20, 30 или 60 минут с мягким тибетским колоколом в начале и конце сессии.",
-            en = "Consistency matters more than duration: start with 10-20 minutes once or twice daily, gradually building toward 30-60 minutes (traditional Vipassana recommends morning and evening sits). Swipe up to open the glass menu and set a 10, 20, 30, or 60-minute timer with a gentle singing bowl bell at start and finish.",
-        ),
-    )
-
-    private fun retrieveKnowledge(query: String, ru: Boolean, limit: Int): List<KbEntry> {
-        val q = query.lowercase()
-        val scored = KB.map { entry ->
-            val hits = entry.tags.count { tag -> q.contains(tag) }
-            entry to hits
-        }.filter { it.second > 0 }.sortedByDescending { it.second }.map { it.first }
-        return if (scored.isNotEmpty()) scored.take(limit) else listOf(KB[0], KB[1]).take(limit)
-    }
-
-    private fun directKbReply(query: String, ru: Boolean, hits: List<KbEntry>, unpacking: Boolean): String {
-        val body = hits.firstOrNull()?.let { if (ru) it.ru else it.en }
-            ?: if (ru) KB[0].ru else KB[0].en
-        return if (unpacking) {
-            if (ru) body + "\n\n(Локальная нейросеть дораспаковывается в фоне — скоро ответы станут полностью свободными.)"
-            else body + "\n\n(Local neural model is finishing first-time setup in the background.)"
-        } else body
     }
 }
