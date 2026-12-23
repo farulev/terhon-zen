@@ -34,12 +34,12 @@ class TerhonZenV105Test {
 
     @Test
     fun scientificSounds_allPresentAndMapped() {
-        assertEquals(73, OrganismSound.SOUNDS.size)
+        assertEquals(95, OrganismSound.SOUNDS.size)
         assertEquals(33, ScienceAudioEngine.Mode.entries.size)
-        assertEquals(59, OrganismSound.SOUNDS.count { !it.isProOnly })
+        assertEquals(81, OrganismSound.SOUNDS.count { !it.isProOnly })
         assertEquals(14, OrganismSound.SOUNDS.count { it.isProOnly })
         for (i in 0 until 35) assertFalse("Sound $i must remain Free", OrganismSound.SOUNDS[i].isProOnly)
-        for (i in 50 until 73) assertFalse("Sound $i must be Free", OrganismSound.SOUNDS[i].isProOnly)
+        for (i in 50 until 95) assertFalse("Sound $i must be Free", OrganismSound.SOUNDS[i].isProOnly)
         for (i in 36 until 50) assertTrue("Sound $i must be Pro-only", OrganismSound.SOUNDS[i].isProOnly)
     }
 
@@ -62,6 +62,6 @@ class TerhonZenV105Test {
     fun photos_strictOneToOneUniquePerSoundAndSilent() {
         assertEquals("Every sound must have its own dedicated photo", OrganismSound.SOUNDS.size, SceneImages.SOUND_PHOTOS.size)
         val allRes = SceneImages.SOUND_PHOTOS.toList() + SceneImages.SILENT_PHOTO
-        assertEquals("All 74 photos (73 sounds + Silent) must be 100% unique with ZERO repeats", 74, allRes.toSet().size)
+        assertEquals("All 96 photos (95 sounds + Silent) must be 100% unique with ZERO repeats", 96, allRes.toSet().size)
     }
 }

@@ -126,6 +126,28 @@ object SceneImages {
         R.drawable.scene_v15_walking_med,    // 70: Walking Meditation (Chankrama)
         R.drawable.scene_v15_gamma_40_pulse, // 71: Gamma 40 Hz Pulse (NASA MESSENGER Mercury)
         R.drawable.scene_v15_alpha_10_iso,   // 72: Alpha 10 Hz Isochronic (NASA Clementine Moon)
+        R.drawable.scene_v17_guqin,          // 73: Chinese Guqin (Real Pexels #38808554)
+        R.drawable.scene_v17_guzheng,        // 74: Chinese Guzheng (Real Pexels #29253120)
+        R.drawable.scene_v17_mokugyo,        // 75: Buddhist Mokugyo & Chant (Real Pexels #35045945)
+        R.drawable.scene_v17_shinrin_yoku,   // 76: Japanese Cedar Forest (Real Pexels #16714962)
+        R.drawable.scene_v17_om_chanting,    // 77: Sacred Om Chanting (Real Pexels #32925068)
+        R.drawable.scene_v17_heart_sutra,    // 78: Heart Sutra Tibetan (Real Pexels #6650411)
+        R.drawable.scene_v17_monastic_om,    // 79: Deep Monastic Om (Real Pexels #5910505)
+        R.drawable.scene_v17_koto,           // 80: Classic Japanese Koto
+        R.drawable.scene_v17_bamboo_flute,   // 81: Pure Solo Bamboo Flute
+        R.drawable.scene_v17_erhu,           // 82: Chinese Erhu & Nature
+        R.drawable.scene_v17_om_mani,        // 83: Om Mani Padme Hum
+        R.drawable.scene_v17_sakura_sakura,  // 84: Sakura, Sakura (Real Pexels #36855580)
+        R.drawable.scene_v17_zen_tea,        // 85: Zen Tea Strings
+        R.drawable.scene_v17_frogs_pond,     // 86: Evening Frog Pond (Real Pexels #28607791)
+        R.drawable.scene_v17_cicadas,        // 87: Midsummer Cicadas (Real Pexels #38599049)
+        R.drawable.scene_v17_tsukubai,       // 88: Tsukubai Stone Basin (Real Pexels #15534597)
+        R.drawable.scene_v17_bonsho,         // 89: Temple Bonsho Bell (Real Pexels #39374829)
+        R.drawable.scene_v17_suikinkutsu,    // 90: Japanese Suikinkutsu (Real Pexels #22941028)
+        R.drawable.scene_v17_sakura_bees,    // 91: Spring Blossom Honeybees (Real Pexels #6136527)
+        R.drawable.scene_v17_bamboo_grove,   // 92: Japanese Bamboo Grove (Real Pexels #31158816)
+        R.drawable.scene_v17_kyoto_bell,     // 93: Kyoto Meditation Bell (Real Pexels #16469213)
+        R.drawable.scene_v17_twilight_owls,  // 94: Mountain Twilight Owls (Real Pexels #31418358)
     )
 
     fun resFor(scapeIndex: Int, silent: Boolean): Int =

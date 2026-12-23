@@ -166,15 +166,37 @@ object OrganismSound {
         Scape("Vipassana", "Walking Meditation (Chankrama)", Category.VIPASSANA_BREATH, noteEn = "Mindful slow step cadence · Lift · Move · Place", noteRu = "Осознанный медленный шаг · Подъём · Перенос · Опора"),
         Scape("Science", "Gamma 40 Hz Pulse (No Headphones)", Category.BINAURAL, binaural = false, noteEn = "MIT GENUS-style 40 Hz auditory pulse · Works on speakers", noteRu = "Пульсация 40 Гц по методу MIT GENUS · Без наушников"),
         Scape("Science", "Alpha 10 Hz Isochronic (No Headphones)", Category.BINAURAL, binaural = false, noteEn = "10 Hz ASSR calm-focus pulse · Works on speakers", noteRu = "Изохронная альфа 10 Гц · Спокойный фокус без наушников"),
+        Scape("Meditation", "Chinese Guqin", Category.SCIENCE_MEDITATION, noteEn = "Real pentatonic Guqin zither · Clinically studied anxiety relief", noteRu = "Живой китайский гуцинь · Пентатоника для снятия тревоги"),
+        Scape("Meditation", "Chinese Guzheng", Category.SCIENCE_MEDITATION, noteEn = "Solo acoustic Guzheng · Five-Element pentatonic therapy", noteRu = "Акустический гучжэн · Пятиэлементная терапия"),
+        Scape("Meditation", "Buddhist Mokugyo & Chant", Category.SCIENCE_MEDITATION, noteEn = "Japanese wooden fish drum & temple chanting · Quiets DMN", noteRu = "Буддийский мокугё и пение · Успокоение ума"),
+        Scape("Nature", "Japanese Cedar Forest", Category.NATURE, noteEn = "Real forest bathing (Shinrin-yoku) · Lowers cortisol & HR", noteRu = "Японский кедровый лес (Синрин-йоку) · Снижение стресса"),
+        Scape("Meditation", "Sacred Om Chanting", Category.SCIENCE_MEDITATION, noteEn = "Layered resonant Om mantra · fMRI-validated limbic calm", noteRu = "Резонансная мантра Ом · Глубокое успокоение"),
+        Scape("Meditation", "Heart Sutra (Tibetan)", Category.SCIENCE_MEDITATION, noteEn = "Authentic Tibetan monastery Prajna Paramita chanting", noteRu = "Сутра Сердца · Тибетский монастырь"),
+        Scape("Meditation", "Deep Monastic Om", Category.SCIENCE_MEDITATION, noteEn = "Deep monastic overtone Om drone · Synchronizes HRV", noteRu = "Глубокий монастырский Ом · Гармонизация ритма сердца"),
+        Scape("Meditation", "Classic Japanese Koto", Category.SCIENCE_MEDITATION, noteEn = "Traditional solo acoustic Koto · Serene pentatonic calm", noteRu = "Классическое японское кото · Умиротворяющая пентатоника"),
+        Scape("Meditation", "Pure Solo Bamboo Flute", Category.SCIENCE_MEDITATION, noteEn = "Soft acoustic bamboo flute · Slow meditative breath", noteRu = "Сольная бамбуковая флейта · Спокойное дыхание"),
+        Scape("Meditation", "Chinese Erhu & Nature", Category.SCIENCE_MEDITATION, noteEn = "Lyrical solo Erhu over soft forest rain · Deep emotional calm", noteRu = "Китайский эрху и природа · Глубокое спокойствие"),
+        Scape("Meditation", "Om Mani Padme Hum", Category.SCIENCE_MEDITATION, noteEn = "Authentic Tibetan compassion mantra · Quiet focus", noteRu = "Ом Мани Падме Хум · Тибетская мантра сострадания"),
+        Scape("Meditation", "Sakura, Sakura", Category.SCIENCE_MEDITATION, noteEn = "Traditional Japanese cherry blossom Koto melody", noteRu = "Сакура, Сакура · Традиционная мелодия на кото"),
+        Scape("Meditation", "Zen Tea Strings", Category.SCIENCE_MEDITATION, noteEn = "Delicate Asian strings for tea ceremony & mindful stillness", noteRu = "Чайная церемония · Нежные азиатские струны"),
+        Scape("Nature", "Evening Frog Pond", Category.NATURE, noteEn = "Warm natural pond frog chorus at twilight", noteRu = "Пруд с лягушками · Тёплый вечерний хор"),
+        Scape("Nature", "Midsummer Cicadas", Category.NATURE, noteEn = "Bright rhythmic East Asian summer cicada chorus", noteRu = "Летние цикады · Живой ритмичный хор"),
+        Scape("Nature", "Tsukubai Stone Basin", Category.NATURE, noteEn = "Real Kyoto temple stone basin · Gentle rhythmic water flow", noteRu = "Каменный источник Цукубаи · Киото"),
+        Scape("Meditation", "Temple Bonsho Bell", Category.SCIENCE_MEDITATION, noteEn = "Zenkō-ji bronze temple bell · Deep monumental resonance", noteRu = "Храмовый колокол Бонсё · Глубокий бронзовый резонанс"),
+        Scape("Nature", "Japanese Suikinkutsu", Category.NATURE, noteEn = "Subterranean ceramic water harp · Crystalline Japanese drops", noteRu = "Суйкинкуцу · Подземная водная арфа Японии"),
+        Scape("Nature", "Spring Blossom Honeybees", Category.NATURE, noteEn = "Warm gentle hum of honeybees among blooming cherry blossoms", noteRu = "Пчёлы в цветущей сакуре · Тёплое весеннее жужжание"),
+        Scape("Nature", "Japanese Bamboo Grove", Category.NATURE, noteEn = "Swaying bamboo stalks & quiet twilight rustle in Shiga", noteRu = "Японская бамбуковая роща · Мягкий шелест в сумерках"),
+        Scape("Meditation", "Kyoto Meditation Bell", Category.SCIENCE_MEDITATION, noteEn = "Resonant Zen meditation bell · Serene temple decay", noteRu = "Медитативный колокол Киото · Мягкое затухание"),
+        Scape("Nature", "Mountain Twilight Owls", Category.NATURE, noteEn = "Nocturnal forest owls calling softly in quiet twilight air", noteRu = "Ночные совы · Тихие голоса сумеречного леса"),
     )
     val SCAPES = SOUNDS.map { it.name }
     const val DSP_FIRST = 13
 
     val STRIP = listOf(
-        30, 58, 59, 60, 19, 20, 61,
-        21, 13, 31, 32, 14, 15, 35, 36, 37, 38, 39, 40,
-        54, 29, 18, 24, 33, 34, 22, 23, 16, 17, 1, 2, 4, 12, 41, 42, 43, 44,
-        50, 51, 52, 53, 55, 56, 57, 3, 8, 10, 11, 9, 7, 6, 5, 25, 26, 27, 28, 45, 46, 47, 48, 49, 0,
+        30, 58, 59, 60, 19, 20, 61, 66, 67, 68, 69, 70,
+        21, 13, 31, 32, 14, 15, 35, 36, 37, 38, 39, 40, 71, 72,
+        73, 80, 74, 81, 82, 75, 77, 83, 78, 79, 84, 85, 89, 93, 54, 62, 63, 29, 18, 24, 33, 34, 22, 23, 16, 17, 1, 2, 4, 12, 41, 42, 43, 44,
+        76, 86, 87, 88, 90, 91, 92, 94, 64, 65, 50, 51, 52, 53, 55, 56, 57, 3, 8, 10, 11, 9, 7, 6, 5, 25, 26, 27, 28, 45, 46, 47, 48, 49, 0,
     )
 
     fun indicesForCategory(cat: Category): List<Int> =
@@ -269,7 +291,29 @@ object OrganismSound {
         "Shamatha Gong" -> "Шаматха · Гонг"
         "Walking Meditation (Chankrama)" -> "Медитация при ходьбе"
         "Gamma 40 Hz Pulse (No Headphones)" -> "Гамма 40 Гц · Без наушников"
-        "Alpha 10 Hz Isochronic (No Headphones)" -> "Альфа 10 Гц · Без наушников" 
+        "Alpha 10 Hz Isochronic (No Headphones)" -> "Альфа 10 Гц · Без наушников"
+        "Chinese Guqin" -> "Китайский гуцинь"
+        "Chinese Guzheng" -> "Китайский гучжэн"
+        "Buddhist Mokugyo & Chant" -> "Мокугё и храмовое пение"
+        "Japanese Cedar Forest" -> "Кедровый лес · Синрин-йоку"
+        "Sacred Om Chanting" -> "Священная мантра Ом"
+        "Heart Sutra (Tibetan)" -> "Сутра Сердца · Тибет"
+        "Deep Monastic Om" -> "Глубокий монастырский Ом"
+        "Classic Japanese Koto" -> "Классическое японское кото"
+        "Pure Solo Bamboo Flute" -> "Сольная бамбуковая флейта"
+        "Chinese Erhu & Nature" -> "Китайский эрху и природа"
+        "Om Mani Padme Hum" -> "Ом Мани Падме Хум"
+        "Sakura, Sakura" -> "Сакура, Сакура"
+        "Zen Tea Strings" -> "Чайная церемония · Струны"
+        "Evening Frog Pond" -> "Пруд с лягушками"
+        "Midsummer Cicadas" -> "Летние цикады"
+        "Tsukubai Stone Basin" -> "Каменный источник Цукубаи"
+        "Temple Bonsho Bell" -> "Храмовый колокол Бонсё"
+        "Japanese Suikinkutsu" -> "Водная арфа Суйкинкуцу"
+        "Spring Blossom Honeybees" -> "Пчёлы в цветущей сакуре"
+        "Japanese Bamboo Grove" -> "Японская бамбуковая роща"
+        "Kyoto Meditation Bell" -> "Медитативный колокол Киото"
+        "Mountain Twilight Owls" -> "Ночные совы в сумерках"
         else -> s
     }
 
