@@ -7,18 +7,23 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import com.phoneuse.R
+import java.util.concurrent.Executors
 import kotlin.math.PI
 import kotlin.math.cos
+import kotlin.math.sin
 
-/** Real recorded soundscapes (CC0 / public domain, see LICENSES/sounds.md), looped gaplessly by chaining two
- *  MediaPlayers with setNextMediaPlayer. Supports silky cosine-eased fade-in, fade-out, and genuine
- *  overlapping crossfades between tracks. Index 1..12 of OrganismSound.SOUNDS; 0 is the branded WebView sound. */
+/** Real recorded soundscapes (CC0 / public domain, see LICENSES/sounds.md), looped seamlessly with a
+ *  dual-player A/B equal-power crossfade (cos / sin, cos^2 + sin^2 = 1) so there is never an Android
+ *  MediaPlayer loop-boundary click, dip, or abrupt restart. Supports silky cosine-eased fade-in,
+ *  fade-out, dynamic volume updates, pause/resume, and overlapping crossfades between tracks. */
 object AmbientLoops {
     const val DEFAULT_FADE_IN_MS = 800L
     const val DEFAULT_FADE_OUT_MS = 700L
     const val CROSSFADE_IN_MS = 900L
     const val CROSSFADE_OUT_MS = 1050L
-    private const val TICK_MS = 16L
+    const val LOOP_CROSSFADE_MAX_MS = 3500L
+    private const val LOOP_MIN_DURATION_FOR_XFADE_MS = 400L
+    private const val TICK_MS = 25L
     private const val EXPEDITE_MS = 90L
     private const val MAX_FADING_VOICES = 2
 
@@ -67,6 +72,19 @@ object AmbientLoops {
 
     fun hasLoop(kind: Int): Boolean = RAW_MAP.containsKey(kind)
 
+    /** Safe equal-power loop crossfade window: min(3500 ms, duration / 4), or 0 for very short/invalid durations. */
+    fun computeLoopCrossfadeMs(durationMs: Long): Long {
+        if (durationMs <= LOOP_MIN_DURATION_FOR_XFADE_MS) return 0L
+        return minOf(LOOP_CROSSFADE_MAX_MS, durationMs / 4L)
+    }
+
+    /** Equal-power crossfade gains (outGain, inGain) where outGain^2 + inGain^2 == 1.0 across [0, 1]. */
+    fun equalPowerGains(progress: Float): Pair<Float, Float> {
+        val p = progress.coerceIn(0f, 1f).toDouble()
+        val angle = p * (PI / 2.0)
+        return cos(angle).toFloat() to sin(angle).toFloat()
+    }
+
     fun playBellCue(c: Context, rawResId: Int = R.raw.ambient_bell, gainScale: Float = 0.72f) {
         val ctx = c.applicationContext
         val vol = (targetVolume * gainScale).coerceIn(0f, 1f)
@@ -89,45 +107,94 @@ object AmbientLoops {
     private enum class VoiceState { FADING_IN, PLAYING, FADING_OUT, DRAINING_ZERO, STOPPED }
 
     private class LoopVoice(
+        val ctx: Context,
         val kind: Int,
         var current: MediaPlayer?,
-        var next: MediaPlayer? = null,
+        var currentDurationMs: Long,
     ) {
-        var gain = 0f
-        var state = VoiceState.FADING_IN
-        var fadeStartMs = SystemClock.uptimeMillis()
-        var fadeFromGain = 0f
-        var fadeDurationMs = DEFAULT_FADE_IN_MS
+        var next: MediaPlayer? = null
+        var nextDurationMs: Long = 0L
+        var nextPreparing: Boolean = false
+
+        var loopXfadeActive: Boolean = false
+        var loopXfadeStartMs: Long = 0L
+        var loopXfadeDurationMs: Long = 0L
+
+        var paused: Boolean = false
+        var pausedAtMs: Long = 0L
+
+        var gain: Float = 0f
+        var state: VoiceState = VoiceState.FADING_IN
+        var fadeStartMs: Long = SystemClock.uptimeMillis()
+        var fadeFromGain: Float = 0f
+        var fadeDurationMs: Long = DEFAULT_FADE_IN_MS
         var onFadeOutDone: (() -> Unit)? = null
 
-        fun applyGain(v: Float) {
+        fun currentLoopProgress(now: Long): Float {
+            if (!loopXfadeActive) return 0f
+            val elapsed = (now - loopXfadeStartMs).coerceAtLeast(0L)
+            return (elapsed.toFloat() / loopXfadeDurationMs.coerceAtLeast(1L)).coerceIn(0f, 1f)
+        }
+
+        fun applyVolumes(now: Long = SystemClock.uptimeMillis()) {
+            val g = gain.coerceIn(0f, 1f)
+            if (loopXfadeActive) {
+                val (outG, inG) = equalPowerGains(currentLoopProgress(now))
+                val curVol = (g * outG).coerceIn(0f, 1f)
+                val nxtVol = (g * inG).coerceIn(0f, 1f)
+                runCatching { current?.setVolume(curVol, curVol) }
+                runCatching { next?.setVolume(nxtVol, nxtVol) }
+            } else {
+                runCatching { current?.setVolume(g, g) }
+                runCatching { next?.setVolume(0f, 0f) }
+            }
+        }
+
+        fun setVoiceGain(v: Float, now: Long = SystemClock.uptimeMillis()) {
             gain = v.coerceIn(0f, 1f)
-            runCatching { current?.setVolume(gain, gain) }
-            runCatching { next?.setVolume(gain, gain) }
+            applyVolumes(now)
         }
 
         fun releaseAll() {
             state = VoiceState.STOPPED
-            current?.let { runCatching { it.setOnCompletionListener(null); it.stop() }; runCatching { it.release() } }
-            next?.let { runCatching { it.release() } }
+            loopXfadeActive = false
+            nextPreparing = false
+            paused = false
+            safeRelease(current)
+            safeRelease(next)
             current = null
             next = null
+            currentDurationMs = 0L
+            nextDurationMs = 0L
         }
     }
 
-    private val main = Handler(Looper.getMainLooper())
+    private val main: Handler by lazy { Handler(Looper.getMainLooper()) }
+    private val prepExecutor = Executors.newSingleThreadExecutor { r ->
+        Thread(r, "AmbientLoopPrep").apply { isDaemon = true }
+    }
     private var activeVoice: LoopVoice? = null
     private val fadingVoices = mutableListOf<LoopVoice>()
     private var tickScheduled = false
     @Volatile private var targetVolume = OrganismSound.DEFAULT_VOLUME
 
-    private val attrs = AudioAttributes.Builder()
-        .setUsage(AudioAttributes.USAGE_MEDIA)
-        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-        .build()
+    private val attrs: AudioAttributes by lazy {
+        AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_MEDIA)
+            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+            .build()
+    }
 
     private fun runOnMain(block: () -> Unit) {
         if (Looper.myLooper() == Looper.getMainLooper()) block() else main.post(block)
+    }
+
+    private fun safeRelease(mp: MediaPlayer?) {
+        if (mp == null) return
+        runCatching { mp.setOnCompletionListener(null) }
+        runCatching { mp.setVolume(0f, 0f) }
+        runCatching { if (mp.isPlaying) mp.stop() }
+        runCatching { mp.release() }
     }
 
     private fun cosineEase(t: Float): Float {
@@ -135,7 +202,10 @@ object AmbientLoops {
         return (0.5 - 0.5 * cos(PI * clamped)).toFloat()
     }
 
-    fun isPlaying(): Boolean = activeVoice != null
+    fun isPlaying(): Boolean {
+        val v = activeVoice ?: return false
+        return !v.paused && v.state != VoiceState.STOPPED
+    }
 
     fun setMasterVolume(vol: Float) {
         val v = vol.coerceIn(0f, 1f)
@@ -143,10 +213,12 @@ object AmbientLoops {
         runOnMain {
             val active = activeVoice
             if (active != null && active.state == VoiceState.PLAYING) {
-                active.applyGain(v)
+                active.setVoiceGain(v)
             }
         }
     }
+
+    fun setVolume(vol: Float) = setMasterVolume(vol)
 
     private fun createPlayer(c: Context, k: Int, initialGain: Float): MediaPlayer? = runCatching {
         val rawId = RAW_MAP[k] ?: return null
@@ -154,24 +226,140 @@ object AmbientLoops {
         MediaPlayer().apply {
             setAudioAttributes(attrs)
             afd.use { setDataSource(it.fileDescriptor, it.startOffset, it.length) }
+            isLooping = false
             prepare()
             setVolume(initialGain, initialGain)
         }
     }.getOrNull()
 
-    private fun chain(c: Context, voice: LoopVoice, from: MediaPlayer) {
-        if (voice.state == VoiceState.STOPPED) return
-        val n = createPlayer(c, voice.kind, voice.gain) ?: return
-        voice.next = n
-        runCatching { from.setNextMediaPlayer(n) }
-        from.setOnCompletionListener { done ->
-            if (voice.current === done && voice.state != VoiceState.STOPPED) {
-                voice.current = n
-                voice.next = null
-                runCatching { done.release() }
-                chain(c, voice, n)
-            } else {
-                runCatching { done.release() }
+    private fun attachCompletionGuard(voice: LoopVoice, mp: MediaPlayer) {
+        mp.setOnCompletionListener { done ->
+            runOnMain {
+                if (voice.state == VoiceState.STOPPED) {
+                    safeRelease(done)
+                    return@runOnMain
+                }
+                if (voice.current === done) {
+                    val nxt = voice.next
+                    if (nxt != null) {
+                        val wasCrossfading = voice.loopXfadeActive
+                        voice.loopXfadeActive = false
+                        voice.current = nxt
+                        voice.currentDurationMs = voice.nextDurationMs
+                        voice.next = null
+                        voice.nextDurationMs = 0L
+                        attachCompletionGuard(voice, nxt)
+                        if (!wasCrossfading && !voice.paused) {
+                            runCatching { nxt.start() }
+                        }
+                        voice.applyVolumes()
+                        safeRelease(done)
+                        schedulePrepareNext(voice)
+                    } else {
+                        safeRelease(done)
+                        voice.current = null
+                        voice.currentDurationMs = 0L
+                        voice.loopXfadeActive = false
+                        if (!voice.paused && voice.state != VoiceState.FADING_OUT && voice.state != VoiceState.DRAINING_ZERO) {
+                            schedulePrepareNext(voice)
+                        }
+                    }
+                } else {
+                    safeRelease(done)
+                }
+            }
+        }
+    }
+
+    /** Asynchronously prepares the next MediaPlayer B off the main thread so starting B at the
+     *  crossfade point has zero I/O latency and zero audio glitch. */
+    private fun schedulePrepareNext(voice: LoopVoice) {
+        if (voice.state == VoiceState.STOPPED || voice.state == VoiceState.DRAINING_ZERO) return
+        if (voice.next != null || voice.nextPreparing) return
+        voice.nextPreparing = true
+        val ctx = voice.ctx
+        val kind = voice.kind
+        prepExecutor.execute {
+            val prepared = createPlayer(ctx, kind, 0f)
+            val dur = prepared?.let { runCatching { it.duration.toLong() }.getOrDefault(0L) } ?: 0L
+            main.post {
+                voice.nextPreparing = false
+                if (prepared == null) return@post
+                if (voice.state == VoiceState.STOPPED || voice.state == VoiceState.DRAINING_ZERO) {
+                    safeRelease(prepared)
+                    return@post
+                }
+                if (voice.current == null) {
+                    // Recovery path if current completed before next was ready
+                    voice.current = prepared
+                    voice.currentDurationMs = dur
+                    attachCompletionGuard(voice, prepared)
+                    voice.applyVolumes()
+                    if (!voice.paused) runCatching { prepared.start() }
+                    schedulePrepareNext(voice)
+                } else if (voice.next == null) {
+                    voice.next = prepared
+                    voice.nextDurationMs = dur
+                } else {
+                    safeRelease(prepared)
+                }
+            }
+        }
+    }
+
+    private fun updateVoiceLoopCrossfade(voice: LoopVoice, now: Long) {
+        if (voice.paused || voice.state == VoiceState.STOPPED || voice.state == VoiceState.DRAINING_ZERO) return
+        val cur = voice.current ?: return
+
+        if (!voice.loopXfadeActive) {
+            var dur = voice.currentDurationMs
+            if (dur <= 0L) {
+                dur = runCatching { cur.duration.toLong() }.getOrDefault(0L)
+                voice.currentDurationMs = dur
+            }
+            val xfadeMs = computeLoopCrossfadeMs(dur)
+            if (dur <= 0L || xfadeMs <= 0L) return
+
+            if (voice.next == null && !voice.nextPreparing) {
+                schedulePrepareNext(voice)
+            }
+
+            val isPlaying = runCatching { cur.isPlaying }.getOrDefault(false)
+            if (!isPlaying) return
+            val pos = runCatching { cur.currentPosition.toLong() }.getOrDefault(-1L)
+            if (pos >= 0L && pos >= dur - xfadeMs) {
+                val nxt = voice.next
+                if (nxt != null) {
+                    val remaining = (dur - pos).coerceIn(250L, xfadeMs)
+                    runCatching { nxt.setVolume(0f, 0f) }
+                    val started = runCatching { nxt.start(); true }.getOrDefault(false)
+                    if (started) {
+                        voice.loopXfadeActive = true
+                        voice.loopXfadeStartMs = now
+                        voice.loopXfadeDurationMs = remaining
+                        voice.applyVolumes(now)
+                    }
+                } else if (!voice.nextPreparing) {
+                    schedulePrepareNext(voice)
+                }
+            }
+        } else {
+            val progress = voice.currentLoopProgress(now)
+            voice.applyVolumes(now)
+            if (progress >= 1f) {
+                val old = voice.current
+                val nxt = voice.next
+                voice.loopXfadeActive = false
+                if (nxt != null) {
+                    voice.current = nxt
+                    voice.currentDurationMs = voice.nextDurationMs
+                    voice.next = null
+                    voice.nextDurationMs = 0L
+                    attachCompletionGuard(voice, nxt)
+                    voice.applyVolumes(now)
+                    safeRelease(old)
+                    schedulePrepareNext(voice)
+                }
             }
         }
     }
@@ -211,17 +399,19 @@ object AmbientLoops {
             var needsMore = false
 
             val active = activeVoice
-            if (active != null && active.state == VoiceState.FADING_IN) {
-                val t = ((now - active.fadeStartMs).toFloat() / active.fadeDurationMs.coerceAtLeast(1L)).coerceIn(0f, 1f)
-                val eased = cosineEase(t)
-                val g = active.fadeFromGain + (targetVolume - active.fadeFromGain) * eased
-                active.applyGain(g)
-                if (t >= 1f) {
-                    active.state = VoiceState.PLAYING
-                    active.applyGain(targetVolume)
-                } else {
-                    needsMore = true
+            if (active != null && !active.paused && active.state != VoiceState.STOPPED) {
+                if (active.state == VoiceState.FADING_IN) {
+                    val t = ((now - active.fadeStartMs).toFloat() / active.fadeDurationMs.coerceAtLeast(1L)).coerceIn(0f, 1f)
+                    val eased = cosineEase(t)
+                    val g = active.fadeFromGain + (targetVolume - active.fadeFromGain) * eased
+                    active.setVoiceGain(g, now)
+                    if (t >= 1f) {
+                        active.state = VoiceState.PLAYING
+                        active.setVoiceGain(targetVolume, now)
+                    }
                 }
+                updateVoiceLoopCrossfade(active, now)
+                needsMore = true
             }
 
             if (fadingVoices.isNotEmpty()) {
@@ -240,12 +430,13 @@ object AmbientLoops {
                     val eased = cosineEase(t)
                     val g = v.fadeFromGain * (1f - eased)
                     if (t >= 1f || g <= 0.0005f) {
-                        // Hold exact 0 volume for 1 tick (~16 ms) before stop/release so AudioFlinger never pops.
-                        v.applyGain(0f)
+                        // Hold exact 0 volume for 1 tick (~25 ms) before stop/release so AudioFlinger never pops.
+                        v.setVoiceGain(0f, now)
                         v.state = VoiceState.DRAINING_ZERO
                         needsMore = true
                     } else {
-                        v.applyGain(g)
+                        v.setVoiceGain(g, now)
+                        updateVoiceLoopCrossfade(v, now)
                         needsMore = true
                     }
                 }
@@ -277,7 +468,8 @@ object AmbientLoops {
         runOnMain {
             val existing = activeVoice
             if (existing != null && existing.kind == k && existing.state != VoiceState.FADING_OUT && existing.state != VoiceState.STOPPED) {
-                if (existing.state == VoiceState.PLAYING) existing.applyGain(vol)
+                if (existing.paused) resume()
+                if (existing.state == VoiceState.PLAYING) existing.setVoiceGain(vol)
                 return@runOnMain
             }
             if (existing != null) {
@@ -287,16 +479,53 @@ object AmbientLoops {
             expediteOverflow()
 
             val p = createPlayer(ctx, k, 0f) ?: return@runOnMain
-            val voice = LoopVoice(kind = k, current = p).apply {
+            val dur = runCatching { p.duration.toLong() }.getOrDefault(0L)
+            val voice = LoopVoice(ctx = ctx, kind = k, current = p, currentDurationMs = dur).apply {
                 gain = 0f
                 state = VoiceState.FADING_IN
                 fadeFromGain = 0f
                 fadeStartMs = SystemClock.uptimeMillis()
-                fadeDurationMs = fadeInMs.coerceAtLeast(80L)
+                fadeDurationMs = fadeInMs.coerceAtLeast(300L)
             }
             activeVoice = voice
+            attachCompletionGuard(voice, p)
             runCatching { p.start() }
-            chain(ctx, voice, p)
+            schedulePrepareNext(voice)
+            scheduleTick()
+        }
+    }
+
+    fun pause() {
+        runOnMain {
+            val v = activeVoice ?: return@runOnMain
+            if (v.paused || v.state == VoiceState.STOPPED) return@runOnMain
+            v.paused = true
+            v.pausedAtMs = SystemClock.uptimeMillis()
+            runCatching { if (v.current?.isPlaying == true) v.current?.pause() }
+            if (v.loopXfadeActive) {
+                runCatching { if (v.next?.isPlaying == true) v.next?.pause() }
+            }
+        }
+    }
+
+    fun resume() {
+        runOnMain {
+            val v = activeVoice ?: return@runOnMain
+            if (!v.paused || v.state == VoiceState.STOPPED) return@runOnMain
+            val now = SystemClock.uptimeMillis()
+            val pausedDelta = (now - v.pausedAtMs).coerceAtLeast(0L)
+            if (v.loopXfadeActive) {
+                v.loopXfadeStartMs += pausedDelta
+            }
+            if (v.state == VoiceState.FADING_IN) {
+                v.fadeStartMs += pausedDelta
+            }
+            v.paused = false
+            v.applyVolumes(now)
+            runCatching { v.current?.start() }
+            if (v.loopXfadeActive) {
+                runCatching { v.next?.start() }
+            }
             scheduleTick()
         }
     }
