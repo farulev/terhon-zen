@@ -10,8 +10,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 
 object OrganismSound {
-    /** Comfortable 40% default playback gain on first launch — never blasts at 100%. */
-    const val DEFAULT_VOLUME = 0.40f
+    /** Clean unity playback gain with safe headroom (~-1.4 dB); loudness is controlled by Android hardware volume buttons. */
+    const val DEFAULT_VOLUME = 0.85f
 
     val recording = mutableStateOf(false)
     val working = mutableStateOf(false)
@@ -49,26 +49,15 @@ object OrganismSound {
         }
     }
 
-    /** Master in-app playback volume (0.0f..1.0f), defaults to comfortable 40%. */
-    private val volumeState = mutableFloatStateOf(DEFAULT_VOLUME)
-    private var volumeLoaded = false
+    /** Fixed clean headroom gain (0.85f); users control loudness with Android hardware volume buttons. */
+    private var volumeSynced = false
     fun volume(c: Context): Float {
-        if (!volumeLoaded) {
-            val v = c.getSharedPreferences("organism_sound", 0).getFloat("master_volume_v5", DEFAULT_VOLUME).coerceIn(0f, 1f)
-            volumeState.floatValue = v
-            AmbientLoops.setMasterVolume(v)
-            ScienceAudioEngine.setMasterVolume(v)
-            volumeLoaded = true
+        if (!volumeSynced) {
+            AmbientLoops.setMasterVolume(DEFAULT_VOLUME)
+            ScienceAudioEngine.setMasterVolume(DEFAULT_VOLUME)
+            volumeSynced = true
         }
-        return volumeState.floatValue
-    }
-    fun setVolume(c: Context, vol: Float) {
-        val v = vol.coerceIn(0f, 1f)
-        c.getSharedPreferences("organism_sound", 0).edit().putFloat("master_volume_v5", v).apply()
-        volumeLoaded = true
-        volumeState.floatValue = v
-        AmbientLoops.setMasterVolume(v)
-        ScienceAudioEngine.setMasterVolume(v)
+        return DEFAULT_VOLUME
     }
 
     enum class Category(val labelEn: String, val labelRu: String) {

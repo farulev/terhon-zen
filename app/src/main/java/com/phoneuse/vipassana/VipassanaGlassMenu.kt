@@ -15,8 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -36,7 +34,6 @@ import androidx.compose.ui.unit.sp
 import com.phoneuse.ui.chat.glass
 import com.phoneuse.ui.voice.OrganismSound
 import kotlinx.coroutines.launch
-import kotlin.math.roundToInt
 
 @Composable
 fun VipassanaGlassMenu(
@@ -55,7 +52,6 @@ fun VipassanaGlassMenu(
     val currentScape = OrganismSound.scape(context)
     val soundOn = OrganismSound.enabled(context)
     val silentOn = OrganismSound.silentMode(context)
-    val volume = OrganismSound.volume(context)
     val isPro = TerhonProManager.isPro.value
     val proInfo = TerhonProManager.activeInfo.value
 
@@ -262,40 +258,7 @@ fun VipassanaGlassMenu(
 
             HorizontalDivider(color = divider)
 
-            // 2. Slim Volume Slider (default 40%)
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        if (ru) "Громкость" else "Volume",
-                        color = inkSub,
-                        fontSize = 13.sp,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Text(
-                        if (silentOn) "0%" else ((volume * 100f).roundToInt().toString() + "%"),
-                        color = ink,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Medium,
-                    )
-                }
-                Slider(
-                    value = if (silentOn) 0f else volume,
-                    onValueChange = { v ->
-                        if (silentOn && v > 0.02f) OrganismSound.setSilentMode(context, false)
-                        OrganismSound.setVolume(context, v)
-                    },
-                    valueRange = 0f..1f,
-                    colors = SliderDefaults.colors(
-                        thumbColor = accent,
-                        activeTrackColor = accent,
-                        inactiveTrackColor = ink.copy(alpha = 0.16f),
-                    ),
-                )
-            }
-
-            HorizontalDivider(color = divider)
-
-            // 3. Compact Timer Row + subtle Bell toggle
+            // 2. Compact Timer Row + subtle Bell toggle
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(

@@ -27,9 +27,9 @@ class TerhonZenV105Test {
     }
 
     @Test
-    fun defaultVolume_isComfortableNotMax() {
-        assertTrue("Default volume must be <= 0.45f", OrganismSound.DEFAULT_VOLUME <= 0.45f)
-        assertTrue("Default volume must be >= 0.25f", OrganismSound.DEFAULT_VOLUME >= 0.25f)
+    fun defaultVolume_hasCleanHeadroomWithoutClipping() {
+        assertTrue("Default volume must leave headroom <= 0.90f", OrganismSound.DEFAULT_VOLUME <= 0.90f)
+        assertTrue("Default volume must not be artificially quiet >= 0.80f", OrganismSound.DEFAULT_VOLUME >= 0.80f)
     }
 
     @Test
