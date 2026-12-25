@@ -19,6 +19,10 @@ CMAKE_ARGS=(
   -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0
   -DLLAMA_BUILD_SERVER=ON
 )
+if [[ -n "${TERHON_LLAMA_ARCHS:-}" ]]; then
+  # Universal llama-server (Apple Silicon + Intel) for the single macOS build.
+  CMAKE_ARGS+=(-DCMAKE_OSX_ARCHITECTURES="$TERHON_LLAMA_ARCHS")
+fi
 # Flag names changed across llama.cpp releases.
 cmake "${CMAKE_ARGS[@]}" -DGGML_METAL=ON -DLLAMA_METAL=ON || cmake "${CMAKE_ARGS[@]}"
 cmake --build "$BUILD" --config Release -j "$(sysctl -n hw.ncpu 2>/dev/null || echo 4)" --target llama-server
