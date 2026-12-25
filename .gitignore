@@ -9,3 +9,14 @@ local.properties
 *.idsig
 app/src/main/assets/models/*.task
 app/src/main/assets/whisper/*.bin
+macos/.build/
+macos/.swiftpm/
+macos/.vendor/
+macos/dist/
+macos/Resources/Scenes/
+macos/Resources/Audio/
+macos/Resources/models/
+macos/Resources/runtime/
+macos/Resources/AppIcon.icns
+macos/Resources/AppIcon.iconset/
+macos/Resources/terhon-logo.png
