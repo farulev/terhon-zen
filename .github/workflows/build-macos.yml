@@ -1,0 +1,93 @@
+name: macOS
+
+on:
+  pull_request:
+    paths:
+      - "macos/**"
+      - ".github/workflows/build-macos.yml"
+      - "app/src/main/res/raw/**"
+      - "app/src/main/res/drawable-nodpi/**"
+  workflow_dispatch:
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install ffmpeg
+        run: brew install ffmpeg
+
+      - name: Prepare recorded audio and real scene photographs
+        run: macos/Scripts/prepare-assets.sh
+
+      - name: Unit tests
+        working-directory: macos
+        run: swift test --parallel
+
+      - name: Build universal Lite binary
+        working-directory: macos
+        run: |
+          set -euo pipefail
+          if swift build -c release --arch arm64 --arch x86_64 --product TerhonZen; then
+            echo "universal=1" >> "$GITHUB_ENV"
+          else
+            echo "Universal Swift build failed; falling back to native arch plus x86_64 slice if possible"
+            swift build -c release --product TerhonZen
+            echo "universal=0" >> "$GITHUB_ENV"
+          fi
+
+      - name: Package Lite app and DMG
+        env:
+          ARCHS: arm64 x86_64
+        run: |
+          set -euo pipefail
+          if [[ "${universal:-0}" == "1" ]]; then
+            ARCHS="arm64 x86_64" macos/Scripts/build-app.sh lite
+          else
+            macos/Scripts/build-app.sh lite
+          fi
+          macos/Scripts/package-dmg.sh lite
+          file "macos/dist/lite/Terhon Zen.app/Contents/MacOS/TerhonZen" || true
+          lipo -info "macos/dist/lite/Terhon Zen.app/Contents/MacOS/TerhonZen" || true
+
+      - name: Build Full offline AI bundle when GGUF is available
+        env:
+          GGUF_URL: ${{ vars.TERHON_GGUF_URL }}
+        run: |
+          set -euo pipefail
+          MODEL="macos/Resources/models/terhon-zen-offline.gguf"
+          mkdir -p macos/Resources/models
+          URL="${GGUF_URL:-https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf}"
+          if curl -fL --retry 3 --retry-delay 4 -o "$MODEL" "$URL"; then
+            macos/Scripts/build-llama.sh
+            macos/Scripts/build-app.sh full
+            macos/Scripts/package-dmg.sh full
+            echo "full=1" >> "$GITHUB_ENV"
+          else
+            echo "GGUF download failed; skipping Full DMG"
+            echo "full=0" >> "$GITHUB_ENV"
+          fi
+
+      - name: Upload Lite DMG
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: TerhonZen-macOS-Lite
+          path: macos/dist/TerhonZen-macOS-Lite.dmg
+          if-no-files-found: error
+
+      - name: Upload Full DMG
+        if: env.full == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: TerhonZen-macOS-Full
+          path: macos/dist/TerhonZen-macOS-Full.dmg
+          if-no-files-found: error
