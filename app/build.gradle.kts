@@ -113,7 +113,7 @@ androidComponents {
 }
 
 dependencies {
-    implementation("com.google.mediapipe:tasks-genai:0.10.27")
+    implementation("com.google.mediapipe:tasks-genai:0.10.35")
     // Offline knowledge: official Kiwix libraries (libzim + libkiwix, GPLv3) to read and search ZIM archives.
     implementation("org.kiwix:libkiwix:2.7.0")
     implementation(files("libs/whisper-android-1.0.0.aar"))
