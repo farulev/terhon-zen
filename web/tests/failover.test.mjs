@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createMemoryGuards, routeChat } from "../lib/chat-router.js";
+import { createMemoryGuards, createThinkFilter, pauseProvider, providerPaused, routeChat } from "../lib/chat-router.js";
 
 function provider(id, impl) {
   return {
@@ -81,6 +81,26 @@ test("all providers down yields fallback", async () => {
     messages: [{ role: "user", content: "hi" }],
   }));
   assert.equal(events.at(-1).type, "fallback");
+});
+
+test("think tags are removed even when split across chunks", () => {
+  const filter = createThinkFilter();
+  const text = filter.push("Hello <thi") + filter.push("nk>secret</thi") + filter.push("nk> world") + filter.flush();
+  assert.equal(text, "Hello  world");
+});
+
+test("a paused provider is skipped until its reset", async () => {
+  pauseProvider("freeai", Date.now() + 60_000);
+  assert.equal(providerPaused("freeai"), true);
+  const events = await collect(routeChat({
+    providers: [
+      provider("freeai", { stream: async function* () { yield "should not run"; } }),
+      provider("tensornet", { stream: async function* () { yield "Next answer"; } }),
+    ],
+    messages: [{ role: "user", content: "hi" }],
+  }));
+  assert.equal(textOf(events), "Next answer");
+  pauseProvider("freeai", 0);
 });
 
 test("one visitor cannot use up the shared daily chat cap", () => {
