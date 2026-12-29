@@ -67,7 +67,10 @@ export async function POST(req) {
     async start(controller) {
       try {
         for await (const ev of routeChat({ providers, messages, simulate })) {
-          controller.enqueue(encoder.encode(sse(ev)));
+          const clean = ev.type === "token"
+            ? { ...ev, text: String(ev.text || "").replaceAll("—", ", ").replaceAll("–", "-") }
+            : ev;
+          controller.enqueue(encoder.encode(sse(clean)));
         }
       } catch (_) {
         controller.enqueue(encoder.encode(sse({ type: "fallback" })));

@@ -83,6 +83,28 @@ function overlapStrip(already, incoming) {
 export function defaultProviders(env = process.env) {
   const list = [];
   list.push({
+    id: "vireonix",
+    independent: "vireonix",
+    async health() {
+      const res = await fetch("https://vireonix.ai/v1/models", { method: "GET" });
+      return res.ok || res.status === 404 || res.status === 405;
+    },
+    async stream({ messages, signal }) {
+      const res = await fetch("https://vireonix.ai/v1/chat/completions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ model: "auto", stream: true, messages }),
+        signal,
+      });
+      if (!res.ok || !res.body) {
+        const err = new Error("vireonix " + res.status);
+        err.status = res.status;
+        throw err;
+      }
+      return iterateSse(res);
+    },
+  });
+  list.push({
     id: "pollinations",
     independent: "pollinations",
     async health() {

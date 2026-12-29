@@ -337,8 +337,11 @@ export default function ZenApp({ catalogue, knowledge, homeSite }) {
         ) : null}
         <div className="spacer" />
         <button className="voice-btn" aria-label={t(lang, "voiceChat")} onClick={startDictation}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-            <path d="M4 12h2l2-5 3 10 3-8 2 3h4" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+            <path d="M5 8.5v7" />
+            <path d="M10 3.5v17" />
+            <path d="M15 6.5v11" />
+            <path d="M20 9.5v5" />
           </svg>
         </button>
       </div>
@@ -356,8 +359,10 @@ export default function ZenApp({ catalogue, knowledge, homeSite }) {
             ) : null}
             <div className={`logo-core ${playing ? "playing" : ""}`}>
               <div className="logo-glow" />
-              <svg viewBox="80 80 1480 1480" aria-hidden="true">
-                <path fill="#F69915" fillRule="evenodd" d={LOGO_PATH} />
+              <svg className="logo-mark" viewBox="70 20 1580 1520" aria-hidden="true">
+                <g transform="translate(2 -100)">
+                  <path fill="#F69915" fillRule="evenodd" d={LOGO_PATH} />
+                </g>
               </svg>
             </div>
           </button>
@@ -377,12 +382,13 @@ export default function ZenApp({ catalogue, knowledge, homeSite }) {
         </div>
       )}
 
-      {phones && !messages.length ? <div className="phones">{t(lang, "headphones")}</div> : null}
-      {toast && !messages.length ? (
+      {!messages.length && !menuOpen && toast ? (
         <div className="toast">
           <div className="hdr">{toast.hdr}</div>
           <div className="ttl">{toast.title}</div>
         </div>
+      ) : !messages.length && !menuOpen && phones ? (
+        <div className="phones">{t(lang, "headphones")}</div>
       ) : null}
 
       <div className="composer-wrap">

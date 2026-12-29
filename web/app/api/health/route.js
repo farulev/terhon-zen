@@ -22,6 +22,7 @@ export async function GET() {
       groq: Boolean(process.env.GROQ_API_KEY),
       gemini: Boolean(process.env.GEMINI_API_KEY),
       openrouter: Boolean(process.env.OPENROUTER_API_KEY),
+      vireonix: true,
     },
   });
 }
