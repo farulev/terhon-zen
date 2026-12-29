@@ -7,7 +7,7 @@ import { detectQuestionLang, normalizeLang, t } from "../../../lib/i18n.js";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const guards = createMemoryGuards({ perMinute: 20, dailyCap: 2000 });
+const guards = createMemoryGuards({ perMinute: 8, perIpDaily: 40, dailyCap: 800 });
 const index = buildIndex(knowledge.entries);
 const MAX_CHARS = 1200;
 const MAX_TURNS = 8;

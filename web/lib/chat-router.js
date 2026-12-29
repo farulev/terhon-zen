@@ -5,8 +5,9 @@ function now() {
   return Date.now();
 }
 
-export function createMemoryGuards({ perMinute = 20, dailyCap = 2000 } = {}) {
+export function createMemoryGuards({ perMinute = 8, perIpDaily = 40, dailyCap = 800 } = {}) {
   const hits = new Map();
+  const dailyHits = new Map();
   let day = new Date().toISOString().slice(0, 10);
   let daily = 0;
   return {
@@ -15,7 +16,10 @@ export function createMemoryGuards({ perMinute = 20, dailyCap = 2000 } = {}) {
       if (today !== day) {
         day = today;
         daily = 0;
+        dailyHits.clear();
       }
+      const ipDaily = dailyHits.get(ip) || 0;
+      if (ipDaily >= perIpDaily) return { ok: false, reason: "daily" };
       if (daily >= dailyCap) return { ok: false, reason: "daily" };
       const t = now();
       const windowStart = t - 60_000;
@@ -26,6 +30,7 @@ export function createMemoryGuards({ perMinute = 20, dailyCap = 2000 } = {}) {
       }
       list.push(t);
       hits.set(ip, list);
+      dailyHits.set(ip, ipDaily + 1);
       daily += 1;
       return { ok: true };
     },

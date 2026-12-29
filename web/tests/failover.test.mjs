@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { routeChat } from "../lib/chat-router.js";
+import { createMemoryGuards, routeChat } from "../lib/chat-router.js";
 
 function provider(id, impl) {
   return {
@@ -81,4 +81,12 @@ test("all providers down yields fallback", async () => {
     messages: [{ role: "user", content: "hi" }],
   }));
   assert.equal(events.at(-1).type, "fallback");
+});
+
+test("one visitor cannot use up the shared daily chat cap", () => {
+  const guards = createMemoryGuards({ perMinute: 100, perIpDaily: 2, dailyCap: 10 });
+  assert.equal(guards.check("a").ok, true);
+  assert.equal(guards.check("a").ok, true);
+  assert.equal(guards.check("a").ok, false);
+  assert.equal(guards.check("b").ok, true);
 });
