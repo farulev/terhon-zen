@@ -20,3 +20,8 @@ macos/Resources/runtime/
 macos/Resources/AppIcon.icns
 macos/Resources/AppIcon.iconset/
 macos/Resources/terhon-logo.png
+web/node_modules/
+web/.next/
+web/out/
+web/public/__cursor/assets/
+web/public/media/
