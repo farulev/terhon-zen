@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": {
     "prepare-assets": "python3 scripts/prepare_assets.py && python3 scripts/export_kb.py",
-    "dev": "npm run prepare-assets && next dev --port 43123",
-    "build": "npm run prepare-assets && next build",
+    "dev": "next dev --port 43123",
+    "build": "next build",
     "start": "next start --port 43123",
     "test": "node scripts/check-catalogue.mjs && node --test tests/*.test.mjs",
     "check": "node scripts/check-catalogue.mjs"
