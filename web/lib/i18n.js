@@ -29,6 +29,7 @@ const UI = {
     medical: "This is not medical care. If this is an emergency, contact local emergency services now.",
     offline: "You appear to be offline. The guide can still help.",
     send: "Send",
+    privacy: "Questions are sent to outside AI services, which may store them, so please don't share personal data.",
   },
   ru: {
     ask: "Спроси о медитации",
@@ -58,6 +59,7 @@ const UI = {
     medical: "Это не медицинская помощь. Если ситуация неотложная, сразу обратитесь в местную службу спасения.",
     offline: "Похоже, нет сети. Справочник всё равно может помочь.",
     send: "Отправить",
+    privacy: "Вопросы уходят во внешние сервисы ИИ, которые могут их сохранить, поэтому не пишите личные данные.",
   },
   zh: {
     ask: "问任何问题",
@@ -87,6 +89,7 @@ const UI = {
     medical: "这不是医疗护理。如果情况紧急，请立即联系当地紧急服务。",
     offline: "当前似乎离线。指南仍可提供帮助。",
     send: "发送",
+    privacy: "问题会发送到外部人工智能服务，对方可能会保存，请不要填写个人资料。",
   },
   ja: {
     ask: "何でも聞いてください",
@@ -145,6 +148,7 @@ const UI = {
     medical: "이것은 의료 서비스가 아닙니다. 응급 상황이면 지금 바로 지역 응급 서비스에 연락하세요.",
     offline: "오프라인인 것 같습니다. 안내서는 계속 도움을 줄 수 있습니다.",
     send: "보내기",
+    privacy: "질문은 외부 AI 서비스로 전송되며 저장될 수 있으니 개인 정보는 적지 마세요.",
   },
   es: {
     ask: "Pregunta lo que quieras",

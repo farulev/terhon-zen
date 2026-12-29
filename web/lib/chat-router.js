@@ -93,7 +93,11 @@ export function defaultProviders(env = process.env) {
       const res = await fetch("https://vireonix.ai/v1/chat/completions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ model: "auto", stream: true, messages }),
+        body: JSON.stringify({
+          model: "auto",
+          stream: true,
+          messages: messages.map((m) => ({ role: m.role, content: String(m.content || "") })),
+        }),
         signal,
       });
       if (!res.ok || !res.body) {
@@ -115,7 +119,11 @@ export function defaultProviders(env = process.env) {
       const res = await fetch("https://text.pollinations.ai/openai", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ model: "openai", stream: true, messages }),
+        body: JSON.stringify({
+          model: "openai",
+          stream: true,
+          messages: messages.map((m) => ({ role: m.role, content: String(m.content || "") })),
+        }),
         signal,
       });
       if (!res.ok || !res.body) {
@@ -146,7 +154,7 @@ export function defaultProviders(env = process.env) {
           body: JSON.stringify({
             model: env.GROQ_MODEL || "llama-3.1-8b-instant",
             stream: true,
-            messages,
+            messages: messages.map((m) => ({ role: m.role, content: String(m.content || "") })),
           }),
           signal,
         });
@@ -235,7 +243,11 @@ export function defaultProviders(env = process.env) {
             "Content-Type": "application/json",
             Authorization: `Bearer ${env.OPENROUTER_API_KEY}`,
           },
-          body: JSON.stringify({ model: env.OPENROUTER_MODEL || "openrouter/free", stream: true, messages }),
+          body: JSON.stringify({
+            model: env.OPENROUTER_MODEL || "openrouter/free",
+            stream: true,
+            messages: messages.map((m) => ({ role: m.role, content: String(m.content || "") })),
+          }),
           signal,
         });
         if (!res.ok || !res.body) {

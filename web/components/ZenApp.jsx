@@ -392,6 +392,7 @@ export default function ZenApp({ catalogue, knowledge, homeSite }) {
       ) : null}
 
       <div className="composer-wrap">
+        {!messages.length && !menuOpen ? <p className="privacy-line">{t(lang, "privacy")}</p> : null}
         <div className={`plus-menu ${plusOpen ? "open" : ""}`}>
           <button className="mini-btn" onClick={() => { setPlusOpen(false); setMenuOpen(true); }}>{t(lang, "menu")}</button>
           <button className="mini-btn" onClick={() => sendPrompt(t(lang, "vipassanaPrompt"))}>{t(lang, "vipassana")}</button>
