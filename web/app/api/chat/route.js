@@ -2,7 +2,7 @@ import knowledge from "../../../lib/knowledge-base.json";
 import { buildIndex, searchKb, systemPrompt } from "../../../lib/kb.js";
 import { classifySafety } from "../../../lib/safety.js";
 import { createMemoryGuards, defaultProviders, routeChat } from "../../../lib/chat-router.js";
-import { t } from "../../../lib/i18n.js";
+import { detectQuestionLang, normalizeLang, t } from "../../../lib/i18n.js";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -36,10 +36,11 @@ export async function POST(req) {
     return Response.json({ error: "bad_json" }, { status: 400 });
   }
 
-  const lang = typeof body.lang === "string" ? body.lang : "en";
+  const uiLang = normalizeLang(body.lang) || "en";
   const message = String(body.message || "").trim();
   if (!message) return Response.json({ error: "empty" }, { status: 400 });
   if (message.length > MAX_CHARS) return Response.json({ error: "too_long" }, { status: 413 });
+  const lang = detectQuestionLang(message, uiLang);
 
   const safety = classifySafety(message);
   if (safety) {

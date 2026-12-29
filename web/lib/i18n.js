@@ -1,257 +1,30 @@
-export const LANGS = ["en", "ru", "zh", "ja", "ko", "es", "fr", "de"];
+import ui from "./ui-i18n.json" with { type: "json" };
+import scenes from "./scene-i18n.json" with { type: "json" };
+import { LANGS } from "./site-config.js";
 
-const UI = {
-  en: {
-    ask: "Ask anything",
-    menu: "Menu",
-    done: "Done",
-    noSound: "No Sound",
-    vipassana: "Vipassana",
-    binaural: "Binaural",
-    meditation: "Meditation",
-    nature: "Nature",
-    timer: "Timer",
-    bell: "Bell",
-    darkTheme: "Dark Theme",
-    language: "Language",
-    history: "Keep chat history",
-    historyHint: "Off by default for a clear mind",
-    soundOn: "Sound on",
-    soundOff: "Sound off",
-    headphones: "Use headphones",
-    meditate: "Meditate",
-    thinking: "Reflecting...",
-    kbNote: "From the Terhon Zen guide, not a live model.",
-    vipassanaPrompt: "Guide me through a brief Vipassana session: Anapana and body scan.",
-    voiceChat: "Voice chat",
-    homeLink: "terhon.com",
-    crisis: "If you are in danger or thinking about suicide, please contact local emergency services now. This assistant cannot provide crisis care.",
-    medical: "This is not medical care. If this is an emergency, contact local emergency services now.",
-    offline: "You appear to be offline. The guide can still help.",
-    send: "Send",
-    privacy: "Questions are sent to outside AI services, which may store them, so please don't share personal data.",
-  },
-  ru: {
-    ask: "Спроси о медитации",
-    menu: "Меню",
-    done: "Готово",
-    noSound: "Без звука",
-    vipassana: "Випассана",
-    binaural: "Наука",
-    meditation: "Медитация",
-    nature: "Природа",
-    timer: "Таймер",
-    bell: "Колокол",
-    darkTheme: "Тёмная тема",
-    language: "Язык",
-    history: "Хранить историю чата",
-    historyHint: "По умолчанию выключено",
-    soundOn: "Звук включён",
-    soundOff: "Звук выключен",
-    headphones: "Наденьте наушники",
-    meditate: "Медитация",
-    thinking: "Размышляю...",
-    kbNote: "Ответ из справочника Terhon Zen, не от живой модели.",
-    vipassanaPrompt: "Проведи короткую сессию випассаны: анапана и сканирование тела.",
-    voiceChat: "Голосовой чат",
-    homeLink: "terhon.com",
-    crisis: "Если вам угрожает опасность или есть мысли о самоубийстве, сразу обратитесь в местную службу спасения. Этот помощник не оказывает кризисную помощь.",
-    medical: "Это не медицинская помощь. Если ситуация неотложная, сразу обратитесь в местную службу спасения.",
-    offline: "Похоже, нет сети. Справочник всё равно может помочь.",
-    send: "Отправить",
-    privacy: "Вопросы уходят во внешние сервисы ИИ, которые могут их сохранить, поэтому не пишите личные данные.",
-  },
-  zh: {
-    ask: "问任何问题",
-    menu: "菜单",
-    done: "完成",
-    noSound: "无声",
-    vipassana: "内观",
-    binaural: "双耳节拍",
-    meditation: "冥想",
-    nature: "自然",
-    timer: "定时",
-    bell: "铃声",
-    darkTheme: "深色主题",
-    language: "语言",
-    history: "保留聊天记录",
-    historyHint: "默认关闭",
-    soundOn: "声音已开",
-    soundOff: "声音已关",
-    headphones: "请戴上耳机",
-    meditate: "冥想",
-    thinking: "正在思考...",
-    kbNote: "来自 Terhon Zen 指南，不是实时模型。",
-    vipassanaPrompt: "请带我做一次简短的内观：安那般那和身体扫描。",
-    voiceChat: "语音聊天",
-    homeLink: "terhon.com",
-    crisis: "如果你正处于危险或有自杀念头，请立即联系当地紧急服务。此助手无法提供危机干预。",
-    medical: "这不是医疗护理。如果情况紧急，请立即联系当地紧急服务。",
-    offline: "当前似乎离线。指南仍可提供帮助。",
-    send: "发送",
-    privacy: "问题会发送到外部人工智能服务，对方可能会保存，请不要填写个人资料。",
-  },
-  ja: {
-    ask: "何でも聞いてください",
-    menu: "メニュー",
-    done: "完了",
-    noSound: "無音",
-    vipassana: "ヴィパッサナー",
-    binaural: "バイノーラル",
-    meditation: "瞑想",
-    nature: "自然",
-    timer: "タイマー",
-    bell: "ベル",
-    darkTheme: "ダークテーマ",
-    language: "言語",
-    history: "チャット履歴を残す",
-    historyHint: "初期設定はオフです",
-    soundOn: "サウンドオン",
-    soundOff: "サウンドオフ",
-    headphones: "ヘッドホンを使ってください",
-    meditate: "瞑想",
-    thinking: "考えています...",
-    kbNote: "Terhon Zen のガイドによる回答で、ライブモデルではありません。",
-    vipassanaPrompt: "短いヴィパッサナーを案内してください。アーナーパーナとボディスキャンです。",
-    voiceChat: "音声チャット",
-    homeLink: "terhon.com",
-    crisis: "危険を感じている、または自殺を考えている場合は、今すぐ地域の緊急窓口に連絡してください。このアシスタントは危機支援を提供できません。",
-    medical: "これは医療ではありません。緊急の場合は、今すぐ地域の緊急窓口に連絡してください。",
-    offline: "オフラインのようです。ガイドは引き続き使えます。",
-    send: "送信",
-  },
-  ko: {
-    ask: "무엇이든 물어보세요",
-    menu: "메뉴",
-    done: "완료",
-    noSound: "무음",
-    vipassana: "위빠사나",
-    binaural: "바이노럴",
-    meditation: "명상",
-    nature: "자연",
-    timer: "타이머",
-    bell: "종",
-    darkTheme: "어두운 테마",
-    language: "언어",
-    history: "대화 기록 유지",
-    historyHint: "기본값은 꺼짐입니다",
-    soundOn: "소리 켜짐",
-    soundOff: "소리 꺼짐",
-    headphones: "헤드폰을 착용해 주세요",
-    meditate: "명상",
-    thinking: "생각하고 있습니다...",
-    kbNote: "Terhon Zen 안내서의 답이며 실시간 모델이 아닙니다.",
-    vipassanaPrompt: "짧은 위빠사나 안내를 해 주세요. 아나빠나와 바디스캔입니다.",
-    voiceChat: "음성 채팅",
-    homeLink: "terhon.com",
-    crisis: "위험하거나 자살 생각이 들면 지금 바로 지역 응급 서비스에 연락하세요. 이 도우미는 위기 지원을 제공할 수 없습니다.",
-    medical: "이것은 의료 서비스가 아닙니다. 응급 상황이면 지금 바로 지역 응급 서비스에 연락하세요.",
-    offline: "오프라인인 것 같습니다. 안내서는 계속 도움을 줄 수 있습니다.",
-    send: "보내기",
-    privacy: "질문은 외부 AI 서비스로 전송되며 저장될 수 있으니 개인 정보는 적지 마세요.",
-  },
-  es: {
-    ask: "Pregunta lo que quieras",
-    menu: "Menu",
-    done: "Listo",
-    noSound: "Sin sonido",
-    vipassana: "Vipassana",
-    binaural: "Binaural",
-    meditation: "Meditacion",
-    nature: "Naturaleza",
-    timer: "Temporizador",
-    bell: "Campana",
-    darkTheme: "Tema oscuro",
-    language: "Idioma",
-    history: "Guardar historial",
-    historyHint: "Desactivado por defecto",
-    soundOn: "Sonido activado",
-    soundOff: "Sonido desactivado",
-    headphones: "Usa auriculares",
-    meditate: "Meditar",
-    thinking: "Pensando...",
-    kbNote: "Respuesta de la guia Terhon Zen, no de un modelo en vivo.",
-    vipassanaPrompt: "Guiame en una sesion breve de Vipassana: Anapana y escaneo corporal.",
-    voiceChat: "Chat de voz",
-    homeLink: "terhon.com",
-    crisis: "Si estas en peligro o piensas en el suicidio, contacta ahora con los servicios de emergencia locales. Este asistente no ofrece atencion de crisis.",
-    medical: "Esto no es atencion medica. Si es una emergencia, contacta ahora con los servicios de emergencia locales.",
-    offline: "Parece que no hay conexion. La guia aun puede ayudar.",
-    send: "Enviar",
-  },
-  fr: {
-    ask: "Demandez ce que vous voulez",
-    menu: "Menu",
-    done: "OK",
-    noSound: "Sans son",
-    vipassana: "Vipassana",
-    binaural: "Binaural",
-    meditation: "Meditation",
-    nature: "Nature",
-    timer: "Minuteur",
-    bell: "Cloche",
-    darkTheme: "Theme sombre",
-    language: "Langue",
-    history: "Conserver l historique",
-    historyHint: "Desactive par defaut",
-    soundOn: "Son active",
-    soundOff: "Son coupe",
-    headphones: "Utilisez un casque",
-    meditate: "Mediter",
-    thinking: "Reflexion...",
-    kbNote: "Reponse du guide Terhon Zen, pas d un modele en direct.",
-    vipassanaPrompt: "Guide moi pour une courte seance de Vipassana : Anapana et balayage du corps.",
-    voiceChat: "Chat vocal",
-    homeLink: "terhon.com",
-    crisis: "Si vous etes en danger ou pensez au suicide, contactez tout de suite les secours locaux. Cet assistant ne peut pas fournir une aide de crise.",
-    medical: "Ceci n est pas un soin medical. En cas d urgence, contactez tout de suite les secours locaux.",
-    offline: "Vous semblez hors ligne. Le guide peut encore aider.",
-    send: "Envoyer",
-  },
-  de: {
-    ask: "Frag einfach",
-    menu: "Menu",
-    done: "Fertig",
-    noSound: "Ohne Ton",
-    vipassana: "Vipassana",
-    binaural: "Binaural",
-    meditation: "Meditation",
-    nature: "Natur",
-    timer: "Timer",
-    bell: "Glocke",
-    darkTheme: "Dunkles Thema",
-    language: "Sprache",
-    history: "Chatverlauf behalten",
-    historyHint: "Standardmassig aus",
-    soundOn: "Ton an",
-    soundOff: "Ton aus",
-    headphones: "Bitte Kopfhorer nutzen",
-    meditate: "Meditieren",
-    thinking: "Ich denke nach...",
-    kbNote: "Antwort aus dem Terhon Zen Leitfaden, kein Live-Modell.",
-    vipassanaPrompt: "Fuhrte mich durch eine kurze Vipassana Sitzung: Anapana und KorperScan.",
-    voiceChat: "Sprachchat",
-    homeLink: "terhon.com",
-    crisis: "Wenn du in Gefahr bist oder an Suizid denkst, wende dich jetzt an den ortlichen Notruf. Dieser Assistent bietet keine Krisenhilfe.",
-    medical: "Das ist keine medizinische Versorgung. Im Notfall wende dich jetzt an den ortlichen Notruf.",
-    offline: "Du scheinst offline zu sein. Der Leitfaden kann trotzdem helfen.",
-    send: "Senden",
-  },
-};
+export { LANGS };
+export const UI = ui;
 
 export function normalizeLang(raw) {
   if (!raw) return "";
   const tag = String(raw).toLowerCase().replace("_", "-");
+  if (tag === "pt-br" || tag.startsWith("pt-")) return "pt";
+  if (tag.startsWith("zh")) return "zh";
   const base = tag.split("-")[0];
   if (LANGS.includes(tag)) return tag;
   if (LANGS.includes(base)) return base;
-  if (tag.startsWith("zh")) return "zh";
   return "";
 }
 
-export function detectLang(search, stored, navigatorLang) {
+export function langFromPath(pathname) {
+  const part = String(pathname || "/").split("/").filter(Boolean)[0] || "";
+  return normalizeLang(part);
+}
+
+export function detectLang({ pathLang, search, stored, navigatorLang } = {}) {
   const params = new URLSearchParams(search || "");
   return (
+    normalizeLang(pathLang) ||
     normalizeLang(params.get("lang")) ||
     normalizeLang(stored) ||
     normalizeLang(navigatorLang) ||
@@ -264,8 +37,13 @@ export function t(lang, key) {
 }
 
 export function sceneName(scene, lang) {
-  if (lang === "ru") return scene.nameRu || scene.name;
-  return scene.name;
+  const name = scenes[lang]?.[String(scene.id)]?.name || (lang === "ru" ? scene.nameRu : scene.name) || scene.name;
+  if (lang !== "ar") return name;
+  return name.replace(/([A-Za-z0-9][A-Za-z0-9+./²³-]*)/g, "\u2066$1\u2069");
+}
+
+export function sceneNote(scene, lang) {
+  return scenes[lang]?.[String(scene.id)]?.note || (lang === "ru" ? scene.noteRu : scene.noteEn) || scene.noteEn;
 }
 
 export function categoryLabel(cat, lang) {
@@ -276,4 +54,20 @@ export function categoryLabel(cat, lang) {
     NATURE: "nature",
   };
   return t(lang, map[cat] || "meditation");
+}
+
+export function isRtl(lang) {
+  return lang === "ar";
+}
+
+export function detectQuestionLang(text, fallback = "en") {
+  const value = String(text || "");
+  if (/[\u0600-\u06FF]/.test(value)) return "ar";
+  if (/[\u0E00-\u0E7F]/.test(value)) return "th";
+  if (/[\u0900-\u097F]/.test(value)) return "hi";
+  if (/[\u3040-\u30FF]/.test(value)) return "ja";
+  if (/[\uAC00-\uD7AF]/.test(value)) return "ko";
+  if (/[\u4E00-\u9FFF]/.test(value)) return "zh";
+  if (/[\u0400-\u04FF]/.test(value)) return "ru";
+  return fallback;
 }

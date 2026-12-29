@@ -1,7 +1,9 @@
-import ZenApp from "../components/ZenApp.jsx";
-import catalogue from "../lib/catalogue.json";
-import knowledge from "../lib/knowledge-base.json";
+import { Home, pageMetadata } from "./home.jsx";
+
+export async function generateMetadata() {
+  return pageMetadata("en");
+}
 
 export default function Page() {
-  return <ZenApp catalogue={catalogue} knowledge={knowledge} homeSite="https://terhon.com" />;
+  return <Home lang="en" />;
 }

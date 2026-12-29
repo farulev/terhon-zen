@@ -1,10 +1,11 @@
-import { SITE, canonicalUrl, publicOrigin } from "../lib/site-config.js";
+import { headers } from "next/headers";
+import { langFromPath, isRtl } from "../lib/i18n.js";
+import { SITE } from "../lib/site-config.js";
 import "./globals.css";
 
 export const metadata = {
-  title: SITE.name,
-  description: "Terhon Zen meditation, soundscapes, and a calm assistant.",
   applicationName: SITE.name,
+  robots: { index: true, follow: true },
   appleWebApp: {
     capable: true,
     title: SITE.name,
@@ -12,7 +13,6 @@ export const metadata = {
   },
   formatDetection: { telephone: false },
   manifest: "/manifest.webmanifest",
-
   icons: {
     icon: "/icons/icon-192.png",
     apple: "/icons/apple-touch-icon.png",
@@ -27,16 +27,12 @@ export const viewport = {
   themeColor: "#000000",
 };
 
-export default function RootLayout({ children }) {
-  const origin = publicOrigin();
-  const canonical = canonicalUrl("/");
+export default async function RootLayout({ children }) {
+  const headerList = await headers();
+  const lang = langFromPath(headerList.get("x-pathname") || "/") || "en";
   return (
-    <html lang="en">
+    <html lang={lang === "zh" ? "zh-Hans" : lang === "pt" ? "pt-BR" : lang} dir={isRtl(lang) ? "rtl" : "ltr"}>
       <head>
-        <link rel="canonical" href={canonical} />
-        <meta property="og:title" content={SITE.name} />
-        <meta property="og:type" content="website" />
-        {origin ? <meta property="og:url" content={canonical} /> : null}
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
       </head>

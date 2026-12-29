@@ -15,7 +15,7 @@ html, body {
   height: 100%;
   background: #000;
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "Noto Sans Thai", "Noto Sans Devanagari", "Noto Sans Arabic", "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif;
   overflow: hidden;
   touch-action: none;
   user-select: none;
@@ -335,11 +335,11 @@ textarea { user-select: text; -webkit-user-select: text; touch-action: auto; }
 .menu-body > * { flex-shrink: 0; }
 .tabs {
   display: flex;
-  gap: 18px;
-  overflow-x: auto;
-  touch-action: pan-x;
+  flex-wrap: wrap;
+  gap: 10px 16px;
   min-height: 32px;
 }
+.scene-name, .sound-row .name { unicode-bidi: plaintext; }
 .tab {
   color: var(--ink-sub);
   font-size: 14px;
@@ -366,7 +366,8 @@ textarea { user-select: text; -webkit-user-select: text; touch-action: auto; }
   gap: 10px;
 }
 .timer-row .label, .muted { color: var(--ink-sub); font-size: 13px; flex: 1; }
-.pills { display: flex; gap: 8px; overflow-x: auto; touch-action: pan-x; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+html[dir="rtl"] .sound-row { text-align: right; }
 .pill {
   border-radius: 14px;
   background: rgba(255,255,255,0.06);
@@ -400,6 +401,24 @@ textarea { user-select: text; -webkit-user-select: text; touch-action: auto; }
   padding: 4px 0 12px;
 }
 .footer-link a { color: rgba(246,153,21,0.8); text-decoration: none; }
+.about-copy {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 28px 20px 48px;
+  background: #000;
+  color: #bba894;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.about-copy h1 { margin: 0 0 8px; font-size: 18px; color: #fff; font-weight: 600; }
+.about-copy p { margin: 0; }
+.lang-row .pills { flex-wrap: wrap; justify-content: flex-end; max-width: 72%; }
+html[dir="rtl"] .switch i { left: auto; right: 3px; }
+html[dir="rtl"] .switch.on i { right: 19px; left: auto; }
+html[dir="rtl"] .bubble.user { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .bubble.bot { margin-right: 0; margin-left: auto; }
 .hidden { display: none !important; }
 .immersive .topbar, .immersive .composer-wrap, .immersive .scene-name { display: none; }
 

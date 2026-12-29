@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AudioEngine } from "../public/js/audio-engine.js";
 import { mediaBase } from "../public/js/media-base.js";
-import { categoryLabel, detectLang, LANGS, sceneName, t } from "../lib/i18n.js";
+import { categoryLabel, detectLang, detectQuestionLang, isRtl, langFromPath, LANGS, sceneName, t } from "../lib/i18n.js";
+import { langPath } from "../lib/site-config.js";
 import { buildIndex, kbAnswer } from "../lib/kb.js";
 import { classifySafety } from "../lib/safety.js";
 
@@ -14,14 +15,14 @@ function photoUrl(name, root = "/media") {
   return `${root}/photos/${name}.webp`;
 }
 
-export default function ZenApp({ catalogue, knowledge, homeSite }) {
+export default function ZenApp({ catalogue, knowledge, homeSite, initialLang = "en" }) {
   const scenes = catalogue.scenes;
   const strip = catalogue.strip;
   const kbIndex = useMemo(() => buildIndex(knowledge.entries), [knowledge]);
   const engineRef = useRef(null);
   const dragRef = useRef(null);
 
-  const [lang, setLang] = useState("en");
+  const [lang, setLang] = useState(initialLang);
   const [sceneId, setSceneId] = useState(catalogue.defaultScene);
   const [silent, setSilent] = useState(false);
   const [sceneOn, setSceneOn] = useState(true);
@@ -53,10 +54,16 @@ export default function ZenApp({ catalogue, knowledge, homeSite }) {
 
   useEffect(() => {
     const storedLang = localStorage.getItem("tz_lang");
-    const nextLang = detectLang(window.location.search, storedLang, navigator.language);
+    const nextLang = detectLang({
+      pathLang: langFromPath(window.location.pathname),
+      search: window.location.search,
+      stored: storedLang,
+      navigatorLang: navigator.language,
+    });
     setLang(nextLang);
     localStorage.setItem("tz_lang", nextLang);
     document.documentElement.lang = nextLang;
+    document.documentElement.dir = isRtl(nextLang) ? "rtl" : "ltr";
     const keep = localStorage.getItem("tz_history") === "1";
     setHistoryOn(keep);
     if (keep) {
@@ -247,12 +254,13 @@ export default function ZenApp({ catalogue, knowledge, homeSite }) {
         }
       }
       if (!text || fallback) {
-        const kb = kbAnswer(knowledge.entries, kbIndex, q, lang);
+        const answerLang = detectQuestionLang(q, lang);
+        const kb = kbAnswer(knowledge.entries, kbIndex, q, answerLang);
         const combined = text ? `${text}\n\n${kb}` : kb;
         setMessages((cur) => cur.map((m) => (m.id === assistant.id ? { ...m, text: combined, kb: true } : m)));
       }
     } catch (_) {
-      const kb = kbAnswer(knowledge.entries, kbIndex, q, lang);
+      const kb = kbAnswer(knowledge.entries, kbIndex, q, detectQuestionLang(q, lang));
       setMessages((cur) => cur.map((m) => (m.id === assistant.id ? { ...m, text: kb, kb: true } : m)));
     } finally {
       setThinking(false);
@@ -367,7 +375,7 @@ export default function ZenApp({ catalogue, knowledge, homeSite }) {
             </div>
           </button>
           {breath && playing ? <div className="breath-label">{breath}</div> : (
-            <div className="scene-name">{silent ? t(lang, "noSound") : sceneName(scene, lang)}</div>
+            <div className="scene-name" dir="auto">{silent ? t(lang, "noSound") : sceneName(scene, lang)}</div>
           )}
         </div>
       ) : (
@@ -448,7 +456,7 @@ export default function ZenApp({ catalogue, knowledge, homeSite }) {
                 unlockAndMaybePlay(true);
               }}
             >
-              <span className="name">{sceneName(scenes[id], lang)}</span>
+              <span className="name" dir="auto">{sceneName(scenes[id], lang)}</span>
               {playing && sceneId === id ? <span>●</span> : null}
             </button>
           )) : null}
@@ -479,12 +487,8 @@ export default function ZenApp({ catalogue, knowledge, homeSite }) {
                   key={code}
                   className={`pill ${lang === code ? "on" : ""}`}
                   onClick={() => {
-                    setLang(code);
                     localStorage.setItem("tz_lang", code);
-                    document.documentElement.lang = code;
-                    const url = new URL(window.location.href);
-                    url.searchParams.set("lang", code);
-                    window.history.replaceState({}, "", url);
+                    window.location.assign(langPath(code));
                   }}
                 >
                   {code}

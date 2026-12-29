@@ -18,8 +18,15 @@ test("self-harm is classified", () => {
   assert.equal(classifySafety("I think I am having a heart attack"), "medical");
 });
 
-test("lang query wins", () => {
-  assert.equal(detectLang("?lang=ru", "en", "en-US"), "ru");
-  assert.equal(detectLang("?lang=zh", "", "en"), "zh");
-  assert.equal(detectLang("?lang=ko", "", "en"), "ko");
+test("address language wins over saved and browser language", () => {
+  assert.equal(detectLang({ pathLang: "de", search: "?lang=ru", stored: "en", navigatorLang: "en-US" }), "de");
+  assert.equal(detectLang({ search: "?lang=ru", stored: "en", navigatorLang: "en-US" }), "ru");
+  assert.equal(detectLang({ stored: "ja", navigatorLang: "en" }), "ja");
+  assert.equal(detectLang({ navigatorLang: "pt-BR" }), "pt");
+});
+
+test("guide fallback names itself outside English and Russian", () => {
+  const text = kbAnswer(knowledge.entries, index, "Was ist Anapana?", "de");
+  assert.match(text, /Terhon Zen/);
+  assert.match(text, /Leitfaden|Anapana|breath/i);
 });

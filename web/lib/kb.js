@@ -1,3 +1,5 @@
+import { t } from "./i18n.js";
+
 const STOP = new Set([
   "the", "and", "for", "with", "that", "this", "from", "are", "was", "how", "what", "why", "can", "you",
   "hello", "hey", "doing", "today", "good", "thanks", "thank",
@@ -100,10 +102,11 @@ export function isSimpleGreeting(entries, index, query) {
 
 export function greetingReply(lang) {
   if (lang === "ru") return "Привет! Всё отлично, спасибо. Чем могу помочь с медитацией, дыханием, випассаной, буддизмом или выбором звука?";
-  return "Hi! I'm doing well, thank you. How can I help you with meditation, breathing, Vipassana, Buddhism, or picking a soundscape?";
+  if (lang === "en") return "Hi! I'm doing well, thank you. How can I help you with meditation, breathing, Vipassana, Buddhism, or picking a soundscape?";
+  return `${t(lang, "guideLead")} Hi! How can I help you with meditation, breathing, Vipassana, Buddhism, or picking a soundscape?`;
 }
 
-export function kbAnswer(entries, index, query, lang) {
+function guideBody(entries, index, query, lang) {
   const ru = lang === "ru";
   const hits = searchKb(entries, index, query, 2);
   if (hits.length) {
@@ -111,18 +114,24 @@ export function kbAnswer(entries, index, query, lang) {
       .map((entry) => `${ru ? entry.titleRu : entry.titleEn}\n${ru ? entry.ru : entry.en}`)
       .join("\n\n");
   }
-  if (isSimpleGreeting(entries, index, query)) return greetingReply(lang);
+  if (isSimpleGreeting(entries, index, query)) return greetingReply(lang === "ru" ? "ru" : "en");
   if (ru) {
     return "Сядьте удобно с прямой, но расслабленной спиной и закройте глаза.\n\n1. Сделайте 3 спокойных естественных выдоха, отпуская напряжение в плечах и челюсти.\n2. Переведите внимание к входу в ноздри и области над верхней губой (Анапана) и просто наблюдайте естественное дыхание.\n3. Когда появляются мысли или ощущения, замечайте их с уравновешенностью (Упеккха) и мягко возвращайтесь к дыханию.\n\nВы можете спросить про Анапану, сканирование тела, Четыре благородные истины, Дзен, Ваджраяну, Метту, дыхание 4-7-8, позу или звуки Terhon Zen.";
   }
   return "Sit comfortably with a straight yet relaxed spine and gently close your eyes.\n\n1. Take 3 natural exhalations, softening your shoulders and jaw.\n2. Rest your attention at the entrance of the nostrils and upper lip (Anapana), observing the breath exactly as it is.\n3. Whenever thoughts or sensations arise, notice their impermanence (Anicca) with equanimity (Upekkha) and return calmly to the breath.\n\nYou can ask about Anapana, Vipassana body scanning, the Four Noble Truths, Zen, Vajrayana, Metta, 4-7-8 breathing, posture, or Terhon Zen soundscapes.";
 }
 
+export function kbAnswer(entries, index, query, lang) {
+  const body = guideBody(entries, index, query, lang);
+  if (lang === "en" || lang === "ru") return body;
+  return `${t(lang, "guideLead")}\n\n${body}`;
+}
+
 export function systemPrompt(lang, hits) {
   const ru = lang === "ru";
   let text = ru
-    ? "Ты Terhon Zen, встроенный помощник по медитации, випассане и буддизму. Отвечай спокойно, точно и по делу. На простые приветствия отвечай тепло и кратко в 1-2 предложениях. На вопросы по практике отвечай коротко, опираясь на справочник ниже и не смешивая традиции. Не используй длинные тире."
-    : "You are Terhon Zen, a built-in meditation, Vipassana, and Buddhism assistant. Reply calmly, accurately, and concisely. For simple greetings, reply warmly in 1-2 sentences. For practice questions, stay grounded in the reference below and do not mix traditions. Do not use em dashes or en dashes.";
+    ? "Ты Terhon Zen, встроенный помощник по медитации, випассане и буддизму. Отвечай на языке вопроса. Отвечай спокойно, точно и по делу. На простые приветствия отвечай тепло и кратко в 1-2 предложениях. На вопросы по практике отвечай коротко, опираясь на справочник ниже и не смешивая традиции. Не используй длинные тире."
+    : "You are Terhon Zen, a built-in meditation, Vipassana, and Buddhism assistant. Answer in the language of the user's question. Reply calmly, accurately, and concisely. For simple greetings, reply warmly in 1-2 sentences. For practice questions, stay grounded in the reference below and do not mix traditions. Do not use em dashes or en dashes.";
   if (hits.length) {
     text += "\n\nReference:\n";
     for (const k of hits) {
