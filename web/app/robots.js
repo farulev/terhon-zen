@@ -1,8 +1,7 @@
-import { headers } from "next/headers";
-import { absoluteUrl, originFromHeaders } from "../lib/site-config.js";
+import { absoluteUrl, publicOrigin } from "../lib/site-config.js";
 
-export default async function robots() {
-  const origin = originFromHeaders(await headers());
+export default function robots() {
+  const origin = publicOrigin();
   return {
     rules: { userAgent: "*", allow: "/" },
     sitemap: absoluteUrl(origin, "/sitemap.xml"),

@@ -1,13 +1,11 @@
-import { headers } from "next/headers";
 import ZenApp from "../components/ZenApp.jsx";
 import catalogue from "../lib/catalogue.json";
 import knowledge from "../lib/knowledge-base.json";
 import { jsonLd, languageAlternates, seoFor } from "../lib/seo.js";
-import { SITE, absoluteUrl, langPath, originFromHeaders } from "../lib/site-config.js";
+import { SITE, absoluteUrl, langPath, publicOrigin } from "../lib/site-config.js";
 
 export async function pageMetadata(lang) {
-  const headerList = await headers();
-  const origin = originFromHeaders(headerList);
+  const origin = publicOrigin();
   const seo = seoFor(lang);
   const path = langPath(lang);
   const canonical = absoluteUrl(origin, path);
@@ -43,8 +41,7 @@ export async function pageMetadata(lang) {
 }
 
 export async function Home({ lang }) {
-  const headerList = await headers();
-  const origin = originFromHeaders(headerList);
+  const origin = publicOrigin();
   const seo = seoFor(lang);
   return (
     <>

@@ -1,8 +1,7 @@
-import { headers } from "next/headers";
-import { HREFLANG, LANGS, absoluteUrl, langPath, originFromHeaders } from "../lib/site-config.js";
+import { HREFLANG, LANGS, absoluteUrl, langPath, publicOrigin } from "../lib/site-config.js";
 
-export default async function sitemap() {
-  const origin = originFromHeaders(await headers());
+export default function sitemap() {
+  const origin = publicOrigin();
   return LANGS.map((lang) => ({
     url: absoluteUrl(origin, langPath(lang)),
     alternates: {
