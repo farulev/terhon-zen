@@ -1,0 +1,6114 @@
+{
+  "en": {
+    "0": {
+      "name": "Organism",
+      "note": "Living generative harmonic"
+    },
+    "1": {
+      "name": "Singing bowl",
+      "note": "Warm resonant bowl"
+    },
+    "2": {
+      "name": "Temple bell",
+      "note": "Gentle Vipassana bell"
+    },
+    "3": {
+      "name": "Rain",
+      "note": "Steady natural rainfall"
+    },
+    "4": {
+      "name": "Pink noise",
+      "note": "Recorded 1/f noise"
+    },
+    "5": {
+      "name": "White noise",
+      "note": "Full-spectrum masking"
+    },
+    "6": {
+      "name": "Café",
+      "note": "Soft ambient murmur"
+    },
+    "7": {
+      "name": "Thunderstorm",
+      "note": "Distant rolling thunder"
+    },
+    "8": {
+      "name": "Ocean waves",
+      "note": "Rhythmic coastal surf"
+    },
+    "9": {
+      "name": "Fireplace",
+      "note": "Crackling hearth warmth"
+    },
+    "10": {
+      "name": "Forest birds",
+      "note": "Dawn woodland chorus"
+    },
+    "11": {
+      "name": "Stream",
+      "note": "Flowing mountain brook"
+    },
+    "12": {
+      "name": "Brown noise",
+      "note": "Recorded deep rumble"
+    },
+    "13": {
+      "name": "Theta 6 Hz",
+      "note": "174/180 Hz , Deep Vipassana (headphones)"
+    },
+    "14": {
+      "name": "Alpha 10 Hz",
+      "note": "216/226 Hz , Calm focus (headphones)"
+    },
+    "15": {
+      "name": "Gamma 40 Hz",
+      "note": "256/296 Hz , Cognitive clarity (headphones)"
+    },
+    "16": {
+      "name": "Pink Noise 1/f",
+      "note": "Calibrated stereo 1/f , Sleep & focus"
+    },
+    "17": {
+      "name": "Brown Noise 1/f²",
+      "note": "Deep warm 1/f² , Calming & grounding"
+    },
+    "18": {
+      "name": "Tibetan Singing Bowls",
+      "note": "Multi-partial overtones + slow strikes"
+    },
+    "19": {
+      "name": "4-7-8 Breathing",
+      "note": "4s inhale , 7s hold , 8s exhale guide"
+    },
+    "20": {
+      "name": "Box Breathing",
+      "note": "4-4-4-4 rhythmic breath reset"
+    },
+    "21": {
+      "name": "Delta 2 Hz",
+      "note": "136.1/138.1 Hz Om , Deep sleep (headphones)"
+    },
+    "22": {
+      "name": "432 Hz Harmonic",
+      "note": "Warm 432 Hz acoustic drone (no headphones)"
+    },
+    "23": {
+      "name": "528 Hz Solfeggio",
+      "note": "528 Hz harmonic resonance (no headphones)"
+    },
+    "24": {
+      "name": "Sacred Om 136.1 Hz",
+      "note": "Warm tanpura Om drone (no headphones)"
+    },
+    "25": {
+      "name": "Night crickets",
+      "note": "Gentle nocturnal cricket chorus"
+    },
+    "26": {
+      "name": "Pine wind",
+      "note": "Soft wind through pine canopy"
+    },
+    "27": {
+      "name": "Winter silence",
+      "note": "Muffled winter snowfall hush"
+    },
+    "28": {
+      "name": "Deep cave",
+      "note": "Subterranean acoustic resonance"
+    },
+    "29": {
+      "name": "Monastery gong",
+      "note": "Deep bronze Vipassana gong"
+    },
+    "30": {
+      "name": "Anapana breath",
+      "note": "Gentle nostril-breath acoustic pacer"
+    },
+    "31": {
+      "name": "Schumann 7.83 Hz",
+      "note": "Earth ELF resonance (headphones)"
+    },
+    "32": {
+      "name": "Isochronic Theta 5.5 Hz",
+      "note": "Deep theta pulse (no headphones)"
+    },
+    "33": {
+      "name": "174 Hz Grounding",
+      "note": "Low body-scan grounding drone"
+    },
+    "34": {
+      "name": "396 Hz Release",
+      "note": "Warm tension-release harmonic drone"
+    },
+    "35": {
+      "name": "SMR 14 Hz Focus",
+      "note": "14 Hz sensorimotor rhythm , Calm sustained attention (headphones)"
+    },
+    "36": {
+      "name": "Deep Theta 4.5 Hz",
+      "note": "160/164.5 Hz , Deep Vipassana insight (headphones)"
+    },
+    "37": {
+      "name": "Epsilon 0.5 Hz",
+      "note": "120/120.5 Hz , Ultra-deep stillness (headphones)"
+    },
+    "38": {
+      "name": "40 Hz + Pink Mask",
+      "note": "MIT GENUS 40 Hz + 1/f pink mask (headphones)"
+    },
+    "39": {
+      "name": "285 Hz Restoration",
+      "note": "Warm 285 Hz harmonic overtone drone"
+    },
+    "40": {
+      "name": "852 Hz Clarity",
+      "note": "Soft warm crystalline 852 Hz overtone pad"
+    },
+    "41": {
+      "name": "Crystal Bowl",
+      "note": "Pure quartz singing bowl with lush decay"
+    },
+    "42": {
+      "name": "Shakuhachi Breath",
+      "note": "Zen bamboo flute airy pentatonic drone"
+    },
+    "43": {
+      "name": "Zen Water Drop",
+      "note": "Resonant cavern water droplets"
+    },
+    "44": {
+      "name": "Deep Tanpura",
+      "note": "Classic Sa-Pa-Sa-Sa jawari drone"
+    },
+    "45": {
+      "name": "Arctic Aurora",
+      "note": "Sub-zero stratospheric wind & shimmer"
+    },
+    "46": {
+      "name": "Bamboo Rain",
+      "note": "Crisp rainfall on hollow bamboo leaves"
+    },
+    "47": {
+      "name": "Midnight Ocean",
+      "note": "Slow heavy deep-bass nocturnal swells"
+    },
+    "48": {
+      "name": "Alpine Mist",
+      "note": "High-altitude quiet mountain air"
+    },
+    "49": {
+      "name": "Thermal Spring",
+      "note": "Warm subterranean mineral water flow"
+    },
+    "50": {
+      "name": "Shishi-odoshi",
+      "note": "Japanese bamboo water fountain clack & trickle"
+    },
+    "51": {
+      "name": "Kyoto Bamboo Grove",
+      "note": "Gentle breeze rustling tall Kyoto bamboo stalks"
+    },
+    "52": {
+      "name": "Temple Roof Rain",
+      "note": "Warm rain on wooden temple eaves & garden stones"
+    },
+    "53": {
+      "name": "Fūrin Wind Chimes",
+      "note": "Crystalline Japanese glass chimes in summer breeze"
+    },
+    "54": {
+      "name": "Small Tibetan Singing Bowl",
+      "note": "128 mm hand-forged Nepalese bowl , High crystalline overtones"
+    },
+    "55": {
+      "name": "Azure Onsen Spring",
+      "note": "Gentle bubbling azure geothermal mineral pool"
+    },
+    "56": {
+      "name": "Zen Garden Night",
+      "note": "Summer evening crickets, pond ripples & cicadas"
+    },
+    "57": {
+      "name": "Monastery Morning",
+      "note": "Mountain dawn wind, birdsong & distant temple bell"
+    },
+    "58": {
+      "name": "Vipassana Body Scan",
+      "note": "Mindful head-to-toe body scan with meditation bell"
+    },
+    "59": {
+      "name": "Metta Bhavana",
+      "note": "Warm loving-kindness practice & gentle prompts"
+    },
+    "60": {
+      "name": "Zen Breath Counting 1-10",
+      "note": "Classic Susokukan counting 1-10 with breath pacer"
+    },
+    "61": {
+      "name": "Coherent Breathing 5.5s",
+      "note": "5.5s inhale , 5.5s exhale heart-rate coherence"
+    },
+    "62": {
+      "name": "Medium Tibetan Singing Bowl",
+      "note": "160 mm hand-forged Nepalese bowl , Warm balanced resonance"
+    },
+    "63": {
+      "name": "Large Tibetan Singing Bowl",
+      "note": "301 mm hand-forged Nepalese bowl , Deep low fundamental"
+    },
+    "64": {
+      "name": "Sakura Blossom",
+      "note": "Spring cherry blossom breeze & gentle morning birdsong"
+    },
+    "65": {
+      "name": "Desert Wind",
+      "note": "Open Sahara dunes , Natural acoustic desert wind"
+    },
+    "66": {
+      "name": "Vipassana Interval Bell (5 min)",
+      "note": "Pure silence with real Buddhist bell every 5 minutes"
+    },
+    "67": {
+      "name": "Nadi Shodhana",
+      "note": "Alternate-nostril pranayama , Calm autonomic balance"
+    },
+    "68": {
+      "name": "Physiological Sigh",
+      "note": "Stanford double-inhale + long exhale , Rapid stress reset"
+    },
+    "69": {
+      "name": "Shamatha Gong",
+      "note": "Real bronze monastery gong , Calm-abiding single focus"
+    },
+    "70": {
+      "name": "Walking Meditation (Chankrama)",
+      "note": "Mindful slow step cadence , Lift , Move , Place"
+    },
+    "71": {
+      "name": "Gamma 40 Hz Pulse (No Headphones)",
+      "note": "MIT GENUS-style 40 Hz auditory pulse , Works on speakers"
+    },
+    "72": {
+      "name": "Alpha 10 Hz Isochronic (No Headphones)",
+      "note": "10 Hz ASSR calm-focus pulse , Works on speakers"
+    },
+    "73": {
+      "name": "Chinese Guqin",
+      "note": "Real pentatonic Guqin zither"
+    },
+    "74": {
+      "name": "Chinese Guzheng",
+      "note": "Solo acoustic Guzheng"
+    },
+    "75": {
+      "name": "Buddhist Mokugyo & Chant",
+      "note": "Japanese wooden fish drum & temple chanting"
+    },
+    "76": {
+      "name": "Japanese Cedar Forest",
+      "note": "Real forest bathing (Shinrin-yoku)"
+    },
+    "77": {
+      "name": "Sacred Om Chanting",
+      "note": "Layered resonant Om mantra"
+    },
+    "78": {
+      "name": "Heart Sutra (Tibetan)",
+      "note": "Authentic Tibetan monastery Prajna Paramita chanting"
+    },
+    "79": {
+      "name": "Deep Monastic Om",
+      "note": "Deep monastic overtone Om drone"
+    },
+    "80": {
+      "name": "Classic Japanese Koto",
+      "note": "Traditional solo acoustic Koto"
+    },
+    "81": {
+      "name": "Pure Solo Bamboo Flute",
+      "note": "Soft acoustic bamboo flute , Slow meditative breath"
+    },
+    "82": {
+      "name": "Chinese Erhu & Nature",
+      "note": "Lyrical solo Erhu over soft forest rain"
+    },
+    "83": {
+      "name": "Om Mani Padme Hum",
+      "note": "Authentic Tibetan compassion mantra , Quiet focus"
+    },
+    "84": {
+      "name": "Sakura, Sakura",
+      "note": "Traditional Japanese cherry blossom Koto melody"
+    },
+    "85": {
+      "name": "Zen Tea Strings",
+      "note": "Delicate Asian strings for tea ceremony & mindful stillness"
+    },
+    "86": {
+      "name": "Evening Frog Pond",
+      "note": "Warm natural pond frog chorus at twilight"
+    },
+    "87": {
+      "name": "Midsummer Cicadas",
+      "note": "Bright rhythmic East Asian summer cicada chorus"
+    },
+    "88": {
+      "name": "Tsukubai Stone Basin",
+      "note": "Real Kyoto temple stone basin , Gentle rhythmic water flow"
+    },
+    "89": {
+      "name": "Temple Bonsho Bell",
+      "note": "Zenkō-ji bronze temple bell , Deep monumental resonance"
+    },
+    "90": {
+      "name": "Japanese Suikinkutsu",
+      "note": "Subterranean ceramic water harp , Crystalline Japanese drops"
+    },
+    "91": {
+      "name": "Spring Blossom Honeybees",
+      "note": "Warm gentle hum of honeybees among blooming cherry blossoms"
+    },
+    "92": {
+      "name": "Japanese Bamboo Grove",
+      "note": "Swaying bamboo stalks & quiet twilight rustle in Shiga"
+    },
+    "93": {
+      "name": "Kyoto Meditation Bell",
+      "note": "Resonant Zen meditation bell , Serene temple decay"
+    },
+    "94": {
+      "name": "Mountain Twilight Owls",
+      "note": "Nocturnal forest owls calling softly in quiet twilight air"
+    }
+  },
+  "ru": {
+    "0": {
+      "name": "Организм",
+      "note": "Живая генеративная гармония"
+    },
+    "1": {
+      "name": "Поющая чаша",
+      "note": "Резонансная поющая чаша"
+    },
+    "2": {
+      "name": "Храмовый колокол",
+      "note": "Колокол випассаны"
+    },
+    "3": {
+      "name": "Дождь",
+      "note": "Ровный дождь для фокуса"
+    },
+    "4": {
+      "name": "Розовый шум",
+      "note": "Записанный розовый шум"
+    },
+    "5": {
+      "name": "Белый шум",
+      "note": "Белый шум для маскировки"
+    },
+    "6": {
+      "name": "Кафе",
+      "note": "Мягкий фон кафе"
+    },
+    "7": {
+      "name": "Гроза",
+      "note": "Далёкая гроза"
+    },
+    "8": {
+      "name": "Океан",
+      "note": "Ритм океанских волн"
+    },
+    "9": {
+      "name": "Камин",
+      "note": "Потрескивание камина"
+    },
+    "10": {
+      "name": "Лес и птицы",
+      "note": "Утренний лес и птицы"
+    },
+    "11": {
+      "name": "Горный ручей",
+      "note": "Горный ручей"
+    },
+    "12": {
+      "name": "Коричневый шум",
+      "note": "Записанный коричневый шум"
+    },
+    "13": {
+      "name": "Тета 6 Гц",
+      "note": "174/180 Гц , Глубокая випассана (наушники)"
+    },
+    "14": {
+      "name": "Альфа 10 Гц",
+      "note": "216/226 Гц , Спокойный фокус (наушники)"
+    },
+    "15": {
+      "name": "Гамма 40 Гц",
+      "note": "256/296 Гц , Ясность внимания (наушники)"
+    },
+    "16": {
+      "name": "Розовый шум 1/f",
+      "note": "Калиброванный 1/f , Сон и фокус"
+    },
+    "17": {
+      "name": "Коричневый шум 1/f²",
+      "note": "Глубокий тёплый 1/f² , Спокойствие"
+    },
+    "18": {
+      "name": "Тибетские чаши",
+      "note": "Обертоны поющих чаш + мягкие удары"
+    },
+    "19": {
+      "name": "Дыхание 4-7-8",
+      "note": "Вдох 4 с , Задержка 7 с , Выдох 8 с"
+    },
+    "20": {
+      "name": "Квадрат 4-4-4-4",
+      "note": "Квадратное дыхание 4-4-4-4"
+    },
+    "21": {
+      "name": "Дельта 2 Гц",
+      "note": "136.1/138.1 Гц , Глубокий сон (наушники)"
+    },
+    "22": {
+      "name": "Гармония 432 Гц",
+      "note": "Тёплый дрон 432 Гц (без наушников)"
+    },
+    "23": {
+      "name": "Сольфеджио 528 Гц",
+      "note": "Резонанс 528 Гц (без наушников)"
+    },
+    "24": {
+      "name": "Ом 136.1 Гц",
+      "note": "Тёплый дрон Ом 136.1 Гц (танпура)"
+    },
+    "25": {
+      "name": "Ночные сверчки",
+      "note": "Тёплый ночной хор сверчков"
+    },
+    "26": {
+      "name": "Ветер в соснах",
+      "note": "Мягкий ветер в кронах сосен"
+    },
+    "27": {
+      "name": "Зимняя тишина",
+      "note": "Приглушённая зимняя тишина"
+    },
+    "28": {
+      "name": "Глубокая пещера",
+      "note": "Глубокий резонанс пещеры"
+    },
+    "29": {
+      "name": "Монастырский гонг",
+      "note": "Глубокий бронзовый гонг випассаны"
+    },
+    "30": {
+      "name": "Дыхание Анапана",
+      "note": "Мягкий ритм дыхания Анапана"
+    },
+    "31": {
+      "name": "Шуман 7.83 Гц",
+      "note": "Резонанс Шумана 7.83 Гц (наушники)"
+    },
+    "32": {
+      "name": "Изохронная тета 5.5 Гц",
+      "note": "Изохронная тета 5.5 Гц (без наушников)"
+    },
+    "33": {
+      "name": "Заземление 174 Гц",
+      "note": "Заземление 174 Гц для скана тела"
+    },
+    "34": {
+      "name": "Освобождение 396 Гц",
+      "note": "Освобождение 396 Гц (тёплый дрон)"
+    },
+    "35": {
+      "name": "SMR 14 Гц , Концентрация",
+      "note": "СМР 14 Гц , Спокойная концентрация (наушники)"
+    },
+    "36": {
+      "name": "Глубокая тета 4.5 Гц",
+      "note": "160/164.5 Гц , Глубокий инсайт (наушники)"
+    },
+    "37": {
+      "name": "Эпсилон 0.5 Гц",
+      "note": "120/120.5 Гц , Сверхглубокий покой (наушники)"
+    },
+    "38": {
+      "name": "40 Гц + розовая маска",
+      "note": "MIT 40 Гц + розовая маска 1/f (наушники)"
+    },
+    "39": {
+      "name": "Восстановление 285 Гц",
+      "note": "Восстановление 285 Гц (гармонический дрон)"
+    },
+    "40": {
+      "name": "Ясность 852 Гц",
+      "note": "Ясность 852 Гц (мягкий обертоновый пэд)"
+    },
+    "41": {
+      "name": "Хрустальная чаша",
+      "note": "Кварцевая хрустальная чаша"
+    },
+    "42": {
+      "name": "Флейта сякухати",
+      "note": "Дыхание флейты сякухати"
+    },
+    "43": {
+      "name": "Капли воды дзен",
+      "note": "Капли воды в тихой пещере"
+    },
+    "44": {
+      "name": "Глубокая танпура",
+      "note": "Классический дрон танпуры"
+    },
+    "45": {
+      "name": "Полярное сияние",
+      "note": "Арктическое сияние и тихий ветер"
+    },
+    "46": {
+      "name": "Бамбуковый дождь",
+      "note": "Дождь в бамбуковой роще"
+    },
+    "47": {
+      "name": "Полуночный океан",
+      "note": "Полуночный глубокий океан"
+    },
+    "48": {
+      "name": "Альпийский туман",
+      "note": "Высокогорный туман и воздух"
+    },
+    "49": {
+      "name": "Термальный источник",
+      "note": "Тёплый термальный источник"
+    },
+    "50": {
+      "name": "Сиси-одоси (бамбук)",
+      "note": "Японский бамбуковый фонтан и ручей"
+    },
+    "51": {
+      "name": "Бамбуковая роща Киото",
+      "note": "Ветер в высокой бамбуковой роще Киото"
+    },
+    "52": {
+      "name": "Дождь в храме",
+      "note": "Тёплый дождь по крыше храма и камням сада"
+    },
+    "53": {
+      "name": "Колокольчики фурин",
+      "note": "Хрустальные японские колокольчики фурин"
+    },
+    "54": {
+      "name": "Маленькая тибетская чаша",
+      "note": "Маленькая непальская чаша 128 мм , Высокий звон"
+    },
+    "55": {
+      "name": "Лазурный источник",
+      "note": "Лазурный горячий источник и мягкий пар"
+    },
+    "56": {
+      "name": "Ночной сад дзен",
+      "note": "Ночной японский сад, сверчки и тихий пруд"
+    },
+    "57": {
+      "name": "Утро в монастыре",
+      "note": "Горный рассвет, птицы и далёкий колокол"
+    },
+    "58": {
+      "name": "Випассана , Скан тела",
+      "note": "Осознанное сканирование тела с мягким колоколом"
+    },
+    "59": {
+      "name": "Метта , Доброта",
+      "note": "Практика любящей доброты (Метта)"
+    },
+    "60": {
+      "name": "Дзен-счёт дыхания 1-10",
+      "note": "Дзен-счёт дыхания от 1 до 10 с ритмом"
+    },
+    "61": {
+      "name": "Когерентное 5.5 с",
+      "note": "Вдох 5.5 с , Выдох 5.5 с для гармонии сердца"
+    },
+    "62": {
+      "name": "Средняя тибетская чаша",
+      "note": "Средняя непальская чаша 160 мм , Тёплый резонанс"
+    },
+    "63": {
+      "name": "Большая тибетская чаша",
+      "note": "Большая непальская чаша 301 мм , Глубокий низкий тон"
+    },
+    "64": {
+      "name": "Цветущая сакура",
+      "note": "Весенний ветер в цветущей сакуре и пение птиц"
+    },
+    "65": {
+      "name": "Ветер пустыни",
+      "note": "Открытые дюны Сахары , Живой ветер пустыни"
+    },
+    "66": {
+      "name": "Колокол Випассаны , 5 мин",
+      "note": "Чистая тишина и живой буддийский колокол каждые 5 минут"
+    },
+    "67": {
+      "name": "Нади Шодхана",
+      "note": "Поочерёдное дыхание через ноздри , Баланс нервной системы"
+    },
+    "68": {
+      "name": "Физиологический вздох",
+      "note": "Двойной вдох и длинный выдох , Быстрое снятие стресса"
+    },
+    "69": {
+      "name": "Шаматха , Гонг",
+      "note": "Живой монастырский гонг , Практика спокойного сосредоточения"
+    },
+    "70": {
+      "name": "Медитация при ходьбе",
+      "note": "Осознанный медленный шаг , Подъём , Перенос , Опора"
+    },
+    "71": {
+      "name": "Гамма 40 Гц , Без наушников",
+      "note": "Пульсация 40 Гц по методу MIT GENUS , Без наушников"
+    },
+    "72": {
+      "name": "Альфа 10 Гц , Без наушников",
+      "note": "Изохронная альфа 10 Гц , Спокойный фокус без наушников"
+    },
+    "73": {
+      "name": "Китайский гуцинь",
+      "note": "Живой китайский гуцинь , Пентатоника для снятия тревоги"
+    },
+    "74": {
+      "name": "Китайский гучжэн",
+      "note": "Акустический гучжэн , Пятиэлементная терапия"
+    },
+    "75": {
+      "name": "Мокугё и храмовое пение",
+      "note": "Буддийский мокугё и пение , Успокоение ума"
+    },
+    "76": {
+      "name": "Кедровый лес , Синрин-йоку",
+      "note": "Японский кедровый лес (Синрин-йоку) , Снижение стресса"
+    },
+    "77": {
+      "name": "Священная мантра Ом",
+      "note": "Резонансная мантра Ом , Глубокое успокоение"
+    },
+    "78": {
+      "name": "Сутра Сердца , Тибет",
+      "note": "Сутра Сердца , Тибетский монастырь"
+    },
+    "79": {
+      "name": "Глубокий монастырский Ом",
+      "note": "Глубокий монастырский Ом , Гармонизация ритма сердца"
+    },
+    "80": {
+      "name": "Классическое японское кото",
+      "note": "Классическое японское кото , Умиротворяющая пентатоника"
+    },
+    "81": {
+      "name": "Сольная бамбуковая флейта",
+      "note": "Сольная бамбуковая флейта , Спокойное дыхание"
+    },
+    "82": {
+      "name": "Китайский эрху и природа",
+      "note": "Китайский эрху и природа , Глубокое спокойствие"
+    },
+    "83": {
+      "name": "Ом Мани Падме Хум",
+      "note": "Ом Мани Падме Хум , Тибетская мантра сострадания"
+    },
+    "84": {
+      "name": "Сакура, Сакура",
+      "note": "Сакура, Сакура , Традиционная мелодия на кото"
+    },
+    "85": {
+      "name": "Чайная церемония , Струны",
+      "note": "Чайная церемония , Нежные азиатские струны"
+    },
+    "86": {
+      "name": "Пруд с лягушками",
+      "note": "Пруд с лягушками , Тёплый вечерний хор"
+    },
+    "87": {
+      "name": "Летние цикады",
+      "note": "Летние цикады , Живой ритмичный хор"
+    },
+    "88": {
+      "name": "Каменный источник Цукубаи",
+      "note": "Каменный источник Цукубаи , Киото"
+    },
+    "89": {
+      "name": "Храмовый колокол Бонсё",
+      "note": "Храмовый колокол Бонсё , Глубокий бронзовый резонанс"
+    },
+    "90": {
+      "name": "Водная арфа Суйкинкуцу",
+      "note": "Суйкинкуцу , Подземная водная арфа Японии"
+    },
+    "91": {
+      "name": "Пчёлы в цветущей сакуре",
+      "note": "Пчёлы в цветущей сакуре , Тёплое весеннее жужжание"
+    },
+    "92": {
+      "name": "Японская бамбуковая роща",
+      "note": "Японская бамбуковая роща , Мягкий шелест в сумерках"
+    },
+    "93": {
+      "name": "Медитативный колокол Киото",
+      "note": "Медитативный колокол Киото , Мягкое затухание"
+    },
+    "94": {
+      "name": "Ночные совы в сумерках",
+      "note": "Ночные совы , Тихие голоса сумеречного леса"
+    }
+  },
+  "zh": {
+    "0": {
+      "name": "有机体",
+      "note": "有机体. Living generative harmonic"
+    },
+    "1": {
+      "name": "颂钵",
+      "note": "颂钵. Warm resonant bowl"
+    },
+    "2": {
+      "name": "寺庙钟",
+      "note": "寺庙钟. Gentle Vipassana bell"
+    },
+    "3": {
+      "name": "雨",
+      "note": "雨. Steady natural rainfall"
+    },
+    "4": {
+      "name": "粉红噪声",
+      "note": "粉红噪声. Recorded 1/f noise"
+    },
+    "5": {
+      "name": "白噪声",
+      "note": "白噪声. Full-spectrum masking"
+    },
+    "6": {
+      "name": "咖啡馆",
+      "note": "咖啡馆. Soft ambient murmur"
+    },
+    "7": {
+      "name": "雷雨",
+      "note": "雷雨. Distant rolling thunder"
+    },
+    "8": {
+      "name": "海浪",
+      "note": "海浪. Rhythmic coastal surf"
+    },
+    "9": {
+      "name": "壁炉",
+      "note": "壁炉. Crackling hearth warmth"
+    },
+    "10": {
+      "name": "林中鸟鸣",
+      "note": "林中鸟鸣. Dawn woodland chorus"
+    },
+    "11": {
+      "name": "溪流",
+      "note": "溪流. Flowing mountain brook"
+    },
+    "12": {
+      "name": "棕噪声",
+      "note": "棕噪声. Recorded deep rumble"
+    },
+    "13": {
+      "name": "Theta 6 Hz",
+      "note": "Theta 6 Hz. 174/180 Hz , Deep Vipassana (headphones)"
+    },
+    "14": {
+      "name": "Alpha 10 Hz",
+      "note": "Alpha 10 Hz. 216/226 Hz , Calm focus (headphones)"
+    },
+    "15": {
+      "name": "Gamma 40 Hz",
+      "note": "Gamma 40 Hz. 256/296 Hz , Cognitive clarity (headphones)"
+    },
+    "16": {
+      "name": "粉红噪声 1/f",
+      "note": "粉红噪声 1/f. Calibrated stereo 1/f , Sleep & focus"
+    },
+    "17": {
+      "name": "棕噪声 1/f²",
+      "note": "棕噪声 1/f². Deep warm 1/f² , Calming & grounding"
+    },
+    "18": {
+      "name": "西藏颂钵",
+      "note": "西藏颂钵. Multi-partial overtones + slow strikes"
+    },
+    "19": {
+      "name": "4-7-8 呼吸",
+      "note": "4-7-8 呼吸. 4s inhale , 7s hold , 8s exhale guide"
+    },
+    "20": {
+      "name": "箱式呼吸",
+      "note": "箱式呼吸. 4-4-4-4 rhythmic breath reset"
+    },
+    "21": {
+      "name": "Delta 2 Hz",
+      "note": "Delta 2 Hz. 136.1/138.1 Hz Om , Deep sleep (headphones)"
+    },
+    "22": {
+      "name": "432 Hz 和声",
+      "note": "432 Hz 和声. Warm 432 Hz acoustic drone (no headphones)"
+    },
+    "23": {
+      "name": "528 Hz 索尔费吉欧",
+      "note": "528 Hz 索尔费吉欧. 528 Hz harmonic resonance (no headphones)"
+    },
+    "24": {
+      "name": "神圣 Om 136.1 Hz",
+      "note": "神圣 Om 136.1 Hz. Warm tanpura Om drone (no headphones)"
+    },
+    "25": {
+      "name": "夜蟋蟀",
+      "note": "夜蟋蟀. Gentle nocturnal cricket chorus"
+    },
+    "26": {
+      "name": "松林风",
+      "note": "松林风. Soft wind through pine canopy"
+    },
+    "27": {
+      "name": "冬日寂静",
+      "note": "冬日寂静. Muffled winter snowfall hush"
+    },
+    "28": {
+      "name": "深洞",
+      "note": "深洞. Subterranean acoustic resonance"
+    },
+    "29": {
+      "name": "寺院锣",
+      "note": "寺院锣. Deep bronze Vipassana gong"
+    },
+    "30": {
+      "name": "安那般那呼吸",
+      "note": "安那般那呼吸. Gentle nostril-breath acoustic pacer"
+    },
+    "31": {
+      "name": "Schumann 7.83 Hz",
+      "note": "Schumann 7.83 Hz. Earth ELF resonance (headphones)"
+    },
+    "32": {
+      "name": "等时 Theta 5.5 Hz",
+      "note": "等时 Theta 5.5 Hz. Deep theta pulse (no headphones)"
+    },
+    "33": {
+      "name": "174 Hz 扎根",
+      "note": "174 Hz 扎根. Low body-scan grounding drone"
+    },
+    "34": {
+      "name": "396 Hz 释放",
+      "note": "396 Hz 释放. Warm tension-release harmonic drone"
+    },
+    "35": {
+      "name": "SMR 14 Hz 专注",
+      "note": "SMR 14 Hz 专注. 14 Hz sensorimotor rhythm , Calm sustained attention (headphones)"
+    },
+    "36": {
+      "name": "深度 Theta 4.5 Hz",
+      "note": "深度 Theta 4.5 Hz. 160/164.5 Hz , Deep Vipassana insight (headphones)"
+    },
+    "37": {
+      "name": "Epsilon 0.5 Hz",
+      "note": "Epsilon 0.5 Hz. 120/120.5 Hz , Ultra-deep stillness (headphones)"
+    },
+    "38": {
+      "name": "40 Hz 加粉红掩蔽",
+      "note": "40 Hz 加粉红掩蔽. MIT GENUS 40 Hz + 1/f pink mask (headphones)"
+    },
+    "39": {
+      "name": "285 Hz 修复",
+      "note": "285 Hz 修复. Warm 285 Hz harmonic overtone drone"
+    },
+    "40": {
+      "name": "852 Hz 清明",
+      "note": "852 Hz 清明. Soft warm crystalline 852 Hz overtone pad"
+    },
+    "41": {
+      "name": "水晶钵",
+      "note": "水晶钵. Pure quartz singing bowl with lush decay"
+    },
+    "42": {
+      "name": "尺八呼吸",
+      "note": "尺八呼吸. Zen bamboo flute airy pentatonic drone"
+    },
+    "43": {
+      "name": "禅意水滴",
+      "note": "禅意水滴. Resonant cavern water droplets"
+    },
+    "44": {
+      "name": "深沉坦普拉",
+      "note": "深沉坦普拉. Classic Sa-Pa-Sa-Sa jawari drone"
+    },
+    "45": {
+      "name": "北极光",
+      "note": "北极光. Sub-zero stratospheric wind & shimmer"
+    },
+    "46": {
+      "name": "竹林雨",
+      "note": "竹林雨. Crisp rainfall on hollow bamboo leaves"
+    },
+    "47": {
+      "name": "午夜海洋",
+      "note": "午夜海洋. Slow heavy deep-bass nocturnal swells"
+    },
+    "48": {
+      "name": "高山雾",
+      "note": "高山雾. High-altitude quiet mountain air"
+    },
+    "49": {
+      "name": "温泉",
+      "note": "温泉. Warm subterranean mineral water flow"
+    },
+    "50": {
+      "name": "添水",
+      "note": "添水. Japanese bamboo water fountain clack & trickle"
+    },
+    "51": {
+      "name": "京都竹林",
+      "note": "京都竹林. Gentle breeze rustling tall Kyoto bamboo stalks"
+    },
+    "52": {
+      "name": "寺顶雨",
+      "note": "寺顶雨. Warm rain on wooden temple eaves & garden stones"
+    },
+    "53": {
+      "name": "风铃",
+      "note": "风铃. Crystalline Japanese glass chimes in summer breeze"
+    },
+    "54": {
+      "name": "小西藏颂钵",
+      "note": "小西藏颂钵. 128 mm hand-forged Nepalese bowl , High crystalline overtones"
+    },
+    "55": {
+      "name": "碧蓝温泉",
+      "note": "碧蓝温泉. Gentle bubbling azure geothermal mineral pool"
+    },
+    "56": {
+      "name": "禅园夜色",
+      "note": "禅园夜色. Summer evening crickets, pond ripples & cicadas"
+    },
+    "57": {
+      "name": "寺院清晨",
+      "note": "寺院清晨. Mountain dawn wind, birdsong & distant temple bell"
+    },
+    "58": {
+      "name": "内观身体扫描",
+      "note": "内观身体扫描. Mindful head-to-toe body scan with meditation bell"
+    },
+    "59": {
+      "name": "慈心观",
+      "note": "慈心观. Warm loving-kindness practice & gentle prompts"
+    },
+    "60": {
+      "name": "禅修数息 1-10",
+      "note": "禅修数息 1-10. Classic Susokukan counting 1-10 with breath pacer"
+    },
+    "61": {
+      "name": "共振呼吸 5.5 秒",
+      "note": "共振呼吸 5.5 秒. 5.5s inhale , 5.5s exhale heart-rate coherence"
+    },
+    "62": {
+      "name": "中西藏颂钵",
+      "note": "中西藏颂钵. 160 mm hand-forged Nepalese bowl , Warm balanced resonance"
+    },
+    "63": {
+      "name": "大西藏颂钵",
+      "note": "大西藏颂钵. 301 mm hand-forged Nepalese bowl , Deep low fundamental"
+    },
+    "64": {
+      "name": "樱花",
+      "note": "樱花. Spring cherry blossom breeze & gentle morning birdsong"
+    },
+    "65": {
+      "name": "沙漠风",
+      "note": "沙漠风. Open Sahara dunes , Natural acoustic desert wind"
+    },
+    "66": {
+      "name": "内观间隔钟 5 分钟",
+      "note": "内观间隔钟 5 分钟. Pure silence with real Buddhist bell every 5 minutes"
+    },
+    "67": {
+      "name": "左右鼻孔呼吸",
+      "note": "左右鼻孔呼吸. Alternate-nostril pranayama , Calm autonomic balance"
+    },
+    "68": {
+      "name": "生理叹息",
+      "note": "生理叹息. Stanford double-inhale + long exhale , Rapid stress reset"
+    },
+    "69": {
+      "name": "奢摩他锣",
+      "note": "奢摩他锣. Real bronze monastery gong , Calm-abiding single focus"
+    },
+    "70": {
+      "name": "经行",
+      "note": "经行. Mindful slow step cadence , Lift , Move , Place"
+    },
+    "71": {
+      "name": "Gamma 40 Hz 脉冲 无需耳机",
+      "note": "Gamma 40 Hz 脉冲 无需耳机. MIT GENUS-style 40 Hz auditory pulse , Works on speakers"
+    },
+    "72": {
+      "name": "Alpha 10 Hz 等时 无需耳机",
+      "note": "Alpha 10 Hz 等时 无需耳机. 10 Hz ASSR calm-focus pulse , Works on speakers"
+    },
+    "73": {
+      "name": "中国古琴",
+      "note": "中国古琴. Real pentatonic Guqin zither"
+    },
+    "74": {
+      "name": "中国古筝",
+      "note": "中国古筝. Solo acoustic Guzheng"
+    },
+    "75": {
+      "name": "木鱼与诵经",
+      "note": "木鱼与诵经. Japanese wooden fish drum & temple chanting"
+    },
+    "76": {
+      "name": "日本杉林",
+      "note": "日本杉林. Real forest bathing (Shinrin-yoku)"
+    },
+    "77": {
+      "name": "神圣 Om 唱诵",
+      "note": "神圣 Om 唱诵. Layered resonant Om mantra"
+    },
+    "78": {
+      "name": "心经 藏传",
+      "note": "心经 藏传. Authentic Tibetan monastery Prajna Paramita chanting"
+    },
+    "79": {
+      "name": "深沉寺院 Om",
+      "note": "深沉寺院 Om. Deep monastic overtone Om drone"
+    },
+    "80": {
+      "name": "日本筝",
+      "note": "日本筝. Traditional solo acoustic Koto"
+    },
+    "81": {
+      "name": "竹笛独奏",
+      "note": "竹笛独奏. Soft acoustic bamboo flute , Slow meditative breath"
+    },
+    "82": {
+      "name": "二胡与自然",
+      "note": "二胡与自然. Lyrical solo Erhu over soft forest rain"
+    },
+    "83": {
+      "name": "六字大明咒",
+      "note": "六字大明咒. Authentic Tibetan compassion mantra , Quiet focus"
+    },
+    "84": {
+      "name": "樱花 樱花",
+      "note": "樱花 樱花. Traditional Japanese cherry blossom Koto melody"
+    },
+    "85": {
+      "name": "茶席弦音",
+      "note": "茶席弦音. Delicate Asian strings for tea ceremony & mindful stillness"
+    },
+    "86": {
+      "name": "暮色蛙塘",
+      "note": "暮色蛙塘. Warm natural pond frog chorus at twilight"
+    },
+    "87": {
+      "name": "盛夏蝉鸣",
+      "note": "盛夏蝉鸣. Bright rhythmic East Asian summer cicada chorus"
+    },
+    "88": {
+      "name": "蹲踞石钵",
+      "note": "蹲踞石钵. Real Kyoto temple stone basin , Gentle rhythmic water flow"
+    },
+    "89": {
+      "name": "梵钟",
+      "note": "梵钟. Zenkō-ji bronze temple bell , Deep monumental resonance"
+    },
+    "90": {
+      "name": "水琴窟",
+      "note": "水琴窟. Subterranean ceramic water harp , Crystalline Japanese drops"
+    },
+    "91": {
+      "name": "春花蜜蜂",
+      "note": "春花蜜蜂. Warm gentle hum of honeybees among blooming cherry blossoms"
+    },
+    "92": {
+      "name": "日本竹林",
+      "note": "日本竹林. Swaying bamboo stalks & quiet twilight rustle in Shiga"
+    },
+    "93": {
+      "name": "京都禅钟",
+      "note": "京都禅钟. Resonant Zen meditation bell , Serene temple decay"
+    },
+    "94": {
+      "name": "山间暮枭",
+      "note": "山间暮枭. Nocturnal forest owls calling softly in quiet twilight air"
+    }
+  },
+  "ko": {
+    "0": {
+      "name": "오가니즘",
+      "note": "오가니즘. Living generative harmonic"
+    },
+    "1": {
+      "name": "싱잉볼",
+      "note": "싱잉볼. Warm resonant bowl"
+    },
+    "2": {
+      "name": "사찰 종",
+      "note": "사찰 종. Gentle Vipassana bell"
+    },
+    "3": {
+      "name": "비",
+      "note": "비. Steady natural rainfall"
+    },
+    "4": {
+      "name": "핑크 노이즈",
+      "note": "핑크 노이즈. Recorded 1/f noise"
+    },
+    "5": {
+      "name": "화이트 노이즈",
+      "note": "화이트 노이즈. Full-spectrum masking"
+    },
+    "6": {
+      "name": "카페",
+      "note": "카페. Soft ambient murmur"
+    },
+    "7": {
+      "name": "뇌우",
+      "note": "뇌우. Distant rolling thunder"
+    },
+    "8": {
+      "name": "파도",
+      "note": "파도. Rhythmic coastal surf"
+    },
+    "9": {
+      "name": "벽난로",
+      "note": "벽난로. Crackling hearth warmth"
+    },
+    "10": {
+      "name": "숲의 새",
+      "note": "숲의 새. Dawn woodland chorus"
+    },
+    "11": {
+      "name": "시냇물",
+      "note": "시냇물. Flowing mountain brook"
+    },
+    "12": {
+      "name": "브라운 노이즈",
+      "note": "브라운 노이즈. Recorded deep rumble"
+    },
+    "13": {
+      "name": "Theta 6 Hz",
+      "note": "Theta 6 Hz. 174/180 Hz , Deep Vipassana (headphones)"
+    },
+    "14": {
+      "name": "Alpha 10 Hz",
+      "note": "Alpha 10 Hz. 216/226 Hz , Calm focus (headphones)"
+    },
+    "15": {
+      "name": "Gamma 40 Hz",
+      "note": "Gamma 40 Hz. 256/296 Hz , Cognitive clarity (headphones)"
+    },
+    "16": {
+      "name": "핑크 노이즈 1/f",
+      "note": "핑크 노이즈 1/f. Calibrated stereo 1/f , Sleep & focus"
+    },
+    "17": {
+      "name": "브라운 노이즈 1/f²",
+      "note": "브라운 노이즈 1/f². Deep warm 1/f² , Calming & grounding"
+    },
+    "18": {
+      "name": "티베트 싱잉볼",
+      "note": "티베트 싱잉볼. Multi-partial overtones + slow strikes"
+    },
+    "19": {
+      "name": "4-7-8 호흡",
+      "note": "4-7-8 호흡. 4s inhale , 7s hold , 8s exhale guide"
+    },
+    "20": {
+      "name": "박스 호흡",
+      "note": "박스 호흡. 4-4-4-4 rhythmic breath reset"
+    },
+    "21": {
+      "name": "Delta 2 Hz",
+      "note": "Delta 2 Hz. 136.1/138.1 Hz Om , Deep sleep (headphones)"
+    },
+    "22": {
+      "name": "432 Hz 화성",
+      "note": "432 Hz 화성. Warm 432 Hz acoustic drone (no headphones)"
+    },
+    "23": {
+      "name": "528 Hz 솔페지오",
+      "note": "528 Hz 솔페지오. 528 Hz harmonic resonance (no headphones)"
+    },
+    "24": {
+      "name": "신성한 Om 136.1 Hz",
+      "note": "신성한 Om 136.1 Hz. Warm tanpura Om drone (no headphones)"
+    },
+    "25": {
+      "name": "밤 귀뚜라미",
+      "note": "밤 귀뚜라미. Gentle nocturnal cricket chorus"
+    },
+    "26": {
+      "name": "소나무 바람",
+      "note": "소나무 바람. Soft wind through pine canopy"
+    },
+    "27": {
+      "name": "겨울 고요",
+      "note": "겨울 고요. Muffled winter snowfall hush"
+    },
+    "28": {
+      "name": "깊은 동굴",
+      "note": "깊은 동굴. Subterranean acoustic resonance"
+    },
+    "29": {
+      "name": "수도원 징",
+      "note": "수도원 징. Deep bronze Vipassana gong"
+    },
+    "30": {
+      "name": "아나빠나 호흡",
+      "note": "아나빠나 호흡. Gentle nostril-breath acoustic pacer"
+    },
+    "31": {
+      "name": "Schumann 7.83 Hz",
+      "note": "Schumann 7.83 Hz. Earth ELF resonance (headphones)"
+    },
+    "32": {
+      "name": "등시 Theta 5.5 Hz",
+      "note": "등시 Theta 5.5 Hz. Deep theta pulse (no headphones)"
+    },
+    "33": {
+      "name": "174 Hz 그라운딩",
+      "note": "174 Hz 그라운딩. Low body-scan grounding drone"
+    },
+    "34": {
+      "name": "396 Hz 이완",
+      "note": "396 Hz 이완. Warm tension-release harmonic drone"
+    },
+    "35": {
+      "name": "SMR 14 Hz 집중",
+      "note": "SMR 14 Hz 집중. 14 Hz sensorimotor rhythm , Calm sustained attention (headphones)"
+    },
+    "36": {
+      "name": "깊은 Theta 4.5 Hz",
+      "note": "깊은 Theta 4.5 Hz. 160/164.5 Hz , Deep Vipassana insight (headphones)"
+    },
+    "37": {
+      "name": "Epsilon 0.5 Hz",
+      "note": "Epsilon 0.5 Hz. 120/120.5 Hz , Ultra-deep stillness (headphones)"
+    },
+    "38": {
+      "name": "40 Hz와 핑크 마스크",
+      "note": "40 Hz와 핑크 마스크. MIT GENUS 40 Hz + 1/f pink mask (headphones)"
+    },
+    "39": {
+      "name": "285 Hz 회복",
+      "note": "285 Hz 회복. Warm 285 Hz harmonic overtone drone"
+    },
+    "40": {
+      "name": "852 Hz 맑음",
+      "note": "852 Hz 맑음. Soft warm crystalline 852 Hz overtone pad"
+    },
+    "41": {
+      "name": "크리스털 볼",
+      "note": "크리스털 볼. Pure quartz singing bowl with lush decay"
+    },
+    "42": {
+      "name": "샤쿠하치 호흡",
+      "note": "샤쿠하치 호흡. Zen bamboo flute airy pentatonic drone"
+    },
+    "43": {
+      "name": "선 물방울",
+      "note": "선 물방울. Resonant cavern water droplets"
+    },
+    "44": {
+      "name": "깊은 탄푸라",
+      "note": "깊은 탄푸라. Classic Sa-Pa-Sa-Sa jawari drone"
+    },
+    "45": {
+      "name": "북극 오로라",
+      "note": "북극 오로라. Sub-zero stratospheric wind & shimmer"
+    },
+    "46": {
+      "name": "대나무 비",
+      "note": "대나무 비. Crisp rainfall on hollow bamboo leaves"
+    },
+    "47": {
+      "name": "한밤의 바다",
+      "note": "한밤의 바다. Slow heavy deep-bass nocturnal swells"
+    },
+    "48": {
+      "name": "고산 안개",
+      "note": "고산 안개. High-altitude quiet mountain air"
+    },
+    "49": {
+      "name": "온천",
+      "note": "온천. Warm subterranean mineral water flow"
+    },
+    "50": {
+      "name": "시시오도시",
+      "note": "시시오도시. Japanese bamboo water fountain clack & trickle"
+    },
+    "51": {
+      "name": "교토 대나무 숲",
+      "note": "교토 대나무 숲. Gentle breeze rustling tall Kyoto bamboo stalks"
+    },
+    "52": {
+      "name": "절 지붕 빗소리",
+      "note": "절 지붕 빗소리. Warm rain on wooden temple eaves & garden stones"
+    },
+    "53": {
+      "name": "풍경",
+      "note": "풍경. Crystalline Japanese glass chimes in summer breeze"
+    },
+    "54": {
+      "name": "작은 티베트 싱잉볼",
+      "note": "작은 티베트 싱잉볼. 128 mm hand-forged Nepalese bowl , High crystalline overtones"
+    },
+    "55": {
+      "name": "푸른 온천",
+      "note": "푸른 온천. Gentle bubbling azure geothermal mineral pool"
+    },
+    "56": {
+      "name": "선원 밤",
+      "note": "선원 밤. Summer evening crickets, pond ripples & cicadas"
+    },
+    "57": {
+      "name": "수도원 아침",
+      "note": "수도원 아침. Mountain dawn wind, birdsong & distant temple bell"
+    },
+    "58": {
+      "name": "위빠사나 바디스캔",
+      "note": "위빠사나 바디스캔. Mindful head-to-toe body scan with meditation bell"
+    },
+    "59": {
+      "name": "멧타 수행",
+      "note": "멧타 수행. Warm loving-kindness practice & gentle prompts"
+    },
+    "60": {
+      "name": "선 호흡 세기 1-10",
+      "note": "선 호흡 세기 1-10. Classic Susokukan counting 1-10 with breath pacer"
+    },
+    "61": {
+      "name": "공명 호흡 5.5초",
+      "note": "공명 호흡 5.5초. 5.5s inhale , 5.5s exhale heart-rate coherence"
+    },
+    "62": {
+      "name": "중간 티베트 싱잉볼",
+      "note": "중간 티베트 싱잉볼. 160 mm hand-forged Nepalese bowl , Warm balanced resonance"
+    },
+    "63": {
+      "name": "큰 티베트 싱잉볼",
+      "note": "큰 티베트 싱잉볼. 301 mm hand-forged Nepalese bowl , Deep low fundamental"
+    },
+    "64": {
+      "name": "벚꽃",
+      "note": "벚꽃. Spring cherry blossom breeze & gentle morning birdsong"
+    },
+    "65": {
+      "name": "사막 바람",
+      "note": "사막 바람. Open Sahara dunes , Natural acoustic desert wind"
+    },
+    "66": {
+      "name": "위빠사나 간격 종 5분",
+      "note": "위빠사나 간격 종 5분. Pure silence with real Buddhist bell every 5 minutes"
+    },
+    "67": {
+      "name": "나디 쇼다나",
+      "note": "나디 쇼다나. Alternate-nostril pranayama , Calm autonomic balance"
+    },
+    "68": {
+      "name": "생리 한숨",
+      "note": "생리 한숨. Stanford double-inhale + long exhale , Rapid stress reset"
+    },
+    "69": {
+      "name": "사마타 징",
+      "note": "사마타 징. Real bronze monastery gong , Calm-abiding single focus"
+    },
+    "70": {
+      "name": "걷기 명상",
+      "note": "걷기 명상. Mindful slow step cadence , Lift , Move , Place"
+    },
+    "71": {
+      "name": "Gamma 40 Hz 펄스 헤드폰 없이",
+      "note": "Gamma 40 Hz 펄스 헤드폰 없이. MIT GENUS-style 40 Hz auditory pulse , Works on speakers"
+    },
+    "72": {
+      "name": "Alpha 10 Hz 등시 헤드폰 없이",
+      "note": "Alpha 10 Hz 등시 헤드폰 없이. 10 Hz ASSR calm-focus pulse , Works on speakers"
+    },
+    "73": {
+      "name": "중국 고금",
+      "note": "중국 고금. Real pentatonic Guqin zither"
+    },
+    "74": {
+      "name": "중국 고쟁",
+      "note": "중국 고쟁. Solo acoustic Guzheng"
+    },
+    "75": {
+      "name": "목탁과 독경",
+      "note": "목탁과 독경. Japanese wooden fish drum & temple chanting"
+    },
+    "76": {
+      "name": "일본 삼나무 숲",
+      "note": "일본 삼나무 숲. Real forest bathing (Shinrin-yoku)"
+    },
+    "77": {
+      "name": "신성한 Om 염송",
+      "note": "신성한 Om 염송. Layered resonant Om mantra"
+    },
+    "78": {
+      "name": "반야심경 티베트",
+      "note": "반야심경 티베트. Authentic Tibetan monastery Prajna Paramita chanting"
+    },
+    "79": {
+      "name": "깊은 수도원 Om",
+      "note": "깊은 수도원 Om. Deep monastic overtone Om drone"
+    },
+    "80": {
+      "name": "일본 고토",
+      "note": "일본 고토. Traditional solo acoustic Koto"
+    },
+    "81": {
+      "name": "대나무 피리 독주",
+      "note": "대나무 피리 독주. Soft acoustic bamboo flute , Slow meditative breath"
+    },
+    "82": {
+      "name": "얼후와 자연",
+      "note": "얼후와 자연. Lyrical solo Erhu over soft forest rain"
+    },
+    "83": {
+      "name": "옴 마니 반메 훔",
+      "note": "옴 마니 반메 훔. Authentic Tibetan compassion mantra , Quiet focus"
+    },
+    "84": {
+      "name": "사쿠라 사쿠라",
+      "note": "사쿠라 사쿠라. Traditional Japanese cherry blossom Koto melody"
+    },
+    "85": {
+      "name": "다도 현악",
+      "note": "다도 현악. Delicate Asian strings for tea ceremony & mindful stillness"
+    },
+    "86": {
+      "name": "저녁 개구리 연못",
+      "note": "저녁 개구리 연못. Warm natural pond frog chorus at twilight"
+    },
+    "87": {
+      "name": "한여름 매미",
+      "note": "한여름 매미. Bright rhythmic East Asian summer cicada chorus"
+    },
+    "88": {
+      "name": "쓰쿠바이 돌확",
+      "note": "쓰쿠바이 돌확. Real Kyoto temple stone basin , Gentle rhythmic water flow"
+    },
+    "89": {
+      "name": "범종",
+      "note": "범종. Zenkō-ji bronze temple bell , Deep monumental resonance"
+    },
+    "90": {
+      "name": "수킨쿠츠",
+      "note": "수킨쿠츠. Subterranean ceramic water harp , Crystalline Japanese drops"
+    },
+    "91": {
+      "name": "봄꽃 꿀벌",
+      "note": "봄꽃 꿀벌. Warm gentle hum of honeybees among blooming cherry blossoms"
+    },
+    "92": {
+      "name": "일본 대나무 숲",
+      "note": "일본 대나무 숲. Swaying bamboo stalks & quiet twilight rustle in Shiga"
+    },
+    "93": {
+      "name": "교토 명상 종",
+      "note": "교토 명상 종. Resonant Zen meditation bell , Serene temple decay"
+    },
+    "94": {
+      "name": "산속 황혼 올빼미",
+      "note": "산속 황혼 올빼미. Nocturnal forest owls calling softly in quiet twilight air"
+    }
+  },
+  "es": {
+    "0": {
+      "name": "Organismo",
+      "note": "Organismo. Living generative harmonic"
+    },
+    "1": {
+      "name": "Cuenco tibetano",
+      "note": "Cuenco tibetano. Warm resonant bowl"
+    },
+    "2": {
+      "name": "Campana del templo",
+      "note": "Campana del templo. Gentle Vipassana bell"
+    },
+    "3": {
+      "name": "Lluvia",
+      "note": "Lluvia. Steady natural rainfall"
+    },
+    "4": {
+      "name": "Ruido rosa",
+      "note": "Ruido rosa. Recorded 1/f noise"
+    },
+    "5": {
+      "name": "Ruido blanco",
+      "note": "Ruido blanco. Full-spectrum masking"
+    },
+    "6": {
+      "name": "Café",
+      "note": "Café. Soft ambient murmur"
+    },
+    "7": {
+      "name": "Tormenta",
+      "note": "Tormenta. Distant rolling thunder"
+    },
+    "8": {
+      "name": "Olas del mar",
+      "note": "Olas del mar. Rhythmic coastal surf"
+    },
+    "9": {
+      "name": "Chimenea",
+      "note": "Chimenea. Crackling hearth warmth"
+    },
+    "10": {
+      "name": "Aves del bosque",
+      "note": "Aves del bosque. Dawn woodland chorus"
+    },
+    "11": {
+      "name": "Arroyo",
+      "note": "Arroyo. Flowing mountain brook"
+    },
+    "12": {
+      "name": "Ruido marrón",
+      "note": "Ruido marrón. Recorded deep rumble"
+    },
+    "13": {
+      "name": "Theta 6 Hz",
+      "note": "Theta 6 Hz. 174/180 Hz , Deep Vipassana (headphones)"
+    },
+    "14": {
+      "name": "Alpha 10 Hz",
+      "note": "Alpha 10 Hz. 216/226 Hz , Calm focus (headphones)"
+    },
+    "15": {
+      "name": "Gamma 40 Hz",
+      "note": "Gamma 40 Hz. 256/296 Hz , Cognitive clarity (headphones)"
+    },
+    "16": {
+      "name": "Ruido rosa 1/f",
+      "note": "Ruido rosa 1/f. Calibrated stereo 1/f , Sleep & focus"
+    },
+    "17": {
+      "name": "Ruido marrón 1/f²",
+      "note": "Ruido marrón 1/f². Deep warm 1/f² , Calming & grounding"
+    },
+    "18": {
+      "name": "Cuencos tibetanos",
+      "note": "Cuencos tibetanos. Multi-partial overtones + slow strikes"
+    },
+    "19": {
+      "name": "Respiración 4-7-8",
+      "note": "Respiración 4-7-8. 4s inhale , 7s hold , 8s exhale guide"
+    },
+    "20": {
+      "name": "Respiración en caja",
+      "note": "Respiración en caja. 4-4-4-4 rhythmic breath reset"
+    },
+    "21": {
+      "name": "Delta 2 Hz",
+      "note": "Delta 2 Hz. 136.1/138.1 Hz Om , Deep sleep (headphones)"
+    },
+    "22": {
+      "name": "Armónico 432 Hz",
+      "note": "Armónico 432 Hz. Warm 432 Hz acoustic drone (no headphones)"
+    },
+    "23": {
+      "name": "Solfeo 528 Hz",
+      "note": "Solfeo 528 Hz. 528 Hz harmonic resonance (no headphones)"
+    },
+    "24": {
+      "name": "Om sagrado 136.1 Hz",
+      "note": "Om sagrado 136.1 Hz. Warm tanpura Om drone (no headphones)"
+    },
+    "25": {
+      "name": "Grillos nocturnos",
+      "note": "Grillos nocturnos. Gentle nocturnal cricket chorus"
+    },
+    "26": {
+      "name": "Viento entre pinos",
+      "note": "Viento entre pinos. Soft wind through pine canopy"
+    },
+    "27": {
+      "name": "Silencio de invierno",
+      "note": "Silencio de invierno. Muffled winter snowfall hush"
+    },
+    "28": {
+      "name": "Cueva profunda",
+      "note": "Cueva profunda. Subterranean acoustic resonance"
+    },
+    "29": {
+      "name": "Gong del monasterio",
+      "note": "Gong del monasterio. Deep bronze Vipassana gong"
+    },
+    "30": {
+      "name": "Respiración Anapana",
+      "note": "Respiración Anapana. Gentle nostril-breath acoustic pacer"
+    },
+    "31": {
+      "name": "Schumann 7.83 Hz",
+      "note": "Schumann 7.83 Hz. Earth ELF resonance (headphones)"
+    },
+    "32": {
+      "name": "Theta isocrónico 5.5 Hz",
+      "note": "Theta isocrónico 5.5 Hz. Deep theta pulse (no headphones)"
+    },
+    "33": {
+      "name": "174 Hz de arraigo",
+      "note": "174 Hz de arraigo. Low body-scan grounding drone"
+    },
+    "34": {
+      "name": "396 Hz de soltar",
+      "note": "396 Hz de soltar. Warm tension-release harmonic drone"
+    },
+    "35": {
+      "name": "Enfoque SMR 14 Hz",
+      "note": "Enfoque SMR 14 Hz. 14 Hz sensorimotor rhythm , Calm sustained attention (headphones)"
+    },
+    "36": {
+      "name": "Theta profundo 4.5 Hz",
+      "note": "Theta profundo 4.5 Hz. 160/164.5 Hz , Deep Vipassana insight (headphones)"
+    },
+    "37": {
+      "name": "Epsilon 0.5 Hz",
+      "note": "Epsilon 0.5 Hz. 120/120.5 Hz , Ultra-deep stillness (headphones)"
+    },
+    "38": {
+      "name": "40 Hz con máscara rosa",
+      "note": "40 Hz con máscara rosa. MIT GENUS 40 Hz + 1/f pink mask (headphones)"
+    },
+    "39": {
+      "name": "285 Hz de restauración",
+      "note": "285 Hz de restauración. Warm 285 Hz harmonic overtone drone"
+    },
+    "40": {
+      "name": "852 Hz de claridad",
+      "note": "852 Hz de claridad. Soft warm crystalline 852 Hz overtone pad"
+    },
+    "41": {
+      "name": "Cuenco de cristal",
+      "note": "Cuenco de cristal. Pure quartz singing bowl with lush decay"
+    },
+    "42": {
+      "name": "Aliento de shakuhachi",
+      "note": "Aliento de shakuhachi. Zen bamboo flute airy pentatonic drone"
+    },
+    "43": {
+      "name": "Gota de agua zen",
+      "note": "Gota de agua zen. Resonant cavern water droplets"
+    },
+    "44": {
+      "name": "Tanpura profunda",
+      "note": "Tanpura profunda. Classic Sa-Pa-Sa-Sa jawari drone"
+    },
+    "45": {
+      "name": "Aurora ártica",
+      "note": "Aurora ártica. Sub-zero stratospheric wind & shimmer"
+    },
+    "46": {
+      "name": "Lluvia en bambú",
+      "note": "Lluvia en bambú. Crisp rainfall on hollow bamboo leaves"
+    },
+    "47": {
+      "name": "Océano de medianoche",
+      "note": "Océano de medianoche. Slow heavy deep-bass nocturnal swells"
+    },
+    "48": {
+      "name": "Niebla alpina",
+      "note": "Niebla alpina. High-altitude quiet mountain air"
+    },
+    "49": {
+      "name": "Manantial termal",
+      "note": "Manantial termal. Warm subterranean mineral water flow"
+    },
+    "50": {
+      "name": "Shishi-odoshi",
+      "note": "Shishi-odoshi. Japanese bamboo water fountain clack & trickle"
+    },
+    "51": {
+      "name": "Bosque de bambú de Kioto",
+      "note": "Bosque de bambú de Kioto. Gentle breeze rustling tall Kyoto bamboo stalks"
+    },
+    "52": {
+      "name": "Lluvia en el tejado del templo",
+      "note": "Lluvia en el tejado del templo. Warm rain on wooden temple eaves & garden stones"
+    },
+    "53": {
+      "name": "Campanillas Fūrin",
+      "note": "Campanillas Fūrin. Crystalline Japanese glass chimes in summer breeze"
+    },
+    "54": {
+      "name": "Cuenco tibetano pequeño",
+      "note": "Cuenco tibetano pequeño. 128 mm hand-forged Nepalese bowl , High crystalline overtones"
+    },
+    "55": {
+      "name": "Manantial azul de onsen",
+      "note": "Manantial azul de onsen. Gentle bubbling azure geothermal mineral pool"
+    },
+    "56": {
+      "name": "Noche en el jardín zen",
+      "note": "Noche en el jardín zen. Summer evening crickets, pond ripples & cicadas"
+    },
+    "57": {
+      "name": "Mañana en el monasterio",
+      "note": "Mañana en el monasterio. Mountain dawn wind, birdsong & distant temple bell"
+    },
+    "58": {
+      "name": "Escaneo corporal Vipassana",
+      "note": "Escaneo corporal Vipassana. Mindful head-to-toe body scan with meditation bell"
+    },
+    "59": {
+      "name": "Metta Bhavana",
+      "note": "Metta Bhavana. Warm loving-kindness practice & gentle prompts"
+    },
+    "60": {
+      "name": "Conteo zen de la respiración 1-10",
+      "note": "Conteo zen de la respiración 1-10. Classic Susokukan counting 1-10 with breath pacer"
+    },
+    "61": {
+      "name": "Respiración coherente 5.5 s",
+      "note": "Respiración coherente 5.5 s. 5.5s inhale , 5.5s exhale heart-rate coherence"
+    },
+    "62": {
+      "name": "Cuenco tibetano mediano",
+      "note": "Cuenco tibetano mediano. 160 mm hand-forged Nepalese bowl , Warm balanced resonance"
+    },
+    "63": {
+      "name": "Cuenco tibetano grande",
+      "note": "Cuenco tibetano grande. 301 mm hand-forged Nepalese bowl , Deep low fundamental"
+    },
+    "64": {
+      "name": "Flor de sakura",
+      "note": "Flor de sakura. Spring cherry blossom breeze & gentle morning birdsong"
+    },
+    "65": {
+      "name": "Viento del desierto",
+      "note": "Viento del desierto. Open Sahara dunes , Natural acoustic desert wind"
+    },
+    "66": {
+      "name": "Campana de intervalo Vipassana (5 min)",
+      "note": "Campana de intervalo Vipassana (5 min). Pure silence with real Buddhist bell every 5 minutes"
+    },
+    "67": {
+      "name": "Nadi Shodhana",
+      "note": "Nadi Shodhana. Alternate-nostril pranayama , Calm autonomic balance"
+    },
+    "68": {
+      "name": "Suspiro fisiológico",
+      "note": "Suspiro fisiológico. Stanford double-inhale + long exhale , Rapid stress reset"
+    },
+    "69": {
+      "name": "Gong Shamatha",
+      "note": "Gong Shamatha. Real bronze monastery gong , Calm-abiding single focus"
+    },
+    "70": {
+      "name": "Meditación caminando (Chankrama)",
+      "note": "Meditación caminando (Chankrama). Mindful slow step cadence , Lift , Move , Place"
+    },
+    "71": {
+      "name": "Pulso Gamma 40 Hz (sin auriculares)",
+      "note": "Pulso Gamma 40 Hz (sin auriculares). MIT GENUS-style 40 Hz auditory pulse , Works on speakers"
+    },
+    "72": {
+      "name": "Alpha 10 Hz isocrónico (sin auriculares)",
+      "note": "Alpha 10 Hz isocrónico (sin auriculares). 10 Hz ASSR calm-focus pulse , Works on speakers"
+    },
+    "73": {
+      "name": "Guqin chino",
+      "note": "Guqin chino. Real pentatonic Guqin zither"
+    },
+    "74": {
+      "name": "Guzheng chino",
+      "note": "Guzheng chino. Solo acoustic Guzheng"
+    },
+    "75": {
+      "name": "Mokugyo y canto budista",
+      "note": "Mokugyo y canto budista. Japanese wooden fish drum & temple chanting"
+    },
+    "76": {
+      "name": "Bosque de cedros de Japón",
+      "note": "Bosque de cedros de Japón. Real forest bathing (Shinrin-yoku)"
+    },
+    "77": {
+      "name": "Canto del Om sagrado",
+      "note": "Canto del Om sagrado. Layered resonant Om mantra"
+    },
+    "78": {
+      "name": "Sutra del corazón (tibetano)",
+      "note": "Sutra del corazón (tibetano). Authentic Tibetan monastery Prajna Paramita chanting"
+    },
+    "79": {
+      "name": "Om monástico profundo",
+      "note": "Om monástico profundo. Deep monastic overtone Om drone"
+    },
+    "80": {
+      "name": "Koto japonés clásico",
+      "note": "Koto japonés clásico. Traditional solo acoustic Koto"
+    },
+    "81": {
+      "name": "Flauta de bambú solo",
+      "note": "Flauta de bambú solo. Soft acoustic bamboo flute , Slow meditative breath"
+    },
+    "82": {
+      "name": "Erhu chino y naturaleza",
+      "note": "Erhu chino y naturaleza. Lyrical solo Erhu over soft forest rain"
+    },
+    "83": {
+      "name": "Om Mani Padme Hum",
+      "note": "Om Mani Padme Hum. Authentic Tibetan compassion mantra , Quiet focus"
+    },
+    "84": {
+      "name": "Sakura, Sakura",
+      "note": "Sakura, Sakura. Traditional Japanese cherry blossom Koto melody"
+    },
+    "85": {
+      "name": "Cuerdas del té zen",
+      "note": "Cuerdas del té zen. Delicate Asian strings for tea ceremony & mindful stillness"
+    },
+    "86": {
+      "name": "Estanque de ranas al atardecer",
+      "note": "Estanque de ranas al atardecer. Warm natural pond frog chorus at twilight"
+    },
+    "87": {
+      "name": "Cigarras de pleno verano",
+      "note": "Cigarras de pleno verano. Bright rhythmic East Asian summer cicada chorus"
+    },
+    "88": {
+      "name": "Cuenco de piedra Tsukubai",
+      "note": "Cuenco de piedra Tsukubai. Real Kyoto temple stone basin , Gentle rhythmic water flow"
+    },
+    "89": {
+      "name": "Campana Bonsho del templo",
+      "note": "Campana Bonsho del templo. Zenkō-ji bronze temple bell , Deep monumental resonance"
+    },
+    "90": {
+      "name": "Suikinkutsu japonés",
+      "note": "Suikinkutsu japonés. Subterranean ceramic water harp , Crystalline Japanese drops"
+    },
+    "91": {
+      "name": "Abejas entre flores de primavera",
+      "note": "Abejas entre flores de primavera. Warm gentle hum of honeybees among blooming cherry blossoms"
+    },
+    "92": {
+      "name": "Bosque de bambú japonés",
+      "note": "Bosque de bambú japonés. Swaying bamboo stalks & quiet twilight rustle in Shiga"
+    },
+    "93": {
+      "name": "Campana de meditación de Kioto",
+      "note": "Campana de meditación de Kioto. Resonant Zen meditation bell , Serene temple decay"
+    },
+    "94": {
+      "name": "Búhos del crepúsculo en la montaña",
+      "note": "Búhos del crepúsculo en la montaña. Nocturnal forest owls calling softly in quiet twilight air"
+    }
+  },
+  "pt": {
+    "0": {
+      "name": "Organismo",
+      "note": "Organismo. Living generative harmonic"
+    },
+    "1": {
+      "name": "Tigela tibetana",
+      "note": "Tigela tibetana. Warm resonant bowl"
+    },
+    "2": {
+      "name": "Sino do templo",
+      "note": "Sino do templo. Gentle Vipassana bell"
+    },
+    "3": {
+      "name": "Chuva",
+      "note": "Chuva. Steady natural rainfall"
+    },
+    "4": {
+      "name": "Ruído rosa",
+      "note": "Ruído rosa. Recorded 1/f noise"
+    },
+    "5": {
+      "name": "Ruído branco",
+      "note": "Ruído branco. Full-spectrum masking"
+    },
+    "6": {
+      "name": "Café",
+      "note": "Café. Soft ambient murmur"
+    },
+    "7": {
+      "name": "Tempestade",
+      "note": "Tempestade. Distant rolling thunder"
+    },
+    "8": {
+      "name": "Ondas do mar",
+      "note": "Ondas do mar. Rhythmic coastal surf"
+    },
+    "9": {
+      "name": "Lareira",
+      "note": "Lareira. Crackling hearth warmth"
+    },
+    "10": {
+      "name": "Pássaros da floresta",
+      "note": "Pássaros da floresta. Dawn woodland chorus"
+    },
+    "11": {
+      "name": "Riacho",
+      "note": "Riacho. Flowing mountain brook"
+    },
+    "12": {
+      "name": "Ruído marrom",
+      "note": "Ruído marrom. Recorded deep rumble"
+    },
+    "13": {
+      "name": "Theta 6 Hz",
+      "note": "Theta 6 Hz. 174/180 Hz , Deep Vipassana (headphones)"
+    },
+    "14": {
+      "name": "Alpha 10 Hz",
+      "note": "Alpha 10 Hz. 216/226 Hz , Calm focus (headphones)"
+    },
+    "15": {
+      "name": "Gamma 40 Hz",
+      "note": "Gamma 40 Hz. 256/296 Hz , Cognitive clarity (headphones)"
+    },
+    "16": {
+      "name": "Ruído rosa 1/f",
+      "note": "Ruído rosa 1/f. Calibrated stereo 1/f , Sleep & focus"
+    },
+    "17": {
+      "name": "Ruído marrom 1/f²",
+      "note": "Ruído marrom 1/f². Deep warm 1/f² , Calming & grounding"
+    },
+    "18": {
+      "name": "Tigelas tibetanas",
+      "note": "Tigelas tibetanas. Multi-partial overtones + slow strikes"
+    },
+    "19": {
+      "name": "Respiração 4-7-8",
+      "note": "Respiração 4-7-8. 4s inhale , 7s hold , 8s exhale guide"
+    },
+    "20": {
+      "name": "Respiração em caixa",
+      "note": "Respiração em caixa. 4-4-4-4 rhythmic breath reset"
+    },
+    "21": {
+      "name": "Delta 2 Hz",
+      "note": "Delta 2 Hz. 136.1/138.1 Hz Om , Deep sleep (headphones)"
+    },
+    "22": {
+      "name": "Harmônico 432 Hz",
+      "note": "Harmônico 432 Hz. Warm 432 Hz acoustic drone (no headphones)"
+    },
+    "23": {
+      "name": "Solfejo 528 Hz",
+      "note": "Solfejo 528 Hz. 528 Hz harmonic resonance (no headphones)"
+    },
+    "24": {
+      "name": "Om sagrado 136.1 Hz",
+      "note": "Om sagrado 136.1 Hz. Warm tanpura Om drone (no headphones)"
+    },
+    "25": {
+      "name": "Grilos da noite",
+      "note": "Grilos da noite. Gentle nocturnal cricket chorus"
+    },
+    "26": {
+      "name": "Vento nos pinheiros",
+      "note": "Vento nos pinheiros. Soft wind through pine canopy"
+    },
+    "27": {
+      "name": "Silêncio de inverno",
+      "note": "Silêncio de inverno. Muffled winter snowfall hush"
+    },
+    "28": {
+      "name": "Caverna profunda",
+      "note": "Caverna profunda. Subterranean acoustic resonance"
+    },
+    "29": {
+      "name": "Gongo do mosteiro",
+      "note": "Gongo do mosteiro. Deep bronze Vipassana gong"
+    },
+    "30": {
+      "name": "Respiração Anapana",
+      "note": "Respiração Anapana. Gentle nostril-breath acoustic pacer"
+    },
+    "31": {
+      "name": "Schumann 7.83 Hz",
+      "note": "Schumann 7.83 Hz. Earth ELF resonance (headphones)"
+    },
+    "32": {
+      "name": "Theta isocrônico 5.5 Hz",
+      "note": "Theta isocrônico 5.5 Hz. Deep theta pulse (no headphones)"
+    },
+    "33": {
+      "name": "174 Hz de enraizamento",
+      "note": "174 Hz de enraizamento. Low body-scan grounding drone"
+    },
+    "34": {
+      "name": "396 Hz de soltar",
+      "note": "396 Hz de soltar. Warm tension-release harmonic drone"
+    },
+    "35": {
+      "name": "Foco SMR 14 Hz",
+      "note": "Foco SMR 14 Hz. 14 Hz sensorimotor rhythm , Calm sustained attention (headphones)"
+    },
+    "36": {
+      "name": "Theta profundo 4.5 Hz",
+      "note": "Theta profundo 4.5 Hz. 160/164.5 Hz , Deep Vipassana insight (headphones)"
+    },
+    "37": {
+      "name": "Epsilon 0.5 Hz",
+      "note": "Epsilon 0.5 Hz. 120/120.5 Hz , Ultra-deep stillness (headphones)"
+    },
+    "38": {
+      "name": "40 Hz com máscara rosa",
+      "note": "40 Hz com máscara rosa. MIT GENUS 40 Hz + 1/f pink mask (headphones)"
+    },
+    "39": {
+      "name": "285 Hz de restauração",
+      "note": "285 Hz de restauração. Warm 285 Hz harmonic overtone drone"
+    },
+    "40": {
+      "name": "852 Hz de clareza",
+      "note": "852 Hz de clareza. Soft warm crystalline 852 Hz overtone pad"
+    },
+    "41": {
+      "name": "Tigela de cristal",
+      "note": "Tigela de cristal. Pure quartz singing bowl with lush decay"
+    },
+    "42": {
+      "name": "Sopro de shakuhachi",
+      "note": "Sopro de shakuhachi. Zen bamboo flute airy pentatonic drone"
+    },
+    "43": {
+      "name": "Gota d'água zen",
+      "note": "Gota d'água zen. Resonant cavern water droplets"
+    },
+    "44": {
+      "name": "Tanpura profunda",
+      "note": "Tanpura profunda. Classic Sa-Pa-Sa-Sa jawari drone"
+    },
+    "45": {
+      "name": "Aurora ártica",
+      "note": "Aurora ártica. Sub-zero stratospheric wind & shimmer"
+    },
+    "46": {
+      "name": "Chuva no bambu",
+      "note": "Chuva no bambu. Crisp rainfall on hollow bamboo leaves"
+    },
+    "47": {
+      "name": "Oceano da meia-noite",
+      "note": "Oceano da meia-noite. Slow heavy deep-bass nocturnal swells"
+    },
+    "48": {
+      "name": "Névoa alpina",
+      "note": "Névoa alpina. High-altitude quiet mountain air"
+    },
+    "49": {
+      "name": "Fonte termal",
+      "note": "Fonte termal. Warm subterranean mineral water flow"
+    },
+    "50": {
+      "name": "Shishi-odoshi",
+      "note": "Shishi-odoshi. Japanese bamboo water fountain clack & trickle"
+    },
+    "51": {
+      "name": "Bosque de bambu de Kyoto",
+      "note": "Bosque de bambu de Kyoto. Gentle breeze rustling tall Kyoto bamboo stalks"
+    },
+    "52": {
+      "name": "Chuva no telhado do templo",
+      "note": "Chuva no telhado do templo. Warm rain on wooden temple eaves & garden stones"
+    },
+    "53": {
+      "name": "Sinos de vento Fūrin",
+      "note": "Sinos de vento Fūrin. Crystalline Japanese glass chimes in summer breeze"
+    },
+    "54": {
+      "name": "Tigela tibetana pequena",
+      "note": "Tigela tibetana pequena. 128 mm hand-forged Nepalese bowl , High crystalline overtones"
+    },
+    "55": {
+      "name": "Fonte azul de onsen",
+      "note": "Fonte azul de onsen. Gentle bubbling azure geothermal mineral pool"
+    },
+    "56": {
+      "name": "Noite no jardim zen",
+      "note": "Noite no jardim zen. Summer evening crickets, pond ripples & cicadas"
+    },
+    "57": {
+      "name": "Manhã no mosteiro",
+      "note": "Manhã no mosteiro. Mountain dawn wind, birdsong & distant temple bell"
+    },
+    "58": {
+      "name": "Varredura corporal Vipassana",
+      "note": "Varredura corporal Vipassana. Mindful head-to-toe body scan with meditation bell"
+    },
+    "59": {
+      "name": "Metta Bhavana",
+      "note": "Metta Bhavana. Warm loving-kindness practice & gentle prompts"
+    },
+    "60": {
+      "name": "Contagem zen da respiração 1-10",
+      "note": "Contagem zen da respiração 1-10. Classic Susokukan counting 1-10 with breath pacer"
+    },
+    "61": {
+      "name": "Respiração coerente 5.5 s",
+      "note": "Respiração coerente 5.5 s. 5.5s inhale , 5.5s exhale heart-rate coherence"
+    },
+    "62": {
+      "name": "Tigela tibetana média",
+      "note": "Tigela tibetana média. 160 mm hand-forged Nepalese bowl , Warm balanced resonance"
+    },
+    "63": {
+      "name": "Tigela tibetana grande",
+      "note": "Tigela tibetana grande. 301 mm hand-forged Nepalese bowl , Deep low fundamental"
+    },
+    "64": {
+      "name": "Flor de sakura",
+      "note": "Flor de sakura. Spring cherry blossom breeze & gentle morning birdsong"
+    },
+    "65": {
+      "name": "Vento do deserto",
+      "note": "Vento do deserto. Open Sahara dunes , Natural acoustic desert wind"
+    },
+    "66": {
+      "name": "Sino de intervalo Vipassana (5 min)",
+      "note": "Sino de intervalo Vipassana (5 min). Pure silence with real Buddhist bell every 5 minutes"
+    },
+    "67": {
+      "name": "Nadi Shodhana",
+      "note": "Nadi Shodhana. Alternate-nostril pranayama , Calm autonomic balance"
+    },
+    "68": {
+      "name": "Suspiro fisiológico",
+      "note": "Suspiro fisiológico. Stanford double-inhale + long exhale , Rapid stress reset"
+    },
+    "69": {
+      "name": "Gongo Shamatha",
+      "note": "Gongo Shamatha. Real bronze monastery gong , Calm-abiding single focus"
+    },
+    "70": {
+      "name": "Meditação andando (Chankrama)",
+      "note": "Meditação andando (Chankrama). Mindful slow step cadence , Lift , Move , Place"
+    },
+    "71": {
+      "name": "Pulso Gamma 40 Hz (sem fones)",
+      "note": "Pulso Gamma 40 Hz (sem fones). MIT GENUS-style 40 Hz auditory pulse , Works on speakers"
+    },
+    "72": {
+      "name": "Alpha 10 Hz isocrônico (sem fones)",
+      "note": "Alpha 10 Hz isocrônico (sem fones). 10 Hz ASSR calm-focus pulse , Works on speakers"
+    },
+    "73": {
+      "name": "Guqin chinês",
+      "note": "Guqin chinês. Real pentatonic Guqin zither"
+    },
+    "74": {
+      "name": "Guzheng chinês",
+      "note": "Guzheng chinês. Solo acoustic Guzheng"
+    },
+    "75": {
+      "name": "Mokugyo e canto budista",
+      "note": "Mokugyo e canto budista. Japanese wooden fish drum & temple chanting"
+    },
+    "76": {
+      "name": "Floresta de cedros do Japão",
+      "note": "Floresta de cedros do Japão. Real forest bathing (Shinrin-yoku)"
+    },
+    "77": {
+      "name": "Canto do Om sagrado",
+      "note": "Canto do Om sagrado. Layered resonant Om mantra"
+    },
+    "78": {
+      "name": "Sutra do coração (tibetano)",
+      "note": "Sutra do coração (tibetano). Authentic Tibetan monastery Prajna Paramita chanting"
+    },
+    "79": {
+      "name": "Om monástico profundo",
+      "note": "Om monástico profundo. Deep monastic overtone Om drone"
+    },
+    "80": {
+      "name": "Koto japonês clássico",
+      "note": "Koto japonês clássico. Traditional solo acoustic Koto"
+    },
+    "81": {
+      "name": "Flauta de bambu solo",
+      "note": "Flauta de bambu solo. Soft acoustic bamboo flute , Slow meditative breath"
+    },
+    "82": {
+      "name": "Erhu chinês e natureza",
+      "note": "Erhu chinês e natureza. Lyrical solo Erhu over soft forest rain"
+    },
+    "83": {
+      "name": "Om Mani Padme Hum",
+      "note": "Om Mani Padme Hum. Authentic Tibetan compassion mantra , Quiet focus"
+    },
+    "84": {
+      "name": "Sakura, Sakura",
+      "note": "Sakura, Sakura. Traditional Japanese cherry blossom Koto melody"
+    },
+    "85": {
+      "name": "Cordas do chá zen",
+      "note": "Cordas do chá zen. Delicate Asian strings for tea ceremony & mindful stillness"
+    },
+    "86": {
+      "name": "Lago de rãs ao entardecer",
+      "note": "Lago de rãs ao entardecer. Warm natural pond frog chorus at twilight"
+    },
+    "87": {
+      "name": "Cigarras do auge do verão",
+      "note": "Cigarras do auge do verão. Bright rhythmic East Asian summer cicada chorus"
+    },
+    "88": {
+      "name": "Bacia de pedra Tsukubai",
+      "note": "Bacia de pedra Tsukubai. Real Kyoto temple stone basin , Gentle rhythmic water flow"
+    },
+    "89": {
+      "name": "Sino Bonsho do templo",
+      "note": "Sino Bonsho do templo. Zenkō-ji bronze temple bell , Deep monumental resonance"
+    },
+    "90": {
+      "name": "Suikinkutsu japonês",
+      "note": "Suikinkutsu japonês. Subterranean ceramic water harp , Crystalline Japanese drops"
+    },
+    "91": {
+      "name": "Abelhas entre flores da primavera",
+      "note": "Abelhas entre flores da primavera. Warm gentle hum of honeybees among blooming cherry blossoms"
+    },
+    "92": {
+      "name": "Bosque de bambu japonês",
+      "note": "Bosque de bambu japonês. Swaying bamboo stalks & quiet twilight rustle in Shiga"
+    },
+    "93": {
+      "name": "Sino de meditação de Kyoto",
+      "note": "Sino de meditação de Kyoto. Resonant Zen meditation bell , Serene temple decay"
+    },
+    "94": {
+      "name": "Corujas do crepúsculo na montanha",
+      "note": "Corujas do crepúsculo na montanha. Nocturnal forest owls calling softly in quiet twilight air"
+    }
+  },
+  "de": {
+    "0": {
+      "name": "Organismus",
+      "note": "Organismus. Living generative harmonic"
+    },
+    "1": {
+      "name": "Klangschale",
+      "note": "Klangschale. Warm resonant bowl"
+    },
+    "2": {
+      "name": "Tempelglocke",
+      "note": "Tempelglocke. Gentle Vipassana bell"
+    },
+    "3": {
+      "name": "Regen",
+      "note": "Regen. Steady natural rainfall"
+    },
+    "4": {
+      "name": "Rosa Rauschen",
+      "note": "Rosa Rauschen. Recorded 1/f noise"
+    },
+    "5": {
+      "name": "Weißes Rauschen",
+      "note": "Weißes Rauschen. Full-spectrum masking"
+    },
+    "6": {
+      "name": "Café",
+      "note": "Café. Soft ambient murmur"
+    },
+    "7": {
+      "name": "Gewitter",
+      "note": "Gewitter. Distant rolling thunder"
+    },
+    "8": {
+      "name": "Meereswellen",
+      "note": "Meereswellen. Rhythmic coastal surf"
+    },
+    "9": {
+      "name": "Kamin",
+      "note": "Kamin. Crackling hearth warmth"
+    },
+    "10": {
+      "name": "Waldvögel",
+      "note": "Waldvögel. Dawn woodland chorus"
+    },
+    "11": {
+      "name": "Bach",
+      "note": "Bach. Flowing mountain brook"
+    },
+    "12": {
+      "name": "Braunes Rauschen",
+      "note": "Braunes Rauschen. Recorded deep rumble"
+    },
+    "13": {
+      "name": "Theta 6 Hz",
+      "note": "Theta 6 Hz. 174/180 Hz , Deep Vipassana (headphones)"
+    },
+    "14": {
+      "name": "Alpha 10 Hz",
+      "note": "Alpha 10 Hz. 216/226 Hz , Calm focus (headphones)"
+    },
+    "15": {
+      "name": "Gamma 40 Hz",
+      "note": "Gamma 40 Hz. 256/296 Hz , Cognitive clarity (headphones)"
+    },
+    "16": {
+      "name": "Rosa Rauschen 1/f",
+      "note": "Rosa Rauschen 1/f. Calibrated stereo 1/f , Sleep & focus"
+    },
+    "17": {
+      "name": "Braunes Rauschen 1/f²",
+      "note": "Braunes Rauschen 1/f². Deep warm 1/f² , Calming & grounding"
+    },
+    "18": {
+      "name": "Tibetische Klangschalen",
+      "note": "Tibetische Klangschalen. Multi-partial overtones + slow strikes"
+    },
+    "19": {
+      "name": "4-7-8 Atmung",
+      "note": "4-7-8 Atmung. 4s inhale , 7s hold , 8s exhale guide"
+    },
+    "20": {
+      "name": "Kastenatmung",
+      "note": "Kastenatmung. 4-4-4-4 rhythmic breath reset"
+    },
+    "21": {
+      "name": "Delta 2 Hz",
+      "note": "Delta 2 Hz. 136.1/138.1 Hz Om , Deep sleep (headphones)"
+    },
+    "22": {
+      "name": "432 Hz Harmonie",
+      "note": "432 Hz Harmonie. Warm 432 Hz acoustic drone (no headphones)"
+    },
+    "23": {
+      "name": "528 Hz Solfeggio",
+      "note": "528 Hz Solfeggio. 528 Hz harmonic resonance (no headphones)"
+    },
+    "24": {
+      "name": "Heiliges Om 136.1 Hz",
+      "note": "Heiliges Om 136.1 Hz. Warm tanpura Om drone (no headphones)"
+    },
+    "25": {
+      "name": "Nachtgrillen",
+      "note": "Nachtgrillen. Gentle nocturnal cricket chorus"
+    },
+    "26": {
+      "name": "Kiefernwind",
+      "note": "Kiefernwind. Soft wind through pine canopy"
+    },
+    "27": {
+      "name": "Winterstille",
+      "note": "Winterstille. Muffled winter snowfall hush"
+    },
+    "28": {
+      "name": "Tiefe Höhle",
+      "note": "Tiefe Höhle. Subterranean acoustic resonance"
+    },
+    "29": {
+      "name": "Klostergong",
+      "note": "Klostergong. Deep bronze Vipassana gong"
+    },
+    "30": {
+      "name": "Anapana Atmung",
+      "note": "Anapana Atmung. Gentle nostril-breath acoustic pacer"
+    },
+    "31": {
+      "name": "Schumann 7.83 Hz",
+      "note": "Schumann 7.83 Hz. Earth ELF resonance (headphones)"
+    },
+    "32": {
+      "name": "Isochrones Theta 5.5 Hz",
+      "note": "Isochrones Theta 5.5 Hz. Deep theta pulse (no headphones)"
+    },
+    "33": {
+      "name": "174 Hz Erdung",
+      "note": "174 Hz Erdung. Low body-scan grounding drone"
+    },
+    "34": {
+      "name": "396 Hz Loslassen",
+      "note": "396 Hz Loslassen. Warm tension-release harmonic drone"
+    },
+    "35": {
+      "name": "SMR 14 Hz Fokus",
+      "note": "SMR 14 Hz Fokus. 14 Hz sensorimotor rhythm , Calm sustained attention (headphones)"
+    },
+    "36": {
+      "name": "Tiefes Theta 4.5 Hz",
+      "note": "Tiefes Theta 4.5 Hz. 160/164.5 Hz , Deep Vipassana insight (headphones)"
+    },
+    "37": {
+      "name": "Epsilon 0.5 Hz",
+      "note": "Epsilon 0.5 Hz. 120/120.5 Hz , Ultra-deep stillness (headphones)"
+    },
+    "38": {
+      "name": "40 Hz mit Rosa Maske",
+      "note": "40 Hz mit Rosa Maske. MIT GENUS 40 Hz + 1/f pink mask (headphones)"
+    },
+    "39": {
+      "name": "285 Hz Wiederherstellung",
+      "note": "285 Hz Wiederherstellung. Warm 285 Hz harmonic overtone drone"
+    },
+    "40": {
+      "name": "852 Hz Klarheit",
+      "note": "852 Hz Klarheit. Soft warm crystalline 852 Hz overtone pad"
+    },
+    "41": {
+      "name": "Kristallschale",
+      "note": "Kristallschale. Pure quartz singing bowl with lush decay"
+    },
+    "42": {
+      "name": "Shakuhachi Atem",
+      "note": "Shakuhachi Atem. Zen bamboo flute airy pentatonic drone"
+    },
+    "43": {
+      "name": "Zen Wassertropfen",
+      "note": "Zen Wassertropfen. Resonant cavern water droplets"
+    },
+    "44": {
+      "name": "Tiefe Tanpura",
+      "note": "Tiefe Tanpura. Classic Sa-Pa-Sa-Sa jawari drone"
+    },
+    "45": {
+      "name": "Polarlicht",
+      "note": "Polarlicht. Sub-zero stratospheric wind & shimmer"
+    },
+    "46": {
+      "name": "Bambusregen",
+      "note": "Bambusregen. Crisp rainfall on hollow bamboo leaves"
+    },
+    "47": {
+      "name": "Mitternachtsozean",
+      "note": "Mitternachtsozean. Slow heavy deep-bass nocturnal swells"
+    },
+    "48": {
+      "name": "Alpennebel",
+      "note": "Alpennebel. High-altitude quiet mountain air"
+    },
+    "49": {
+      "name": "Thermalquelle",
+      "note": "Thermalquelle. Warm subterranean mineral water flow"
+    },
+    "50": {
+      "name": "Shishi-odoshi",
+      "note": "Shishi-odoshi. Japanese bamboo water fountain clack & trickle"
+    },
+    "51": {
+      "name": "Kyoto Bambushain",
+      "note": "Kyoto Bambushain. Gentle breeze rustling tall Kyoto bamboo stalks"
+    },
+    "52": {
+      "name": "Regen auf dem Tempeldach",
+      "note": "Regen auf dem Tempeldach. Warm rain on wooden temple eaves & garden stones"
+    },
+    "53": {
+      "name": "Fūrin Windspiele",
+      "note": "Fūrin Windspiele. Crystalline Japanese glass chimes in summer breeze"
+    },
+    "54": {
+      "name": "Kleine tibetische Klangschale",
+      "note": "Kleine tibetische Klangschale. 128 mm hand-forged Nepalese bowl , High crystalline overtones"
+    },
+    "55": {
+      "name": "Blaue Onsen Quelle",
+      "note": "Blaue Onsen Quelle. Gentle bubbling azure geothermal mineral pool"
+    },
+    "56": {
+      "name": "Zen Garten bei Nacht",
+      "note": "Zen Garten bei Nacht. Summer evening crickets, pond ripples & cicadas"
+    },
+    "57": {
+      "name": "Klostermorgen",
+      "note": "Klostermorgen. Mountain dawn wind, birdsong & distant temple bell"
+    },
+    "58": {
+      "name": "Vipassana Körperscan",
+      "note": "Vipassana Körperscan. Mindful head-to-toe body scan with meditation bell"
+    },
+    "59": {
+      "name": "Metta Bhavana",
+      "note": "Metta Bhavana. Warm loving-kindness practice & gentle prompts"
+    },
+    "60": {
+      "name": "Zen Atemzählen 1-10",
+      "note": "Zen Atemzählen 1-10. Classic Susokukan counting 1-10 with breath pacer"
+    },
+    "61": {
+      "name": "Kohärente Atmung 5.5 s",
+      "note": "Kohärente Atmung 5.5 s. 5.5s inhale , 5.5s exhale heart-rate coherence"
+    },
+    "62": {
+      "name": "Mittlere tibetische Klangschale",
+      "note": "Mittlere tibetische Klangschale. 160 mm hand-forged Nepalese bowl , Warm balanced resonance"
+    },
+    "63": {
+      "name": "Große tibetische Klangschale",
+      "note": "Große tibetische Klangschale. 301 mm hand-forged Nepalese bowl , Deep low fundamental"
+    },
+    "64": {
+      "name": "Kirschblüte",
+      "note": "Kirschblüte. Spring cherry blossom breeze & gentle morning birdsong"
+    },
+    "65": {
+      "name": "Wüstenwind",
+      "note": "Wüstenwind. Open Sahara dunes , Natural acoustic desert wind"
+    },
+    "66": {
+      "name": "Vipassana Intervallglocke (5 min)",
+      "note": "Vipassana Intervallglocke (5 min). Pure silence with real Buddhist bell every 5 minutes"
+    },
+    "67": {
+      "name": "Nadi Shodhana",
+      "note": "Nadi Shodhana. Alternate-nostril pranayama , Calm autonomic balance"
+    },
+    "68": {
+      "name": "Physiologischer Seufzer",
+      "note": "Physiologischer Seufzer. Stanford double-inhale + long exhale , Rapid stress reset"
+    },
+    "69": {
+      "name": "Shamatha Gong",
+      "note": "Shamatha Gong. Real bronze monastery gong , Calm-abiding single focus"
+    },
+    "70": {
+      "name": "Gehmeditation (Chankrama)",
+      "note": "Gehmeditation (Chankrama). Mindful slow step cadence , Lift , Move , Place"
+    },
+    "71": {
+      "name": "Gamma 40 Hz Puls (ohne Kopfhörer)",
+      "note": "Gamma 40 Hz Puls (ohne Kopfhörer). MIT GENUS-style 40 Hz auditory pulse , Works on speakers"
+    },
+    "72": {
+      "name": "Alpha 10 Hz isochron (ohne Kopfhörer)",
+      "note": "Alpha 10 Hz isochron (ohne Kopfhörer). 10 Hz ASSR calm-focus pulse , Works on speakers"
+    },
+    "73": {
+      "name": "Chinesische Guqin",
+      "note": "Chinesische Guqin. Real pentatonic Guqin zither"
+    },
+    "74": {
+      "name": "Chinesische Guzheng",
+      "note": "Chinesische Guzheng. Solo acoustic Guzheng"
+    },
+    "75": {
+      "name": "Mokugyo und Gesang",
+      "note": "Mokugyo und Gesang. Japanese wooden fish drum & temple chanting"
+    },
+    "76": {
+      "name": "Japanischer Zedernwald",
+      "note": "Japanischer Zedernwald. Real forest bathing (Shinrin-yoku)"
+    },
+    "77": {
+      "name": "Heiliges Om Singen",
+      "note": "Heiliges Om Singen. Layered resonant Om mantra"
+    },
+    "78": {
+      "name": "Herz Sutra (tibetisch)",
+      "note": "Herz Sutra (tibetisch). Authentic Tibetan monastery Prajna Paramita chanting"
+    },
+    "79": {
+      "name": "Tiefes klösterliches Om",
+      "note": "Tiefes klösterliches Om. Deep monastic overtone Om drone"
+    },
+    "80": {
+      "name": "Klassische japanische Koto",
+      "note": "Klassische japanische Koto. Traditional solo acoustic Koto"
+    },
+    "81": {
+      "name": "Bambusflöte solo",
+      "note": "Bambusflöte solo. Soft acoustic bamboo flute , Slow meditative breath"
+    },
+    "82": {
+      "name": "Chinesische Erhu und Natur",
+      "note": "Chinesische Erhu und Natur. Lyrical solo Erhu over soft forest rain"
+    },
+    "83": {
+      "name": "Om Mani Padme Hum",
+      "note": "Om Mani Padme Hum. Authentic Tibetan compassion mantra , Quiet focus"
+    },
+    "84": {
+      "name": "Sakura, Sakura",
+      "note": "Sakura, Sakura. Traditional Japanese cherry blossom Koto melody"
+    },
+    "85": {
+      "name": "Zen Tee Saiten",
+      "note": "Zen Tee Saiten. Delicate Asian strings for tea ceremony & mindful stillness"
+    },
+    "86": {
+      "name": "Froschteich am Abend",
+      "note": "Froschteich am Abend. Warm natural pond frog chorus at twilight"
+    },
+    "87": {
+      "name": "Hochsommer Zikaden",
+      "note": "Hochsommer Zikaden. Bright rhythmic East Asian summer cicada chorus"
+    },
+    "88": {
+      "name": "Tsukubai Steinbecken",
+      "note": "Tsukubai Steinbecken. Real Kyoto temple stone basin , Gentle rhythmic water flow"
+    },
+    "89": {
+      "name": "Tempel Bonsho Glocke",
+      "note": "Tempel Bonsho Glocke. Zenkō-ji bronze temple bell , Deep monumental resonance"
+    },
+    "90": {
+      "name": "Japanisches Suikinkutsu",
+      "note": "Japanisches Suikinkutsu. Subterranean ceramic water harp , Crystalline Japanese drops"
+    },
+    "91": {
+      "name": "Bienen in der Frühlingsblüte",
+      "note": "Bienen in der Frühlingsblüte. Warm gentle hum of honeybees among blooming cherry blossoms"
+    },
+    "92": {
+      "name": "Japanischer Bambushain",
+      "note": "Japanischer Bambushain. Swaying bamboo stalks & quiet twilight rustle in Shiga"
+    },
+    "93": {
+      "name": "Kyoto Meditationsglocke",
+      "note": "Kyoto Meditationsglocke. Resonant Zen meditation bell , Serene temple decay"
+    },
+    "94": {
+      "name": "Eulen in der Bergdämmerung",
+      "note": "Eulen in der Bergdämmerung. Nocturnal forest owls calling softly in quiet twilight air"
+    }
+  },
+  "fr": {
+    "0": {
+      "name": "Organisme",
+      "note": "Organisme. Living generative harmonic"
+    },
+    "1": {
+      "name": "Bol chantant",
+      "note": "Bol chantant. Warm resonant bowl"
+    },
+    "2": {
+      "name": "Cloche du temple",
+      "note": "Cloche du temple. Gentle Vipassana bell"
+    },
+    "3": {
+      "name": "Pluie",
+      "note": "Pluie. Steady natural rainfall"
+    },
+    "4": {
+      "name": "Bruit rose",
+      "note": "Bruit rose. Recorded 1/f noise"
+    },
+    "5": {
+      "name": "Bruit blanc",
+      "note": "Bruit blanc. Full-spectrum masking"
+    },
+    "6": {
+      "name": "Café",
+      "note": "Café. Soft ambient murmur"
+    },
+    "7": {
+      "name": "Orage",
+      "note": "Orage. Distant rolling thunder"
+    },
+    "8": {
+      "name": "Vagues",
+      "note": "Vagues. Rhythmic coastal surf"
+    },
+    "9": {
+      "name": "Cheminée",
+      "note": "Cheminée. Crackling hearth warmth"
+    },
+    "10": {
+      "name": "Oiseaux de la forêt",
+      "note": "Oiseaux de la forêt. Dawn woodland chorus"
+    },
+    "11": {
+      "name": "Ruisseau",
+      "note": "Ruisseau. Flowing mountain brook"
+    },
+    "12": {
+      "name": "Bruit brun",
+      "note": "Bruit brun. Recorded deep rumble"
+    },
+    "13": {
+      "name": "Theta 6 Hz",
+      "note": "Theta 6 Hz. 174/180 Hz , Deep Vipassana (headphones)"
+    },
+    "14": {
+      "name": "Alpha 10 Hz",
+      "note": "Alpha 10 Hz. 216/226 Hz , Calm focus (headphones)"
+    },
+    "15": {
+      "name": "Gamma 40 Hz",
+      "note": "Gamma 40 Hz. 256/296 Hz , Cognitive clarity (headphones)"
+    },
+    "16": {
+      "name": "Bruit rose 1/f",
+      "note": "Bruit rose 1/f. Calibrated stereo 1/f , Sleep & focus"
+    },
+    "17": {
+      "name": "Bruit brun 1/f²",
+      "note": "Bruit brun 1/f². Deep warm 1/f² , Calming & grounding"
+    },
+    "18": {
+      "name": "Bols chantants tibétains",
+      "note": "Bols chantants tibétains. Multi-partial overtones + slow strikes"
+    },
+    "19": {
+      "name": "Respiration 4-7-8",
+      "note": "Respiration 4-7-8. 4s inhale , 7s hold , 8s exhale guide"
+    },
+    "20": {
+      "name": "Respiration en carré",
+      "note": "Respiration en carré. 4-4-4-4 rhythmic breath reset"
+    },
+    "21": {
+      "name": "Delta 2 Hz",
+      "note": "Delta 2 Hz. 136.1/138.1 Hz Om , Deep sleep (headphones)"
+    },
+    "22": {
+      "name": "Harmonique 432 Hz",
+      "note": "Harmonique 432 Hz. Warm 432 Hz acoustic drone (no headphones)"
+    },
+    "23": {
+      "name": "Solfège 528 Hz",
+      "note": "Solfège 528 Hz. 528 Hz harmonic resonance (no headphones)"
+    },
+    "24": {
+      "name": "Om sacré 136.1 Hz",
+      "note": "Om sacré 136.1 Hz. Warm tanpura Om drone (no headphones)"
+    },
+    "25": {
+      "name": "Grillons de nuit",
+      "note": "Grillons de nuit. Gentle nocturnal cricket chorus"
+    },
+    "26": {
+      "name": "Vent dans les pins",
+      "note": "Vent dans les pins. Soft wind through pine canopy"
+    },
+    "27": {
+      "name": "Silence d hiver",
+      "note": "Silence d hiver. Muffled winter snowfall hush"
+    },
+    "28": {
+      "name": "Grotte profonde",
+      "note": "Grotte profonde. Subterranean acoustic resonance"
+    },
+    "29": {
+      "name": "Gong du monastère",
+      "note": "Gong du monastère. Deep bronze Vipassana gong"
+    },
+    "30": {
+      "name": "Respiration Anapana",
+      "note": "Respiration Anapana. Gentle nostril-breath acoustic pacer"
+    },
+    "31": {
+      "name": "Schumann 7.83 Hz",
+      "note": "Schumann 7.83 Hz. Earth ELF resonance (headphones)"
+    },
+    "32": {
+      "name": "Theta isochrone 5.5 Hz",
+      "note": "Theta isochrone 5.5 Hz. Deep theta pulse (no headphones)"
+    },
+    "33": {
+      "name": "174 Hz ancrage",
+      "note": "174 Hz ancrage. Low body-scan grounding drone"
+    },
+    "34": {
+      "name": "396 Hz relâchement",
+      "note": "396 Hz relâchement. Warm tension-release harmonic drone"
+    },
+    "35": {
+      "name": "Focus SMR 14 Hz",
+      "note": "Focus SMR 14 Hz. 14 Hz sensorimotor rhythm , Calm sustained attention (headphones)"
+    },
+    "36": {
+      "name": "Theta profond 4.5 Hz",
+      "note": "Theta profond 4.5 Hz. 160/164.5 Hz , Deep Vipassana insight (headphones)"
+    },
+    "37": {
+      "name": "Epsilon 0.5 Hz",
+      "note": "Epsilon 0.5 Hz. 120/120.5 Hz , Ultra-deep stillness (headphones)"
+    },
+    "38": {
+      "name": "40 Hz avec masque rose",
+      "note": "40 Hz avec masque rose. MIT GENUS 40 Hz + 1/f pink mask (headphones)"
+    },
+    "39": {
+      "name": "285 Hz restauration",
+      "note": "285 Hz restauration. Warm 285 Hz harmonic overtone drone"
+    },
+    "40": {
+      "name": "852 Hz clarté",
+      "note": "852 Hz clarté. Soft warm crystalline 852 Hz overtone pad"
+    },
+    "41": {
+      "name": "Bol de cristal",
+      "note": "Bol de cristal. Pure quartz singing bowl with lush decay"
+    },
+    "42": {
+      "name": "Souffle de shakuhachi",
+      "note": "Souffle de shakuhachi. Zen bamboo flute airy pentatonic drone"
+    },
+    "43": {
+      "name": "Goutte d eau zen",
+      "note": "Goutte d eau zen. Resonant cavern water droplets"
+    },
+    "44": {
+      "name": "Tanpura profonde",
+      "note": "Tanpura profonde. Classic Sa-Pa-Sa-Sa jawari drone"
+    },
+    "45": {
+      "name": "Aurore arctique",
+      "note": "Aurore arctique. Sub-zero stratospheric wind & shimmer"
+    },
+    "46": {
+      "name": "Pluie sur le bambou",
+      "note": "Pluie sur le bambou. Crisp rainfall on hollow bamboo leaves"
+    },
+    "47": {
+      "name": "Océan de minuit",
+      "note": "Océan de minuit. Slow heavy deep-bass nocturnal swells"
+    },
+    "48": {
+      "name": "Brume alpine",
+      "note": "Brume alpine. High-altitude quiet mountain air"
+    },
+    "49": {
+      "name": "Source thermale",
+      "note": "Source thermale. Warm subterranean mineral water flow"
+    },
+    "50": {
+      "name": "Shishi-odoshi",
+      "note": "Shishi-odoshi. Japanese bamboo water fountain clack & trickle"
+    },
+    "51": {
+      "name": "Bambouseraie de Kyoto",
+      "note": "Bambouseraie de Kyoto. Gentle breeze rustling tall Kyoto bamboo stalks"
+    },
+    "52": {
+      "name": "Pluie sur le toit du temple",
+      "note": "Pluie sur le toit du temple. Warm rain on wooden temple eaves & garden stones"
+    },
+    "53": {
+      "name": "Carillons Fūrin",
+      "note": "Carillons Fūrin. Crystalline Japanese glass chimes in summer breeze"
+    },
+    "54": {
+      "name": "Petit bol tibétain",
+      "note": "Petit bol tibétain. 128 mm hand-forged Nepalese bowl , High crystalline overtones"
+    },
+    "55": {
+      "name": "Source bleue d onsen",
+      "note": "Source bleue d onsen. Gentle bubbling azure geothermal mineral pool"
+    },
+    "56": {
+      "name": "Nuit dans le jardin zen",
+      "note": "Nuit dans le jardin zen. Summer evening crickets, pond ripples & cicadas"
+    },
+    "57": {
+      "name": "Matin au monastère",
+      "note": "Matin au monastère. Mountain dawn wind, birdsong & distant temple bell"
+    },
+    "58": {
+      "name": "Balayage corporel Vipassana",
+      "note": "Balayage corporel Vipassana. Mindful head-to-toe body scan with meditation bell"
+    },
+    "59": {
+      "name": "Metta Bhavana",
+      "note": "Metta Bhavana. Warm loving-kindness practice & gentle prompts"
+    },
+    "60": {
+      "name": "Compte zen du souffle 1-10",
+      "note": "Compte zen du souffle 1-10. Classic Susokukan counting 1-10 with breath pacer"
+    },
+    "61": {
+      "name": "Respiration cohérente 5.5 s",
+      "note": "Respiration cohérente 5.5 s. 5.5s inhale , 5.5s exhale heart-rate coherence"
+    },
+    "62": {
+      "name": "Bol tibétain moyen",
+      "note": "Bol tibétain moyen. 160 mm hand-forged Nepalese bowl , Warm balanced resonance"
+    },
+    "63": {
+      "name": "Grand bol tibétain",
+      "note": "Grand bol tibétain. 301 mm hand-forged Nepalese bowl , Deep low fundamental"
+    },
+    "64": {
+      "name": "Fleurs de sakura",
+      "note": "Fleurs de sakura. Spring cherry blossom breeze & gentle morning birdsong"
+    },
+    "65": {
+      "name": "Vent du désert",
+      "note": "Vent du désert. Open Sahara dunes , Natural acoustic desert wind"
+    },
+    "66": {
+      "name": "Cloche d intervalle Vipassana (5 min)",
+      "note": "Cloche d intervalle Vipassana (5 min). Pure silence with real Buddhist bell every 5 minutes"
+    },
+    "67": {
+      "name": "Nadi Shodhana",
+      "note": "Nadi Shodhana. Alternate-nostril pranayama , Calm autonomic balance"
+    },
+    "68": {
+      "name": "Soupir physiologique",
+      "note": "Soupir physiologique. Stanford double-inhale + long exhale , Rapid stress reset"
+    },
+    "69": {
+      "name": "Gong Shamatha",
+      "note": "Gong Shamatha. Real bronze monastery gong , Calm-abiding single focus"
+    },
+    "70": {
+      "name": "Méditation marchée (Chankrama)",
+      "note": "Méditation marchée (Chankrama). Mindful slow step cadence , Lift , Move , Place"
+    },
+    "71": {
+      "name": "Pulse Gamma 40 Hz (sans casque)",
+      "note": "Pulse Gamma 40 Hz (sans casque). MIT GENUS-style 40 Hz auditory pulse , Works on speakers"
+    },
+    "72": {
+      "name": "Alpha 10 Hz isochrone (sans casque)",
+      "note": "Alpha 10 Hz isochrone (sans casque). 10 Hz ASSR calm-focus pulse , Works on speakers"
+    },
+    "73": {
+      "name": "Guqin chinois",
+      "note": "Guqin chinois. Real pentatonic Guqin zither"
+    },
+    "74": {
+      "name": "Guzheng chinois",
+      "note": "Guzheng chinois. Solo acoustic Guzheng"
+    },
+    "75": {
+      "name": "Mokugyo et chant",
+      "note": "Mokugyo et chant. Japanese wooden fish drum & temple chanting"
+    },
+    "76": {
+      "name": "Forêt de cèdres du Japon",
+      "note": "Forêt de cèdres du Japon. Real forest bathing (Shinrin-yoku)"
+    },
+    "77": {
+      "name": "Chant de l Om sacré",
+      "note": "Chant de l Om sacré. Layered resonant Om mantra"
+    },
+    "78": {
+      "name": "Sutra du cœur (tibétain)",
+      "note": "Sutra du cœur (tibétain). Authentic Tibetan monastery Prajna Paramita chanting"
+    },
+    "79": {
+      "name": "Om monastique profond",
+      "note": "Om monastique profond. Deep monastic overtone Om drone"
+    },
+    "80": {
+      "name": "Koto japonais classique",
+      "note": "Koto japonais classique. Traditional solo acoustic Koto"
+    },
+    "81": {
+      "name": "Flûte de bambou solo",
+      "note": "Flûte de bambou solo. Soft acoustic bamboo flute , Slow meditative breath"
+    },
+    "82": {
+      "name": "Erhu chinois et nature",
+      "note": "Erhu chinois et nature. Lyrical solo Erhu over soft forest rain"
+    },
+    "83": {
+      "name": "Om Mani Padme Hum",
+      "note": "Om Mani Padme Hum. Authentic Tibetan compassion mantra , Quiet focus"
+    },
+    "84": {
+      "name": "Sakura, Sakura",
+      "note": "Sakura, Sakura. Traditional Japanese cherry blossom Koto melody"
+    },
+    "85": {
+      "name": "Cordes du thé zen",
+      "note": "Cordes du thé zen. Delicate Asian strings for tea ceremony & mindful stillness"
+    },
+    "86": {
+      "name": "Étang de grenouilles au soir",
+      "note": "Étang de grenouilles au soir. Warm natural pond frog chorus at twilight"
+    },
+    "87": {
+      "name": "Cigales du plein été",
+      "note": "Cigales du plein été. Bright rhythmic East Asian summer cicada chorus"
+    },
+    "88": {
+      "name": "Bassin de pierre Tsukubai",
+      "note": "Bassin de pierre Tsukubai. Real Kyoto temple stone basin , Gentle rhythmic water flow"
+    },
+    "89": {
+      "name": "Cloche Bonsho du temple",
+      "note": "Cloche Bonsho du temple. Zenkō-ji bronze temple bell , Deep monumental resonance"
+    },
+    "90": {
+      "name": "Suikinkutsu japonais",
+      "note": "Suikinkutsu japonais. Subterranean ceramic water harp , Crystalline Japanese drops"
+    },
+    "91": {
+      "name": "Abeilles parmi les fleurs de printemps",
+      "note": "Abeilles parmi les fleurs de printemps. Warm gentle hum of honeybees among blooming cherry blossoms"
+    },
+    "92": {
+      "name": "Bambouseraie japonaise",
+      "note": "Bambouseraie japonaise. Swaying bamboo stalks & quiet twilight rustle in Shiga"
+    },
+    "93": {
+      "name": "Cloche de méditation de Kyoto",
+      "note": "Cloche de méditation de Kyoto. Resonant Zen meditation bell , Serene temple decay"
+    },
+    "94": {
+      "name": "Hiboux du crépuscule en montagne",
+      "note": "Hiboux du crépuscule en montagne. Nocturnal forest owls calling softly in quiet twilight air"
+    }
+  },
+  "it": {
+    "0": {
+      "name": "Organismo",
+      "note": "Organismo. Living generative harmonic"
+    },
+    "1": {
+      "name": "Campana tibetana",
+      "note": "Campana tibetana. Warm resonant bowl"
+    },
+    "2": {
+      "name": "Campana del tempio",
+      "note": "Campana del tempio. Gentle Vipassana bell"
+    },
+    "3": {
+      "name": "Pioggia",
+      "note": "Pioggia. Steady natural rainfall"
+    },
+    "4": {
+      "name": "Rumore rosa",
+      "note": "Rumore rosa. Recorded 1/f noise"
+    },
+    "5": {
+      "name": "Rumore bianco",
+      "note": "Rumore bianco. Full-spectrum masking"
+    },
+    "6": {
+      "name": "Caffè",
+      "note": "Caffè. Soft ambient murmur"
+    },
+    "7": {
+      "name": "Temporale",
+      "note": "Temporale. Distant rolling thunder"
+    },
+    "8": {
+      "name": "Onde del mare",
+      "note": "Onde del mare. Rhythmic coastal surf"
+    },
+    "9": {
+      "name": "Camino",
+      "note": "Camino. Crackling hearth warmth"
+    },
+    "10": {
+      "name": "Uccelli del bosco",
+      "note": "Uccelli del bosco. Dawn woodland chorus"
+    },
+    "11": {
+      "name": "Ruscello",
+      "note": "Ruscello. Flowing mountain brook"
+    },
+    "12": {
+      "name": "Rumore marrone",
+      "note": "Rumore marrone. Recorded deep rumble"
+    },
+    "13": {
+      "name": "Theta 6 Hz",
+      "note": "Theta 6 Hz. 174/180 Hz , Deep Vipassana (headphones)"
+    },
+    "14": {
+      "name": "Alpha 10 Hz",
+      "note": "Alpha 10 Hz. 216/226 Hz , Calm focus (headphones)"
+    },
+    "15": {
+      "name": "Gamma 40 Hz",
+      "note": "Gamma 40 Hz. 256/296 Hz , Cognitive clarity (headphones)"
+    },
+    "16": {
+      "name": "Rumore rosa 1/f",
+      "note": "Rumore rosa 1/f. Calibrated stereo 1/f , Sleep & focus"
+    },
+    "17": {
+      "name": "Rumore marrone 1/f²",
+      "note": "Rumore marrone 1/f². Deep warm 1/f² , Calming & grounding"
+    },
+    "18": {
+      "name": "Campane tibetane",
+      "note": "Campane tibetane. Multi-partial overtones + slow strikes"
+    },
+    "19": {
+      "name": "Respiro 4-7-8",
+      "note": "Respiro 4-7-8. 4s inhale , 7s hold , 8s exhale guide"
+    },
+    "20": {
+      "name": "Respiro a scatola",
+      "note": "Respiro a scatola. 4-4-4-4 rhythmic breath reset"
+    },
+    "21": {
+      "name": "Delta 2 Hz",
+      "note": "Delta 2 Hz. 136.1/138.1 Hz Om , Deep sleep (headphones)"
+    },
+    "22": {
+      "name": "Armonica 432 Hz",
+      "note": "Armonica 432 Hz. Warm 432 Hz acoustic drone (no headphones)"
+    },
+    "23": {
+      "name": "Solfeggio 528 Hz",
+      "note": "Solfeggio 528 Hz. 528 Hz harmonic resonance (no headphones)"
+    },
+    "24": {
+      "name": "Om sacro 136.1 Hz",
+      "note": "Om sacro 136.1 Hz. Warm tanpura Om drone (no headphones)"
+    },
+    "25": {
+      "name": "Grilli notturni",
+      "note": "Grilli notturni. Gentle nocturnal cricket chorus"
+    },
+    "26": {
+      "name": "Vento tra i pini",
+      "note": "Vento tra i pini. Soft wind through pine canopy"
+    },
+    "27": {
+      "name": "Silenzio d inverno",
+      "note": "Silenzio d inverno. Muffled winter snowfall hush"
+    },
+    "28": {
+      "name": "Grotta profonda",
+      "note": "Grotta profonda. Subterranean acoustic resonance"
+    },
+    "29": {
+      "name": "Gong del monastero",
+      "note": "Gong del monastero. Deep bronze Vipassana gong"
+    },
+    "30": {
+      "name": "Respiro Anapana",
+      "note": "Respiro Anapana. Gentle nostril-breath acoustic pacer"
+    },
+    "31": {
+      "name": "Schumann 7.83 Hz",
+      "note": "Schumann 7.83 Hz. Earth ELF resonance (headphones)"
+    },
+    "32": {
+      "name": "Theta isocrono 5.5 Hz",
+      "note": "Theta isocrono 5.5 Hz. Deep theta pulse (no headphones)"
+    },
+    "33": {
+      "name": "174 Hz radicamento",
+      "note": "174 Hz radicamento. Low body-scan grounding drone"
+    },
+    "34": {
+      "name": "396 Hz rilascio",
+      "note": "396 Hz rilascio. Warm tension-release harmonic drone"
+    },
+    "35": {
+      "name": "Focus SMR 14 Hz",
+      "note": "Focus SMR 14 Hz. 14 Hz sensorimotor rhythm , Calm sustained attention (headphones)"
+    },
+    "36": {
+      "name": "Theta profondo 4.5 Hz",
+      "note": "Theta profondo 4.5 Hz. 160/164.5 Hz , Deep Vipassana insight (headphones)"
+    },
+    "37": {
+      "name": "Epsilon 0.5 Hz",
+      "note": "Epsilon 0.5 Hz. 120/120.5 Hz , Ultra-deep stillness (headphones)"
+    },
+    "38": {
+      "name": "40 Hz con maschera rosa",
+      "note": "40 Hz con maschera rosa. MIT GENUS 40 Hz + 1/f pink mask (headphones)"
+    },
+    "39": {
+      "name": "285 Hz ripristino",
+      "note": "285 Hz ripristino. Warm 285 Hz harmonic overtone drone"
+    },
+    "40": {
+      "name": "852 Hz chiarezza",
+      "note": "852 Hz chiarezza. Soft warm crystalline 852 Hz overtone pad"
+    },
+    "41": {
+      "name": "Campana di cristallo",
+      "note": "Campana di cristallo. Pure quartz singing bowl with lush decay"
+    },
+    "42": {
+      "name": "Respiro di shakuhachi",
+      "note": "Respiro di shakuhachi. Zen bamboo flute airy pentatonic drone"
+    },
+    "43": {
+      "name": "Goccia d acqua zen",
+      "note": "Goccia d acqua zen. Resonant cavern water droplets"
+    },
+    "44": {
+      "name": "Tanpura profonda",
+      "note": "Tanpura profonda. Classic Sa-Pa-Sa-Sa jawari drone"
+    },
+    "45": {
+      "name": "Aurora artica",
+      "note": "Aurora artica. Sub-zero stratospheric wind & shimmer"
+    },
+    "46": {
+      "name": "Pioggia sul bambù",
+      "note": "Pioggia sul bambù. Crisp rainfall on hollow bamboo leaves"
+    },
+    "47": {
+      "name": "Oceano di mezzanotte",
+      "note": "Oceano di mezzanotte. Slow heavy deep-bass nocturnal swells"
+    },
+    "48": {
+      "name": "Nebbia alpina",
+      "note": "Nebbia alpina. High-altitude quiet mountain air"
+    },
+    "49": {
+      "name": "Sorgente termale",
+      "note": "Sorgente termale. Warm subterranean mineral water flow"
+    },
+    "50": {
+      "name": "Shishi-odoshi",
+      "note": "Shishi-odoshi. Japanese bamboo water fountain clack & trickle"
+    },
+    "51": {
+      "name": "Bosco di bambù di Kyoto",
+      "note": "Bosco di bambù di Kyoto. Gentle breeze rustling tall Kyoto bamboo stalks"
+    },
+    "52": {
+      "name": "Pioggia sul tetto del tempio",
+      "note": "Pioggia sul tetto del tempio. Warm rain on wooden temple eaves & garden stones"
+    },
+    "53": {
+      "name": "Campanelli Fūrin",
+      "note": "Campanelli Fūrin. Crystalline Japanese glass chimes in summer breeze"
+    },
+    "54": {
+      "name": "Piccola campana tibetana",
+      "note": "Piccola campana tibetana. 128 mm hand-forged Nepalese bowl , High crystalline overtones"
+    },
+    "55": {
+      "name": "Sorgente azzurra di onsen",
+      "note": "Sorgente azzurra di onsen. Gentle bubbling azure geothermal mineral pool"
+    },
+    "56": {
+      "name": "Notte nel giardino zen",
+      "note": "Notte nel giardino zen. Summer evening crickets, pond ripples & cicadas"
+    },
+    "57": {
+      "name": "Mattina al monastero",
+      "note": "Mattina al monastero. Mountain dawn wind, birdsong & distant temple bell"
+    },
+    "58": {
+      "name": "Scansione corporea Vipassana",
+      "note": "Scansione corporea Vipassana. Mindful head-to-toe body scan with meditation bell"
+    },
+    "59": {
+      "name": "Metta Bhavana",
+      "note": "Metta Bhavana. Warm loving-kindness practice & gentle prompts"
+    },
+    "60": {
+      "name": "Conteggio zen del respiro 1-10",
+      "note": "Conteggio zen del respiro 1-10. Classic Susokukan counting 1-10 with breath pacer"
+    },
+    "61": {
+      "name": "Respiro coerente 5.5 s",
+      "note": "Respiro coerente 5.5 s. 5.5s inhale , 5.5s exhale heart-rate coherence"
+    },
+    "62": {
+      "name": "Campana tibetana media",
+      "note": "Campana tibetana media. 160 mm hand-forged Nepalese bowl , Warm balanced resonance"
+    },
+    "63": {
+      "name": "Grande campana tibetana",
+      "note": "Grande campana tibetana. 301 mm hand-forged Nepalese bowl , Deep low fundamental"
+    },
+    "64": {
+      "name": "Fiori di sakura",
+      "note": "Fiori di sakura. Spring cherry blossom breeze & gentle morning birdsong"
+    },
+    "65": {
+      "name": "Vento del deserto",
+      "note": "Vento del deserto. Open Sahara dunes , Natural acoustic desert wind"
+    },
+    "66": {
+      "name": "Campana a intervalli Vipassana (5 min)",
+      "note": "Campana a intervalli Vipassana (5 min). Pure silence with real Buddhist bell every 5 minutes"
+    },
+    "67": {
+      "name": "Nadi Shodhana",
+      "note": "Nadi Shodhana. Alternate-nostril pranayama , Calm autonomic balance"
+    },
+    "68": {
+      "name": "Sospiro fisiologico",
+      "note": "Sospiro fisiologico. Stanford double-inhale + long exhale , Rapid stress reset"
+    },
+    "69": {
+      "name": "Gong Shamatha",
+      "note": "Gong Shamatha. Real bronze monastery gong , Calm-abiding single focus"
+    },
+    "70": {
+      "name": "Meditazione camminata (Chankrama)",
+      "note": "Meditazione camminata (Chankrama). Mindful slow step cadence , Lift , Move , Place"
+    },
+    "71": {
+      "name": "Impulso Gamma 40 Hz (senza cuffie)",
+      "note": "Impulso Gamma 40 Hz (senza cuffie). MIT GENUS-style 40 Hz auditory pulse , Works on speakers"
+    },
+    "72": {
+      "name": "Alpha 10 Hz isocrono (senza cuffie)",
+      "note": "Alpha 10 Hz isocrono (senza cuffie). 10 Hz ASSR calm-focus pulse , Works on speakers"
+    },
+    "73": {
+      "name": "Guqin cinese",
+      "note": "Guqin cinese. Real pentatonic Guqin zither"
+    },
+    "74": {
+      "name": "Guzheng cinese",
+      "note": "Guzheng cinese. Solo acoustic Guzheng"
+    },
+    "75": {
+      "name": "Mokugyo e canto",
+      "note": "Mokugyo e canto. Japanese wooden fish drum & temple chanting"
+    },
+    "76": {
+      "name": "Foresta di cedri del Giappone",
+      "note": "Foresta di cedri del Giappone. Real forest bathing (Shinrin-yoku)"
+    },
+    "77": {
+      "name": "Canto dell Om sacro",
+      "note": "Canto dell Om sacro. Layered resonant Om mantra"
+    },
+    "78": {
+      "name": "Sutra del cuore (tibetano)",
+      "note": "Sutra del cuore (tibetano). Authentic Tibetan monastery Prajna Paramita chanting"
+    },
+    "79": {
+      "name": "Om monastico profondo",
+      "note": "Om monastico profondo. Deep monastic overtone Om drone"
+    },
+    "80": {
+      "name": "Koto giapponese classico",
+      "note": "Koto giapponese classico. Traditional solo acoustic Koto"
+    },
+    "81": {
+      "name": "Flauto di bambù solo",
+      "note": "Flauto di bambù solo. Soft acoustic bamboo flute , Slow meditative breath"
+    },
+    "82": {
+      "name": "Erhu cinese e natura",
+      "note": "Erhu cinese e natura. Lyrical solo Erhu over soft forest rain"
+    },
+    "83": {
+      "name": "Om Mani Padme Hum",
+      "note": "Om Mani Padme Hum. Authentic Tibetan compassion mantra , Quiet focus"
+    },
+    "84": {
+      "name": "Sakura, Sakura",
+      "note": "Sakura, Sakura. Traditional Japanese cherry blossom Koto melody"
+    },
+    "85": {
+      "name": "Corde del tè zen",
+      "note": "Corde del tè zen. Delicate Asian strings for tea ceremony & mindful stillness"
+    },
+    "86": {
+      "name": "Stagno di rane al tramonto",
+      "note": "Stagno di rane al tramonto. Warm natural pond frog chorus at twilight"
+    },
+    "87": {
+      "name": "Cicale di piena estate",
+      "note": "Cicale di piena estate. Bright rhythmic East Asian summer cicada chorus"
+    },
+    "88": {
+      "name": "Vasca di pietra Tsukubai",
+      "note": "Vasca di pietra Tsukubai. Real Kyoto temple stone basin , Gentle rhythmic water flow"
+    },
+    "89": {
+      "name": "Campana Bonsho del tempio",
+      "note": "Campana Bonsho del tempio. Zenkō-ji bronze temple bell , Deep monumental resonance"
+    },
+    "90": {
+      "name": "Suikinkutsu giapponese",
+      "note": "Suikinkutsu giapponese. Subterranean ceramic water harp , Crystalline Japanese drops"
+    },
+    "91": {
+      "name": "Api tra i fiori di primavera",
+      "note": "Api tra i fiori di primavera. Warm gentle hum of honeybees among blooming cherry blossoms"
+    },
+    "92": {
+      "name": "Bosco di bambù giapponese",
+      "note": "Bosco di bambù giapponese. Swaying bamboo stalks & quiet twilight rustle in Shiga"
+    },
+    "93": {
+      "name": "Campana di meditazione di Kyoto",
+      "note": "Campana di meditazione di Kyoto. Resonant Zen meditation bell , Serene temple decay"
+    },
+    "94": {
+      "name": "Gufi del crepuscolo in montagna",
+      "note": "Gufi del crepuscolo in montagna. Nocturnal forest owls calling softly in quiet twilight air"
+    }
+  },
+  "ja": {
+    "0": {
+      "name": "オーガニズム",
+      "note": "オーガニズム. Living generative harmonic"
+    },
+    "1": {
+      "name": "シンギングボウル",
+      "note": "シンギングボウル. Warm resonant bowl"
+    },
+    "2": {
+      "name": "寺の鐘",
+      "note": "寺の鐘. Gentle Vipassana bell"
+    },
+    "3": {
+      "name": "雨",
+      "note": "雨. Steady natural rainfall"
+    },
+    "4": {
+      "name": "ピンクノイズ",
+      "note": "ピンクノイズ. Recorded 1/f noise"
+    },
+    "5": {
+      "name": "ホワイトノイズ",
+      "note": "ホワイトノイズ. Full-spectrum masking"
+    },
+    "6": {
+      "name": "カフェ",
+      "note": "カフェ. Soft ambient murmur"
+    },
+    "7": {
+      "name": "雷雨",
+      "note": "雷雨. Distant rolling thunder"
+    },
+    "8": {
+      "name": "波",
+      "note": "波. Rhythmic coastal surf"
+    },
+    "9": {
+      "name": "暖炉",
+      "note": "暖炉. Crackling hearth warmth"
+    },
+    "10": {
+      "name": "森の鳥",
+      "note": "森の鳥. Dawn woodland chorus"
+    },
+    "11": {
+      "name": "小川",
+      "note": "小川. Flowing mountain brook"
+    },
+    "12": {
+      "name": "ブラウンノイズ",
+      "note": "ブラウンノイズ. Recorded deep rumble"
+    },
+    "13": {
+      "name": "Theta 6 Hz",
+      "note": "Theta 6 Hz. 174/180 Hz , Deep Vipassana (headphones)"
+    },
+    "14": {
+      "name": "Alpha 10 Hz",
+      "note": "Alpha 10 Hz. 216/226 Hz , Calm focus (headphones)"
+    },
+    "15": {
+      "name": "Gamma 40 Hz",
+      "note": "Gamma 40 Hz. 256/296 Hz , Cognitive clarity (headphones)"
+    },
+    "16": {
+      "name": "ピンクノイズ 1/f",
+      "note": "ピンクノイズ 1/f. Calibrated stereo 1/f , Sleep & focus"
+    },
+    "17": {
+      "name": "ブラウンノイズ 1/f²",
+      "note": "ブラウンノイズ 1/f². Deep warm 1/f² , Calming & grounding"
+    },
+    "18": {
+      "name": "チベットのシンギングボウル",
+      "note": "チベットのシンギングボウル. Multi-partial overtones + slow strikes"
+    },
+    "19": {
+      "name": "4-7-8 呼吸",
+      "note": "4-7-8 呼吸. 4s inhale , 7s hold , 8s exhale guide"
+    },
+    "20": {
+      "name": "ボックス呼吸",
+      "note": "ボックス呼吸. 4-4-4-4 rhythmic breath reset"
+    },
+    "21": {
+      "name": "Delta 2 Hz",
+      "note": "Delta 2 Hz. 136.1/138.1 Hz Om , Deep sleep (headphones)"
+    },
+    "22": {
+      "name": "432 Hz 倍音",
+      "note": "432 Hz 倍音. Warm 432 Hz acoustic drone (no headphones)"
+    },
+    "23": {
+      "name": "528 Hz ソルフェジオ",
+      "note": "528 Hz ソルフェジオ. 528 Hz harmonic resonance (no headphones)"
+    },
+    "24": {
+      "name": "聖なる Om 136.1 Hz",
+      "note": "聖なる Om 136.1 Hz. Warm tanpura Om drone (no headphones)"
+    },
+    "25": {
+      "name": "夜の虫",
+      "note": "夜の虫. Gentle nocturnal cricket chorus"
+    },
+    "26": {
+      "name": "松風",
+      "note": "松風. Soft wind through pine canopy"
+    },
+    "27": {
+      "name": "冬の静けさ",
+      "note": "冬の静けさ. Muffled winter snowfall hush"
+    },
+    "28": {
+      "name": "深い洞窟",
+      "note": "深い洞窟. Subterranean acoustic resonance"
+    },
+    "29": {
+      "name": "僧院のゴング",
+      "note": "僧院のゴング. Deep bronze Vipassana gong"
+    },
+    "30": {
+      "name": "アーナーパーナ呼吸",
+      "note": "アーナーパーナ呼吸. Gentle nostril-breath acoustic pacer"
+    },
+    "31": {
+      "name": "Schumann 7.83 Hz",
+      "note": "Schumann 7.83 Hz. Earth ELF resonance (headphones)"
+    },
+    "32": {
+      "name": "等時 Theta 5.5 Hz",
+      "note": "等時 Theta 5.5 Hz. Deep theta pulse (no headphones)"
+    },
+    "33": {
+      "name": "174 Hz グラウンディング",
+      "note": "174 Hz グラウンディング. Low body-scan grounding drone"
+    },
+    "34": {
+      "name": "396 Hz 解放",
+      "note": "396 Hz 解放. Warm tension-release harmonic drone"
+    },
+    "35": {
+      "name": "SMR 14 Hz 集中",
+      "note": "SMR 14 Hz 集中. 14 Hz sensorimotor rhythm , Calm sustained attention (headphones)"
+    },
+    "36": {
+      "name": "深い Theta 4.5 Hz",
+      "note": "深い Theta 4.5 Hz. 160/164.5 Hz , Deep Vipassana insight (headphones)"
+    },
+    "37": {
+      "name": "Epsilon 0.5 Hz",
+      "note": "Epsilon 0.5 Hz. 120/120.5 Hz , Ultra-deep stillness (headphones)"
+    },
+    "38": {
+      "name": "40 Hz とピンクマスク",
+      "note": "40 Hz とピンクマスク. MIT GENUS 40 Hz + 1/f pink mask (headphones)"
+    },
+    "39": {
+      "name": "285 Hz 修復",
+      "note": "285 Hz 修復. Warm 285 Hz harmonic overtone drone"
+    },
+    "40": {
+      "name": "852 Hz 明晰",
+      "note": "852 Hz 明晰. Soft warm crystalline 852 Hz overtone pad"
+    },
+    "41": {
+      "name": "クリスタルボウル",
+      "note": "クリスタルボウル. Pure quartz singing bowl with lush decay"
+    },
+    "42": {
+      "name": "尺八の息",
+      "note": "尺八の息. Zen bamboo flute airy pentatonic drone"
+    },
+    "43": {
+      "name": "禅の水滴",
+      "note": "禅の水滴. Resonant cavern water droplets"
+    },
+    "44": {
+      "name": "深いタンプーラ",
+      "note": "深いタンプーラ. Classic Sa-Pa-Sa-Sa jawari drone"
+    },
+    "45": {
+      "name": "北極のオーロラ",
+      "note": "北極のオーロラ. Sub-zero stratospheric wind & shimmer"
+    },
+    "46": {
+      "name": "竹林の雨",
+      "note": "竹林の雨. Crisp rainfall on hollow bamboo leaves"
+    },
+    "47": {
+      "name": "真夜中の海",
+      "note": "真夜中の海. Slow heavy deep-bass nocturnal swells"
+    },
+    "48": {
+      "name": "高山の霧",
+      "note": "高山の霧. High-altitude quiet mountain air"
+    },
+    "49": {
+      "name": "温泉",
+      "note": "温泉. Warm subterranean mineral water flow"
+    },
+    "50": {
+      "name": "ししおどし",
+      "note": "ししおどし. Japanese bamboo water fountain clack & trickle"
+    },
+    "51": {
+      "name": "京都の竹林",
+      "note": "京都の竹林. Gentle breeze rustling tall Kyoto bamboo stalks"
+    },
+    "52": {
+      "name": "寺の屋根の雨",
+      "note": "寺の屋根の雨. Warm rain on wooden temple eaves & garden stones"
+    },
+    "53": {
+      "name": "風鈴",
+      "note": "風鈴. Crystalline Japanese glass chimes in summer breeze"
+    },
+    "54": {
+      "name": "小さなチベットのシンギングボウル",
+      "note": "小さなチベットのシンギングボウル. 128 mm hand-forged Nepalese bowl , High crystalline overtones"
+    },
+    "55": {
+      "name": "青い温泉",
+      "note": "青い温泉. Gentle bubbling azure geothermal mineral pool"
+    },
+    "56": {
+      "name": "禅庭の夜",
+      "note": "禅庭の夜. Summer evening crickets, pond ripples & cicadas"
+    },
+    "57": {
+      "name": "僧院の朝",
+      "note": "僧院の朝. Mountain dawn wind, birdsong & distant temple bell"
+    },
+    "58": {
+      "name": "ヴィパッサナーのボディスキャン",
+      "note": "ヴィパッサナーのボディスキャン. Mindful head-to-toe body scan with meditation bell"
+    },
+    "59": {
+      "name": "メッタ瞑想",
+      "note": "メッタ瞑想. Warm loving-kindness practice & gentle prompts"
+    },
+    "60": {
+      "name": "禅の数息 1-10",
+      "note": "禅の数息 1-10. Classic Susokukan counting 1-10 with breath pacer"
+    },
+    "61": {
+      "name": "コヒーレント呼吸 5.5 秒",
+      "note": "コヒーレント呼吸 5.5 秒. 5.5s inhale , 5.5s exhale heart-rate coherence"
+    },
+    "62": {
+      "name": "中くらいのチベットのシンギングボウル",
+      "note": "中くらいのチベットのシンギングボウル. 160 mm hand-forged Nepalese bowl , Warm balanced resonance"
+    },
+    "63": {
+      "name": "大きなチベットのシンギングボウル",
+      "note": "大きなチベットのシンギングボウル. 301 mm hand-forged Nepalese bowl , Deep low fundamental"
+    },
+    "64": {
+      "name": "桜",
+      "note": "桜. Spring cherry blossom breeze & gentle morning birdsong"
+    },
+    "65": {
+      "name": "砂漠の風",
+      "note": "砂漠の風. Open Sahara dunes , Natural acoustic desert wind"
+    },
+    "66": {
+      "name": "ヴィパッサナーの間隔の鐘 5 分",
+      "note": "ヴィパッサナーの間隔の鐘 5 分. Pure silence with real Buddhist bell every 5 minutes"
+    },
+    "67": {
+      "name": "ナーディーショーダナ",
+      "note": "ナーディーショーダナ. Alternate-nostril pranayama , Calm autonomic balance"
+    },
+    "68": {
+      "name": "生理的ため息",
+      "note": "生理的ため息. Stanford double-inhale + long exhale , Rapid stress reset"
+    },
+    "69": {
+      "name": "サマタのゴング",
+      "note": "サマタのゴング. Real bronze monastery gong , Calm-abiding single focus"
+    },
+    "70": {
+      "name": "歩行瞑想",
+      "note": "歩行瞑想. Mindful slow step cadence , Lift , Move , Place"
+    },
+    "71": {
+      "name": "Gamma 40 Hz パルス ヘッドホンなし",
+      "note": "Gamma 40 Hz パルス ヘッドホンなし. MIT GENUS-style 40 Hz auditory pulse , Works on speakers"
+    },
+    "72": {
+      "name": "Alpha 10 Hz 等時 ヘッドホンなし",
+      "note": "Alpha 10 Hz 等時 ヘッドホンなし. 10 Hz ASSR calm-focus pulse , Works on speakers"
+    },
+    "73": {
+      "name": "中国の古琴",
+      "note": "中国の古琴. Real pentatonic Guqin zither"
+    },
+    "74": {
+      "name": "中国の古筝",
+      "note": "中国の古筝. Solo acoustic Guzheng"
+    },
+    "75": {
+      "name": "木魚と読経",
+      "note": "木魚と読経. Japanese wooden fish drum & temple chanting"
+    },
+    "76": {
+      "name": "日本の杉林",
+      "note": "日本の杉林. Real forest bathing (Shinrin-yoku)"
+    },
+    "77": {
+      "name": "聖なる Om の唱和",
+      "note": "聖なる Om の唱和. Layered resonant Om mantra"
+    },
+    "78": {
+      "name": "般若心経 チベット",
+      "note": "般若心経 チベット. Authentic Tibetan monastery Prajna Paramita chanting"
+    },
+    "79": {
+      "name": "深い僧院の Om",
+      "note": "深い僧院の Om. Deep monastic overtone Om drone"
+    },
+    "80": {
+      "name": "日本の箏",
+      "note": "日本の箏. Traditional solo acoustic Koto"
+    },
+    "81": {
+      "name": "竹笛の独奏",
+      "note": "竹笛の独奏. Soft acoustic bamboo flute , Slow meditative breath"
+    },
+    "82": {
+      "name": "二胡と自然",
+      "note": "二胡と自然. Lyrical solo Erhu over soft forest rain"
+    },
+    "83": {
+      "name": "オーム マニ パドメ フム",
+      "note": "オーム マニ パドメ フム. Authentic Tibetan compassion mantra , Quiet focus"
+    },
+    "84": {
+      "name": "さくらさくら",
+      "note": "さくらさくら. Traditional Japanese cherry blossom Koto melody"
+    },
+    "85": {
+      "name": "茶の席の弦",
+      "note": "茶の席の弦. Delicate Asian strings for tea ceremony & mindful stillness"
+    },
+    "86": {
+      "name": "夕暮れの蛙の池",
+      "note": "夕暮れの蛙の池. Warm natural pond frog chorus at twilight"
+    },
+    "87": {
+      "name": "真夏の蝉",
+      "note": "真夏の蝉. Bright rhythmic East Asian summer cicada chorus"
+    },
+    "88": {
+      "name": "蹲踞",
+      "note": "蹲踞. Real Kyoto temple stone basin , Gentle rhythmic water flow"
+    },
+    "89": {
+      "name": "梵鐘",
+      "note": "梵鐘. Zenkō-ji bronze temple bell , Deep monumental resonance"
+    },
+    "90": {
+      "name": "水琴窟",
+      "note": "水琴窟. Subterranean ceramic water harp , Crystalline Japanese drops"
+    },
+    "91": {
+      "name": "春の花と蜜蜂",
+      "note": "春の花と蜜蜂. Warm gentle hum of honeybees among blooming cherry blossoms"
+    },
+    "92": {
+      "name": "日本の竹林",
+      "note": "日本の竹林. Swaying bamboo stalks & quiet twilight rustle in Shiga"
+    },
+    "93": {
+      "name": "京都の瞑想の鐘",
+      "note": "京都の瞑想の鐘. Resonant Zen meditation bell , Serene temple decay"
+    },
+    "94": {
+      "name": "山の黄昏の梟",
+      "note": "山の黄昏の梟. Nocturnal forest owls calling softly in quiet twilight air"
+    }
+  },
+  "hi": {
+    "0": {
+      "name": "ऑर्गेनिज्म",
+      "note": "ऑर्गेनिज्म. Living generative harmonic"
+    },
+    "1": {
+      "name": "सिंगिंग बाउल",
+      "note": "सिंगिंग बाउल. Warm resonant bowl"
+    },
+    "2": {
+      "name": "मंदिर की घंटी",
+      "note": "मंदिर की घंटी. Gentle Vipassana bell"
+    },
+    "3": {
+      "name": "बारिश",
+      "note": "बारिश. Steady natural rainfall"
+    },
+    "4": {
+      "name": "गुलाबी शोर",
+      "note": "गुलाबी शोर. Recorded 1/f noise"
+    },
+    "5": {
+      "name": "सफेद शोर",
+      "note": "सफेद शोर. Full-spectrum masking"
+    },
+    "6": {
+      "name": "कैफ़े",
+      "note": "कैफ़े. Soft ambient murmur"
+    },
+    "7": {
+      "name": "आंधी",
+      "note": "आंधी. Distant rolling thunder"
+    },
+    "8": {
+      "name": "समुद्र की लहरें",
+      "note": "समुद्र की लहरें. Rhythmic coastal surf"
+    },
+    "9": {
+      "name": "अंगीठी",
+      "note": "अंगीठी. Crackling hearth warmth"
+    },
+    "10": {
+      "name": "जंगल के पक्षी",
+      "note": "जंगल के पक्षी. Dawn woodland chorus"
+    },
+    "11": {
+      "name": "धारा",
+      "note": "धारा. Flowing mountain brook"
+    },
+    "12": {
+      "name": "भूरा शोर",
+      "note": "भूरा शोर. Recorded deep rumble"
+    },
+    "13": {
+      "name": "Theta 6 Hz",
+      "note": "Theta 6 Hz. 174/180 Hz , Deep Vipassana (headphones)"
+    },
+    "14": {
+      "name": "Alpha 10 Hz",
+      "note": "Alpha 10 Hz. 216/226 Hz , Calm focus (headphones)"
+    },
+    "15": {
+      "name": "Gamma 40 Hz",
+      "note": "Gamma 40 Hz. 256/296 Hz , Cognitive clarity (headphones)"
+    },
+    "16": {
+      "name": "गुलाबी शोर 1/f",
+      "note": "गुलाबी शोर 1/f. Calibrated stereo 1/f , Sleep & focus"
+    },
+    "17": {
+      "name": "भूरा शोर 1/f²",
+      "note": "भूरा शोर 1/f². Deep warm 1/f² , Calming & grounding"
+    },
+    "18": {
+      "name": "तिब्बती सिंगिंग बाउल",
+      "note": "तिब्बती सिंगिंग बाउल. Multi-partial overtones + slow strikes"
+    },
+    "19": {
+      "name": "4-7-8 श्वास",
+      "note": "4-7-8 श्वास. 4s inhale , 7s hold , 8s exhale guide"
+    },
+    "20": {
+      "name": "बॉक्स श्वास",
+      "note": "बॉक्स श्वास. 4-4-4-4 rhythmic breath reset"
+    },
+    "21": {
+      "name": "Delta 2 Hz",
+      "note": "Delta 2 Hz. 136.1/138.1 Hz Om , Deep sleep (headphones)"
+    },
+    "22": {
+      "name": "432 Hz स्वर",
+      "note": "432 Hz स्वर. Warm 432 Hz acoustic drone (no headphones)"
+    },
+    "23": {
+      "name": "528 Hz सोल्फेजियो",
+      "note": "528 Hz सोल्फेजियो. 528 Hz harmonic resonance (no headphones)"
+    },
+    "24": {
+      "name": "पवित्र Om 136.1 Hz",
+      "note": "पवित्र Om 136.1 Hz. Warm tanpura Om drone (no headphones)"
+    },
+    "25": {
+      "name": "रात के झींगुर",
+      "note": "रात के झींगुर. Gentle nocturnal cricket chorus"
+    },
+    "26": {
+      "name": "चीड़ की हवा",
+      "note": "चीड़ की हवा. Soft wind through pine canopy"
+    },
+    "27": {
+      "name": "सर्दी की शांति",
+      "note": "सर्दी की शांति. Muffled winter snowfall hush"
+    },
+    "28": {
+      "name": "गहरी गुफा",
+      "note": "गहरी गुफा. Subterranean acoustic resonance"
+    },
+    "29": {
+      "name": "मठ का घंटा",
+      "note": "मठ का घंटा. Deep bronze Vipassana gong"
+    },
+    "30": {
+      "name": "अनापान श्वास",
+      "note": "अनापान श्वास. Gentle nostril-breath acoustic pacer"
+    },
+    "31": {
+      "name": "Schumann 7.83 Hz",
+      "note": "Schumann 7.83 Hz. Earth ELF resonance (headphones)"
+    },
+    "32": {
+      "name": "समयांतर Theta 5.5 Hz",
+      "note": "समयांतर Theta 5.5 Hz. Deep theta pulse (no headphones)"
+    },
+    "33": {
+      "name": "174 Hz जड़",
+      "note": "174 Hz जड़. Low body-scan grounding drone"
+    },
+    "34": {
+      "name": "396 Hz छोड़ना",
+      "note": "396 Hz छोड़ना. Warm tension-release harmonic drone"
+    },
+    "35": {
+      "name": "SMR 14 Hz एकाग्रता",
+      "note": "SMR 14 Hz एकाग्रता. 14 Hz sensorimotor rhythm , Calm sustained attention (headphones)"
+    },
+    "36": {
+      "name": "गहरा Theta 4.5 Hz",
+      "note": "गहरा Theta 4.5 Hz. 160/164.5 Hz , Deep Vipassana insight (headphones)"
+    },
+    "37": {
+      "name": "Epsilon 0.5 Hz",
+      "note": "Epsilon 0.5 Hz. 120/120.5 Hz , Ultra-deep stillness (headphones)"
+    },
+    "38": {
+      "name": "40 Hz और गुलाबी आवरण",
+      "note": "40 Hz और गुलाबी आवरण. MIT GENUS 40 Hz + 1/f pink mask (headphones)"
+    },
+    "39": {
+      "name": "285 Hz पुनर्स्थापना",
+      "note": "285 Hz पुनर्स्थापना. Warm 285 Hz harmonic overtone drone"
+    },
+    "40": {
+      "name": "852 Hz स्पष्टता",
+      "note": "852 Hz स्पष्टता. Soft warm crystalline 852 Hz overtone pad"
+    },
+    "41": {
+      "name": "क्रिस्टल बाउल",
+      "note": "क्रिस्टल बाउल. Pure quartz singing bowl with lush decay"
+    },
+    "42": {
+      "name": "शाकुहाची श्वास",
+      "note": "शाकुहाची श्वास. Zen bamboo flute airy pentatonic drone"
+    },
+    "43": {
+      "name": "ज़ेन जल बूँद",
+      "note": "ज़ेन जल बूँद. Resonant cavern water droplets"
+    },
+    "44": {
+      "name": "गहरी तानपूरा",
+      "note": "गहरी तानपूरा. Classic Sa-Pa-Sa-Sa jawari drone"
+    },
+    "45": {
+      "name": "आर्कटिक अरोरा",
+      "note": "आर्कटिक अरोरा. Sub-zero stratospheric wind & shimmer"
+    },
+    "46": {
+      "name": "बाँस पर बारिश",
+      "note": "बाँस पर बारिश. Crisp rainfall on hollow bamboo leaves"
+    },
+    "47": {
+      "name": "मध्यरात्रि सागर",
+      "note": "मध्यरात्रि सागर. Slow heavy deep-bass nocturnal swells"
+    },
+    "48": {
+      "name": "अल्पाइन धुंध",
+      "note": "अल्पाइन धुंध. High-altitude quiet mountain air"
+    },
+    "49": {
+      "name": "गर्म झरना",
+      "note": "गर्म झरना. Warm subterranean mineral water flow"
+    },
+    "50": {
+      "name": "शिशी ओदोशी",
+      "note": "शिशी ओदोशी. Japanese bamboo water fountain clack & trickle"
+    },
+    "51": {
+      "name": "क्योटो बाँस वन",
+      "note": "क्योटो बाँस वन. Gentle breeze rustling tall Kyoto bamboo stalks"
+    },
+    "52": {
+      "name": "मंदिर की छत पर बारिश",
+      "note": "मंदिर की छत पर बारिश. Warm rain on wooden temple eaves & garden stones"
+    },
+    "53": {
+      "name": "फूरिन घंटियाँ",
+      "note": "फूरिन घंटियाँ. Crystalline Japanese glass chimes in summer breeze"
+    },
+    "54": {
+      "name": "छोटा तिब्बती सिंगिंग बाउल",
+      "note": "छोटा तिब्बती सिंगिंग बाउल. 128 mm hand-forged Nepalese bowl , High crystalline overtones"
+    },
+    "55": {
+      "name": "नीला ओनसेन झरना",
+      "note": "नीला ओनसेन झरना. Gentle bubbling azure geothermal mineral pool"
+    },
+    "56": {
+      "name": "ज़ेन उद्यान की रात",
+      "note": "ज़ेन उद्यान की रात. Summer evening crickets, pond ripples & cicadas"
+    },
+    "57": {
+      "name": "मठ की सुबह",
+      "note": "मठ की सुबह. Mountain dawn wind, birdsong & distant temple bell"
+    },
+    "58": {
+      "name": "विपश्यना शरीर स्कैन",
+      "note": "विपश्यना शरीर स्कैन. Mindful head-to-toe body scan with meditation bell"
+    },
+    "59": {
+      "name": "मैत्री भावना",
+      "note": "मैत्री भावना. Warm loving-kindness practice & gentle prompts"
+    },
+    "60": {
+      "name": "ज़ेन श्वास गिनती 1-10",
+      "note": "ज़ेन श्वास गिनती 1-10. Classic Susokukan counting 1-10 with breath pacer"
+    },
+    "61": {
+      "name": "सुसंगत श्वास 5.5 सेकंड",
+      "note": "सुसंगत श्वास 5.5 सेकंड. 5.5s inhale , 5.5s exhale heart-rate coherence"
+    },
+    "62": {
+      "name": "मध्यम तिब्बती सिंगिंग बाउल",
+      "note": "मध्यम तिब्बती सिंगिंग बाउल. 160 mm hand-forged Nepalese bowl , Warm balanced resonance"
+    },
+    "63": {
+      "name": "बड़ा तिब्बती सिंगिंग बाउल",
+      "note": "बड़ा तिब्बती सिंगिंग बाउल. 301 mm hand-forged Nepalese bowl , Deep low fundamental"
+    },
+    "64": {
+      "name": "साकुरा फूल",
+      "note": "साकुरा फूल. Spring cherry blossom breeze & gentle morning birdsong"
+    },
+    "65": {
+      "name": "रेगिस्तान की हवा",
+      "note": "रेगिस्तान की हवा. Open Sahara dunes , Natural acoustic desert wind"
+    },
+    "66": {
+      "name": "विपश्यना अंतराल घंटी 5 मिनट",
+      "note": "विपश्यना अंतराल घंटी 5 मिनट. Pure silence with real Buddhist bell every 5 minutes"
+    },
+    "67": {
+      "name": "नाड़ी शोधन",
+      "note": "नाड़ी शोधन. Alternate-nostril pranayama , Calm autonomic balance"
+    },
+    "68": {
+      "name": "शारीरिक आह",
+      "note": "शारीरिक आह. Stanford double-inhale + long exhale , Rapid stress reset"
+    },
+    "69": {
+      "name": "शमथ घंटा",
+      "note": "शमथ घंटा. Real bronze monastery gong , Calm-abiding single focus"
+    },
+    "70": {
+      "name": "चलते ध्यान",
+      "note": "चलते ध्यान. Mindful slow step cadence , Lift , Move , Place"
+    },
+    "71": {
+      "name": "Gamma 40 Hz स्पंदन बिना हेडफ़ोन",
+      "note": "Gamma 40 Hz स्पंदन बिना हेडफ़ोन. MIT GENUS-style 40 Hz auditory pulse , Works on speakers"
+    },
+    "72": {
+      "name": "Alpha 10 Hz समयांतर बिना हेडफ़ोन",
+      "note": "Alpha 10 Hz समयांतर बिना हेडफ़ोन. 10 Hz ASSR calm-focus pulse , Works on speakers"
+    },
+    "73": {
+      "name": "चीनी गुकिन",
+      "note": "चीनी गुकिन. Real pentatonic Guqin zither"
+    },
+    "74": {
+      "name": "चीनी गुझेंग",
+      "note": "चीनी गुझेंग. Solo acoustic Guzheng"
+    },
+    "75": {
+      "name": "मोकुग्यो और पाठ",
+      "note": "मोकुग्यो और पाठ. Japanese wooden fish drum & temple chanting"
+    },
+    "76": {
+      "name": "जापान का देवदार वन",
+      "note": "जापान का देवदार वन. Real forest bathing (Shinrin-yoku)"
+    },
+    "77": {
+      "name": "पवित्र Om गायन",
+      "note": "पवित्र Om गायन. Layered resonant Om mantra"
+    },
+    "78": {
+      "name": "हृदय सूत्र तिब्बती",
+      "note": "हृदय सूत्र तिब्बती. Authentic Tibetan monastery Prajna Paramita chanting"
+    },
+    "79": {
+      "name": "गहरा मठ Om",
+      "note": "गहरा मठ Om. Deep monastic overtone Om drone"
+    },
+    "80": {
+      "name": "जापानी कोतो",
+      "note": "जापानी कोतो. Traditional solo acoustic Koto"
+    },
+    "81": {
+      "name": "बाँस बाँसुरी एकल",
+      "note": "बाँस बाँसुरी एकल. Soft acoustic bamboo flute , Slow meditative breath"
+    },
+    "82": {
+      "name": "चीनी एरहू और प्रकृति",
+      "note": "चीनी एरहू और प्रकृति. Lyrical solo Erhu over soft forest rain"
+    },
+    "83": {
+      "name": "ॐ मणि पद्मे हूँ",
+      "note": "ॐ मणि पद्मे हूँ. Authentic Tibetan compassion mantra , Quiet focus"
+    },
+    "84": {
+      "name": "साकुरा साकुरा",
+      "note": "साकुरा साकुरा. Traditional Japanese cherry blossom Koto melody"
+    },
+    "85": {
+      "name": "चाय समारोह के तार",
+      "note": "चाय समारोह के तार. Delicate Asian strings for tea ceremony & mindful stillness"
+    },
+    "86": {
+      "name": "शाम का मेंढक तालाब",
+      "note": "शाम का मेंढक तालाब. Warm natural pond frog chorus at twilight"
+    },
+    "87": {
+      "name": "मध्य ग्रीष्म झींगुर",
+      "note": "मध्य ग्रीष्म झींगुर. Bright rhythmic East Asian summer cicada chorus"
+    },
+    "88": {
+      "name": "त्सुकुबाई पत्थर पात्र",
+      "note": "त्सुकुबाई पत्थर पात्र. Real Kyoto temple stone basin , Gentle rhythmic water flow"
+    },
+    "89": {
+      "name": "मंदिर बोनशो घंटी",
+      "note": "मंदिर बोनशो घंटी. Zenkō-ji bronze temple bell , Deep monumental resonance"
+    },
+    "90": {
+      "name": "जापानी सुइकिन्कुत्सु",
+      "note": "जापानी सुइकिन्कुत्सु. Subterranean ceramic water harp , Crystalline Japanese drops"
+    },
+    "91": {
+      "name": "वसंत फूलों की मधुमक्खियाँ",
+      "note": "वसंत फूलों की मधुमक्खियाँ. Warm gentle hum of honeybees among blooming cherry blossoms"
+    },
+    "92": {
+      "name": "जापानी बाँस वन",
+      "note": "जापानी बाँस वन. Swaying bamboo stalks & quiet twilight rustle in Shiga"
+    },
+    "93": {
+      "name": "क्योटो ध्यान घंटी",
+      "note": "क्योटो ध्यान घंटी. Resonant Zen meditation bell , Serene temple decay"
+    },
+    "94": {
+      "name": "पहाड़ की संध्या के उल्लू",
+      "note": "पहाड़ की संध्या के उल्लू. Nocturnal forest owls calling softly in quiet twilight air"
+    }
+  },
+  "id": {
+    "0": {
+      "name": "Organisme",
+      "note": "Organisme. Living generative harmonic"
+    },
+    "1": {
+      "name": "Mangkuk nyanyi",
+      "note": "Mangkuk nyanyi. Warm resonant bowl"
+    },
+    "2": {
+      "name": "Lonceng kuil",
+      "note": "Lonceng kuil. Gentle Vipassana bell"
+    },
+    "3": {
+      "name": "Hujan",
+      "note": "Hujan. Steady natural rainfall"
+    },
+    "4": {
+      "name": "Derau merah muda",
+      "note": "Derau merah muda. Recorded 1/f noise"
+    },
+    "5": {
+      "name": "Derau putih",
+      "note": "Derau putih. Full-spectrum masking"
+    },
+    "6": {
+      "name": "Kafe",
+      "note": "Kafe. Soft ambient murmur"
+    },
+    "7": {
+      "name": "Badai petir",
+      "note": "Badai petir. Distant rolling thunder"
+    },
+    "8": {
+      "name": "Ombak laut",
+      "note": "Ombak laut. Rhythmic coastal surf"
+    },
+    "9": {
+      "name": "Perapian",
+      "note": "Perapian. Crackling hearth warmth"
+    },
+    "10": {
+      "name": "Burung hutan",
+      "note": "Burung hutan. Dawn woodland chorus"
+    },
+    "11": {
+      "name": "Sungai kecil",
+      "note": "Sungai kecil. Flowing mountain brook"
+    },
+    "12": {
+      "name": "Derau cokelat",
+      "note": "Derau cokelat. Recorded deep rumble"
+    },
+    "13": {
+      "name": "Theta 6 Hz",
+      "note": "Theta 6 Hz. 174/180 Hz , Deep Vipassana (headphones)"
+    },
+    "14": {
+      "name": "Alpha 10 Hz",
+      "note": "Alpha 10 Hz. 216/226 Hz , Calm focus (headphones)"
+    },
+    "15": {
+      "name": "Gamma 40 Hz",
+      "note": "Gamma 40 Hz. 256/296 Hz , Cognitive clarity (headphones)"
+    },
+    "16": {
+      "name": "Derau merah muda 1/f",
+      "note": "Derau merah muda 1/f. Calibrated stereo 1/f , Sleep & focus"
+    },
+    "17": {
+      "name": "Derau cokelat 1/f²",
+      "note": "Derau cokelat 1/f². Deep warm 1/f² , Calming & grounding"
+    },
+    "18": {
+      "name": "Mangkuk Tibet",
+      "note": "Mangkuk Tibet. Multi-partial overtones + slow strikes"
+    },
+    "19": {
+      "name": "Napas 4-7-8",
+      "note": "Napas 4-7-8. 4s inhale , 7s hold , 8s exhale guide"
+    },
+    "20": {
+      "name": "Napas kotak",
+      "note": "Napas kotak. 4-4-4-4 rhythmic breath reset"
+    },
+    "21": {
+      "name": "Delta 2 Hz",
+      "note": "Delta 2 Hz. 136.1/138.1 Hz Om , Deep sleep (headphones)"
+    },
+    "22": {
+      "name": "Harmoni 432 Hz",
+      "note": "Harmoni 432 Hz. Warm 432 Hz acoustic drone (no headphones)"
+    },
+    "23": {
+      "name": "Solfeggio 528 Hz",
+      "note": "Solfeggio 528 Hz. 528 Hz harmonic resonance (no headphones)"
+    },
+    "24": {
+      "name": "Om suci 136.1 Hz",
+      "note": "Om suci 136.1 Hz. Warm tanpura Om drone (no headphones)"
+    },
+    "25": {
+      "name": "Jangkrik malam",
+      "note": "Jangkrik malam. Gentle nocturnal cricket chorus"
+    },
+    "26": {
+      "name": "Angin pinus",
+      "note": "Angin pinus. Soft wind through pine canopy"
+    },
+    "27": {
+      "name": "Hening musim dingin",
+      "note": "Hening musim dingin. Muffled winter snowfall hush"
+    },
+    "28": {
+      "name": "Gua dalam",
+      "note": "Gua dalam. Subterranean acoustic resonance"
+    },
+    "29": {
+      "name": "Gong biara",
+      "note": "Gong biara. Deep bronze Vipassana gong"
+    },
+    "30": {
+      "name": "Napas Anapana",
+      "note": "Napas Anapana. Gentle nostril-breath acoustic pacer"
+    },
+    "31": {
+      "name": "Schumann 7.83 Hz",
+      "note": "Schumann 7.83 Hz. Earth ELF resonance (headphones)"
+    },
+    "32": {
+      "name": "Theta isokron 5.5 Hz",
+      "note": "Theta isokron 5.5 Hz. Deep theta pulse (no headphones)"
+    },
+    "33": {
+      "name": "174 Hz membumi",
+      "note": "174 Hz membumi. Low body-scan grounding drone"
+    },
+    "34": {
+      "name": "396 Hz melepas",
+      "note": "396 Hz melepas. Warm tension-release harmonic drone"
+    },
+    "35": {
+      "name": "Fokus SMR 14 Hz",
+      "note": "Fokus SMR 14 Hz. 14 Hz sensorimotor rhythm , Calm sustained attention (headphones)"
+    },
+    "36": {
+      "name": "Theta dalam 4.5 Hz",
+      "note": "Theta dalam 4.5 Hz. 160/164.5 Hz , Deep Vipassana insight (headphones)"
+    },
+    "37": {
+      "name": "Epsilon 0.5 Hz",
+      "note": "Epsilon 0.5 Hz. 120/120.5 Hz , Ultra-deep stillness (headphones)"
+    },
+    "38": {
+      "name": "40 Hz dengan topeng merah muda",
+      "note": "40 Hz dengan topeng merah muda. MIT GENUS 40 Hz + 1/f pink mask (headphones)"
+    },
+    "39": {
+      "name": "285 Hz pemulihan",
+      "note": "285 Hz pemulihan. Warm 285 Hz harmonic overtone drone"
+    },
+    "40": {
+      "name": "852 Hz kejernihan",
+      "note": "852 Hz kejernihan. Soft warm crystalline 852 Hz overtone pad"
+    },
+    "41": {
+      "name": "Mangkuk kristal",
+      "note": "Mangkuk kristal. Pure quartz singing bowl with lush decay"
+    },
+    "42": {
+      "name": "Napas shakuhachi",
+      "note": "Napas shakuhachi. Zen bamboo flute airy pentatonic drone"
+    },
+    "43": {
+      "name": "Tetes air zen",
+      "note": "Tetes air zen. Resonant cavern water droplets"
+    },
+    "44": {
+      "name": "Tanpura dalam",
+      "note": "Tanpura dalam. Classic Sa-Pa-Sa-Sa jawari drone"
+    },
+    "45": {
+      "name": "Aurora arktik",
+      "note": "Aurora arktik. Sub-zero stratospheric wind & shimmer"
+    },
+    "46": {
+      "name": "Hujan di bambu",
+      "note": "Hujan di bambu. Crisp rainfall on hollow bamboo leaves"
+    },
+    "47": {
+      "name": "Laut tengah malam",
+      "note": "Laut tengah malam. Slow heavy deep-bass nocturnal swells"
+    },
+    "48": {
+      "name": "Kabut alpine",
+      "note": "Kabut alpine. High-altitude quiet mountain air"
+    },
+    "49": {
+      "name": "Mata air panas",
+      "note": "Mata air panas. Warm subterranean mineral water flow"
+    },
+    "50": {
+      "name": "Shishi-odoshi",
+      "note": "Shishi-odoshi. Japanese bamboo water fountain clack & trickle"
+    },
+    "51": {
+      "name": "Hutan bambu Kyoto",
+      "note": "Hutan bambu Kyoto. Gentle breeze rustling tall Kyoto bamboo stalks"
+    },
+    "52": {
+      "name": "Hujan di atap kuil",
+      "note": "Hujan di atap kuil. Warm rain on wooden temple eaves & garden stones"
+    },
+    "53": {
+      "name": "Lonceng angin Fūrin",
+      "note": "Lonceng angin Fūrin. Crystalline Japanese glass chimes in summer breeze"
+    },
+    "54": {
+      "name": "Mangkuk Tibet kecil",
+      "note": "Mangkuk Tibet kecil. 128 mm hand-forged Nepalese bowl , High crystalline overtones"
+    },
+    "55": {
+      "name": "Mata air biru onsen",
+      "note": "Mata air biru onsen. Gentle bubbling azure geothermal mineral pool"
+    },
+    "56": {
+      "name": "Malam di taman zen",
+      "note": "Malam di taman zen. Summer evening crickets, pond ripples & cicadas"
+    },
+    "57": {
+      "name": "Pagi di biara",
+      "note": "Pagi di biara. Mountain dawn wind, birdsong & distant temple bell"
+    },
+    "58": {
+      "name": "Pemindaian tubuh Vipassana",
+      "note": "Pemindaian tubuh Vipassana. Mindful head-to-toe body scan with meditation bell"
+    },
+    "59": {
+      "name": "Metta Bhavana",
+      "note": "Metta Bhavana. Warm loving-kindness practice & gentle prompts"
+    },
+    "60": {
+      "name": "Hitungan napas zen 1-10",
+      "note": "Hitungan napas zen 1-10. Classic Susokukan counting 1-10 with breath pacer"
+    },
+    "61": {
+      "name": "Napas koheren 5.5 dtk",
+      "note": "Napas koheren 5.5 dtk. 5.5s inhale , 5.5s exhale heart-rate coherence"
+    },
+    "62": {
+      "name": "Mangkuk Tibet sedang",
+      "note": "Mangkuk Tibet sedang. 160 mm hand-forged Nepalese bowl , Warm balanced resonance"
+    },
+    "63": {
+      "name": "Mangkuk Tibet besar",
+      "note": "Mangkuk Tibet besar. 301 mm hand-forged Nepalese bowl , Deep low fundamental"
+    },
+    "64": {
+      "name": "Bunga sakura",
+      "note": "Bunga sakura. Spring cherry blossom breeze & gentle morning birdsong"
+    },
+    "65": {
+      "name": "Angin gurun",
+      "note": "Angin gurun. Open Sahara dunes , Natural acoustic desert wind"
+    },
+    "66": {
+      "name": "Lonceng jeda Vipassana (5 mnt)",
+      "note": "Lonceng jeda Vipassana (5 mnt). Pure silence with real Buddhist bell every 5 minutes"
+    },
+    "67": {
+      "name": "Nadi Shodhana",
+      "note": "Nadi Shodhana. Alternate-nostril pranayama , Calm autonomic balance"
+    },
+    "68": {
+      "name": "Desahan fisiologis",
+      "note": "Desahan fisiologis. Stanford double-inhale + long exhale , Rapid stress reset"
+    },
+    "69": {
+      "name": "Gong Shamatha",
+      "note": "Gong Shamatha. Real bronze monastery gong , Calm-abiding single focus"
+    },
+    "70": {
+      "name": "Meditasi berjalan (Chankrama)",
+      "note": "Meditasi berjalan (Chankrama). Mindful slow step cadence , Lift , Move , Place"
+    },
+    "71": {
+      "name": "Denyut Gamma 40 Hz (tanpa headphone)",
+      "note": "Denyut Gamma 40 Hz (tanpa headphone). MIT GENUS-style 40 Hz auditory pulse , Works on speakers"
+    },
+    "72": {
+      "name": "Alpha 10 Hz isokron (tanpa headphone)",
+      "note": "Alpha 10 Hz isokron (tanpa headphone). 10 Hz ASSR calm-focus pulse , Works on speakers"
+    },
+    "73": {
+      "name": "Guqin Tiongkok",
+      "note": "Guqin Tiongkok. Real pentatonic Guqin zither"
+    },
+    "74": {
+      "name": "Guzheng Tiongkok",
+      "note": "Guzheng Tiongkok. Solo acoustic Guzheng"
+    },
+    "75": {
+      "name": "Mokugyo dan lantunan",
+      "note": "Mokugyo dan lantunan. Japanese wooden fish drum & temple chanting"
+    },
+    "76": {
+      "name": "Hutan cedar Jepang",
+      "note": "Hutan cedar Jepang. Real forest bathing (Shinrin-yoku)"
+    },
+    "77": {
+      "name": "Lantunan Om suci",
+      "note": "Lantunan Om suci. Layered resonant Om mantra"
+    },
+    "78": {
+      "name": "Sutra Hati (Tibet)",
+      "note": "Sutra Hati (Tibet). Authentic Tibetan monastery Prajna Paramita chanting"
+    },
+    "79": {
+      "name": "Om biara yang dalam",
+      "note": "Om biara yang dalam. Deep monastic overtone Om drone"
+    },
+    "80": {
+      "name": "Koto Jepang klasik",
+      "note": "Koto Jepang klasik. Traditional solo acoustic Koto"
+    },
+    "81": {
+      "name": "Seruling bambu solo",
+      "note": "Seruling bambu solo. Soft acoustic bamboo flute , Slow meditative breath"
+    },
+    "82": {
+      "name": "Erhu Tiongkok dan alam",
+      "note": "Erhu Tiongkok dan alam. Lyrical solo Erhu over soft forest rain"
+    },
+    "83": {
+      "name": "Om Mani Padme Hum",
+      "note": "Om Mani Padme Hum. Authentic Tibetan compassion mantra , Quiet focus"
+    },
+    "84": {
+      "name": "Sakura, Sakura",
+      "note": "Sakura, Sakura. Traditional Japanese cherry blossom Koto melody"
+    },
+    "85": {
+      "name": "Dawai upacara teh zen",
+      "note": "Dawai upacara teh zen. Delicate Asian strings for tea ceremony & mindful stillness"
+    },
+    "86": {
+      "name": "Kolam katak senja",
+      "note": "Kolam katak senja. Warm natural pond frog chorus at twilight"
+    },
+    "87": {
+      "name": "Tonggeret tengah musim panas",
+      "note": "Tonggeret tengah musim panas. Bright rhythmic East Asian summer cicada chorus"
+    },
+    "88": {
+      "name": "Bak batu Tsukubai",
+      "note": "Bak batu Tsukubai. Real Kyoto temple stone basin , Gentle rhythmic water flow"
+    },
+    "89": {
+      "name": "Lonceng Bonsho kuil",
+      "note": "Lonceng Bonsho kuil. Zenkō-ji bronze temple bell , Deep monumental resonance"
+    },
+    "90": {
+      "name": "Suikinkutsu Jepang",
+      "note": "Suikinkutsu Jepang. Subterranean ceramic water harp , Crystalline Japanese drops"
+    },
+    "91": {
+      "name": "Lebah di bunga musim semi",
+      "note": "Lebah di bunga musim semi. Warm gentle hum of honeybees among blooming cherry blossoms"
+    },
+    "92": {
+      "name": "Hutan bambu Jepang",
+      "note": "Hutan bambu Jepang. Swaying bamboo stalks & quiet twilight rustle in Shiga"
+    },
+    "93": {
+      "name": "Lonceng meditasi Kyoto",
+      "note": "Lonceng meditasi Kyoto. Resonant Zen meditation bell , Serene temple decay"
+    },
+    "94": {
+      "name": "Burung hantu senja di gunung",
+      "note": "Burung hantu senja di gunung. Nocturnal forest owls calling softly in quiet twilight air"
+    }
+  },
+  "tr": {
+    "0": {
+      "name": "Organizma",
+      "note": "Organizma. Living generative harmonic"
+    },
+    "1": {
+      "name": "Ses çanağı",
+      "note": "Ses çanağı. Warm resonant bowl"
+    },
+    "2": {
+      "name": "Tapınak çanı",
+      "note": "Tapınak çanı. Gentle Vipassana bell"
+    },
+    "3": {
+      "name": "Yağmur",
+      "note": "Yağmur. Steady natural rainfall"
+    },
+    "4": {
+      "name": "Pembe gürültü",
+      "note": "Pembe gürültü. Recorded 1/f noise"
+    },
+    "5": {
+      "name": "Beyaz gürültü",
+      "note": "Beyaz gürültü. Full-spectrum masking"
+    },
+    "6": {
+      "name": "Kafe",
+      "note": "Kafe. Soft ambient murmur"
+    },
+    "7": {
+      "name": "Gök gürültülü fırtına",
+      "note": "Gök gürültülü fırtına. Distant rolling thunder"
+    },
+    "8": {
+      "name": "Deniz dalgaları",
+      "note": "Deniz dalgaları. Rhythmic coastal surf"
+    },
+    "9": {
+      "name": "Şömine",
+      "note": "Şömine. Crackling hearth warmth"
+    },
+    "10": {
+      "name": "Orman kuşları",
+      "note": "Orman kuşları. Dawn woodland chorus"
+    },
+    "11": {
+      "name": "Dere",
+      "note": "Dere. Flowing mountain brook"
+    },
+    "12": {
+      "name": "Kahverengi gürültü",
+      "note": "Kahverengi gürültü. Recorded deep rumble"
+    },
+    "13": {
+      "name": "Theta 6 Hz",
+      "note": "Theta 6 Hz. 174/180 Hz , Deep Vipassana (headphones)"
+    },
+    "14": {
+      "name": "Alpha 10 Hz",
+      "note": "Alpha 10 Hz. 216/226 Hz , Calm focus (headphones)"
+    },
+    "15": {
+      "name": "Gamma 40 Hz",
+      "note": "Gamma 40 Hz. 256/296 Hz , Cognitive clarity (headphones)"
+    },
+    "16": {
+      "name": "Pembe gürültü 1/f",
+      "note": "Pembe gürültü 1/f. Calibrated stereo 1/f , Sleep & focus"
+    },
+    "17": {
+      "name": "Kahverengi gürültü 1/f²",
+      "note": "Kahverengi gürültü 1/f². Deep warm 1/f² , Calming & grounding"
+    },
+    "18": {
+      "name": "Tibet ses çanakları",
+      "note": "Tibet ses çanakları. Multi-partial overtones + slow strikes"
+    },
+    "19": {
+      "name": "4-7-8 nefes",
+      "note": "4-7-8 nefes. 4s inhale , 7s hold , 8s exhale guide"
+    },
+    "20": {
+      "name": "Kutu nefes",
+      "note": "Kutu nefes. 4-4-4-4 rhythmic breath reset"
+    },
+    "21": {
+      "name": "Delta 2 Hz",
+      "note": "Delta 2 Hz. 136.1/138.1 Hz Om , Deep sleep (headphones)"
+    },
+    "22": {
+      "name": "432 Hz armoni",
+      "note": "432 Hz armoni. Warm 432 Hz acoustic drone (no headphones)"
+    },
+    "23": {
+      "name": "528 Hz Solfej",
+      "note": "528 Hz Solfej. 528 Hz harmonic resonance (no headphones)"
+    },
+    "24": {
+      "name": "Kutsal Om 136.1 Hz",
+      "note": "Kutsal Om 136.1 Hz. Warm tanpura Om drone (no headphones)"
+    },
+    "25": {
+      "name": "Gece cırcırları",
+      "note": "Gece cırcırları. Gentle nocturnal cricket chorus"
+    },
+    "26": {
+      "name": "Çam rüzgarı",
+      "note": "Çam rüzgarı. Soft wind through pine canopy"
+    },
+    "27": {
+      "name": "Kış sessizliği",
+      "note": "Kış sessizliği. Muffled winter snowfall hush"
+    },
+    "28": {
+      "name": "Derin mağara",
+      "note": "Derin mağara. Subterranean acoustic resonance"
+    },
+    "29": {
+      "name": "Manastır gongu",
+      "note": "Manastır gongu. Deep bronze Vipassana gong"
+    },
+    "30": {
+      "name": "Anapana nefesi",
+      "note": "Anapana nefesi. Gentle nostril-breath acoustic pacer"
+    },
+    "31": {
+      "name": "Schumann 7.83 Hz",
+      "note": "Schumann 7.83 Hz. Earth ELF resonance (headphones)"
+    },
+    "32": {
+      "name": "Eşzamanlı Theta 5.5 Hz",
+      "note": "Eşzamanlı Theta 5.5 Hz. Deep theta pulse (no headphones)"
+    },
+    "33": {
+      "name": "174 Hz topraklanma",
+      "note": "174 Hz topraklanma. Low body-scan grounding drone"
+    },
+    "34": {
+      "name": "396 Hz bırakma",
+      "note": "396 Hz bırakma. Warm tension-release harmonic drone"
+    },
+    "35": {
+      "name": "SMR 14 Hz odak",
+      "note": "SMR 14 Hz odak. 14 Hz sensorimotor rhythm , Calm sustained attention (headphones)"
+    },
+    "36": {
+      "name": "Derin Theta 4.5 Hz",
+      "note": "Derin Theta 4.5 Hz. 160/164.5 Hz , Deep Vipassana insight (headphones)"
+    },
+    "37": {
+      "name": "Epsilon 0.5 Hz",
+      "note": "Epsilon 0.5 Hz. 120/120.5 Hz , Ultra-deep stillness (headphones)"
+    },
+    "38": {
+      "name": "40 Hz ve pembe maske",
+      "note": "40 Hz ve pembe maske. MIT GENUS 40 Hz + 1/f pink mask (headphones)"
+    },
+    "39": {
+      "name": "285 Hz yenilenme",
+      "note": "285 Hz yenilenme. Warm 285 Hz harmonic overtone drone"
+    },
+    "40": {
+      "name": "852 Hz berraklık",
+      "note": "852 Hz berraklık. Soft warm crystalline 852 Hz overtone pad"
+    },
+    "41": {
+      "name": "Kristal çanak",
+      "note": "Kristal çanak. Pure quartz singing bowl with lush decay"
+    },
+    "42": {
+      "name": "Shakuhachi nefesi",
+      "note": "Shakuhachi nefesi. Zen bamboo flute airy pentatonic drone"
+    },
+    "43": {
+      "name": "Zen su damlası",
+      "note": "Zen su damlası. Resonant cavern water droplets"
+    },
+    "44": {
+      "name": "Derin tanpura",
+      "note": "Derin tanpura. Classic Sa-Pa-Sa-Sa jawari drone"
+    },
+    "45": {
+      "name": "Kutup ışığı",
+      "note": "Kutup ışığı. Sub-zero stratospheric wind & shimmer"
+    },
+    "46": {
+      "name": "Bambu yağmuru",
+      "note": "Bambu yağmuru. Crisp rainfall on hollow bamboo leaves"
+    },
+    "47": {
+      "name": "Gece yarısı okyanusu",
+      "note": "Gece yarısı okyanusu. Slow heavy deep-bass nocturnal swells"
+    },
+    "48": {
+      "name": "Alp sisi",
+      "note": "Alp sisi. High-altitude quiet mountain air"
+    },
+    "49": {
+      "name": "Kaplıca",
+      "note": "Kaplıca. Warm subterranean mineral water flow"
+    },
+    "50": {
+      "name": "Shishi-odoshi",
+      "note": "Shishi-odoshi. Japanese bamboo water fountain clack & trickle"
+    },
+    "51": {
+      "name": "Kyoto bambu korusu",
+      "note": "Kyoto bambu korusu. Gentle breeze rustling tall Kyoto bamboo stalks"
+    },
+    "52": {
+      "name": "Tapınak çatısında yağmur",
+      "note": "Tapınak çatısında yağmur. Warm rain on wooden temple eaves & garden stones"
+    },
+    "53": {
+      "name": "Fūrin rüzgar çanları",
+      "note": "Fūrin rüzgar çanları. Crystalline Japanese glass chimes in summer breeze"
+    },
+    "54": {
+      "name": "Küçük Tibet ses çanağı",
+      "note": "Küçük Tibet ses çanağı. 128 mm hand-forged Nepalese bowl , High crystalline overtones"
+    },
+    "55": {
+      "name": "Mavi onsen kaynağı",
+      "note": "Mavi onsen kaynağı. Gentle bubbling azure geothermal mineral pool"
+    },
+    "56": {
+      "name": "Zen bahçesinde gece",
+      "note": "Zen bahçesinde gece. Summer evening crickets, pond ripples & cicadas"
+    },
+    "57": {
+      "name": "Manastır sabahı",
+      "note": "Manastır sabahı. Mountain dawn wind, birdsong & distant temple bell"
+    },
+    "58": {
+      "name": "Vipassana beden taraması",
+      "note": "Vipassana beden taraması. Mindful head-to-toe body scan with meditation bell"
+    },
+    "59": {
+      "name": "Metta Bhavana",
+      "note": "Metta Bhavana. Warm loving-kindness practice & gentle prompts"
+    },
+    "60": {
+      "name": "Zen nefes sayma 1-10",
+      "note": "Zen nefes sayma 1-10. Classic Susokukan counting 1-10 with breath pacer"
+    },
+    "61": {
+      "name": "Uyumlu nefes 5.5 sn",
+      "note": "Uyumlu nefes 5.5 sn. 5.5s inhale , 5.5s exhale heart-rate coherence"
+    },
+    "62": {
+      "name": "Orta Tibet ses çanağı",
+      "note": "Orta Tibet ses çanağı. 160 mm hand-forged Nepalese bowl , Warm balanced resonance"
+    },
+    "63": {
+      "name": "Büyük Tibet ses çanağı",
+      "note": "Büyük Tibet ses çanağı. 301 mm hand-forged Nepalese bowl , Deep low fundamental"
+    },
+    "64": {
+      "name": "Sakura çiçeği",
+      "note": "Sakura çiçeği. Spring cherry blossom breeze & gentle morning birdsong"
+    },
+    "65": {
+      "name": "Çöl rüzgarı",
+      "note": "Çöl rüzgarı. Open Sahara dunes , Natural acoustic desert wind"
+    },
+    "66": {
+      "name": "Vipassana aralık çanı (5 dk)",
+      "note": "Vipassana aralık çanı (5 dk). Pure silence with real Buddhist bell every 5 minutes"
+    },
+    "67": {
+      "name": "Nadi Shodhana",
+      "note": "Nadi Shodhana. Alternate-nostril pranayama , Calm autonomic balance"
+    },
+    "68": {
+      "name": "Fizyolojik iç çekiş",
+      "note": "Fizyolojik iç çekiş. Stanford double-inhale + long exhale , Rapid stress reset"
+    },
+    "69": {
+      "name": "Shamatha gongu",
+      "note": "Shamatha gongu. Real bronze monastery gong , Calm-abiding single focus"
+    },
+    "70": {
+      "name": "Yürüyüş meditasyonu (Chankrama)",
+      "note": "Yürüyüş meditasyonu (Chankrama). Mindful slow step cadence , Lift , Move , Place"
+    },
+    "71": {
+      "name": "Gamma 40 Hz nabız (kulaklık yok)",
+      "note": "Gamma 40 Hz nabız (kulaklık yok). MIT GENUS-style 40 Hz auditory pulse , Works on speakers"
+    },
+    "72": {
+      "name": "Alpha 10 Hz eşzamanlı (kulaklık yok)",
+      "note": "Alpha 10 Hz eşzamanlı (kulaklık yok). 10 Hz ASSR calm-focus pulse , Works on speakers"
+    },
+    "73": {
+      "name": "Çin Guqin",
+      "note": "Çin Guqin. Real pentatonic Guqin zither"
+    },
+    "74": {
+      "name": "Çin Guzheng",
+      "note": "Çin Guzheng. Solo acoustic Guzheng"
+    },
+    "75": {
+      "name": "Mokugyo ve ilahi",
+      "note": "Mokugyo ve ilahi. Japanese wooden fish drum & temple chanting"
+    },
+    "76": {
+      "name": "Japon sedir ormanı",
+      "note": "Japon sedir ormanı. Real forest bathing (Shinrin-yoku)"
+    },
+    "77": {
+      "name": "Kutsal Om ilahisi",
+      "note": "Kutsal Om ilahisi. Layered resonant Om mantra"
+    },
+    "78": {
+      "name": "Kalp Sutrası (Tibet)",
+      "note": "Kalp Sutrası (Tibet). Authentic Tibetan monastery Prajna Paramita chanting"
+    },
+    "79": {
+      "name": "Derin manastır Om",
+      "note": "Derin manastır Om. Deep monastic overtone Om drone"
+    },
+    "80": {
+      "name": "Klasik Japon Koto",
+      "note": "Klasik Japon Koto. Traditional solo acoustic Koto"
+    },
+    "81": {
+      "name": "Bambu flüt solo",
+      "note": "Bambu flüt solo. Soft acoustic bamboo flute , Slow meditative breath"
+    },
+    "82": {
+      "name": "Çin Erhu ve doğa",
+      "note": "Çin Erhu ve doğa. Lyrical solo Erhu over soft forest rain"
+    },
+    "83": {
+      "name": "Om Mani Padme Hum",
+      "note": "Om Mani Padme Hum. Authentic Tibetan compassion mantra , Quiet focus"
+    },
+    "84": {
+      "name": "Sakura, Sakura",
+      "note": "Sakura, Sakura. Traditional Japanese cherry blossom Koto melody"
+    },
+    "85": {
+      "name": "Zen çay telleri",
+      "note": "Zen çay telleri. Delicate Asian strings for tea ceremony & mindful stillness"
+    },
+    "86": {
+      "name": "Akşam kurbağa göleti",
+      "note": "Akşam kurbağa göleti. Warm natural pond frog chorus at twilight"
+    },
+    "87": {
+      "name": "Yaz ortası ağustos böcekleri",
+      "note": "Yaz ortası ağustos böcekleri. Bright rhythmic East Asian summer cicada chorus"
+    },
+    "88": {
+      "name": "Tsukubai taş havuzu",
+      "note": "Tsukubai taş havuzu. Real Kyoto temple stone basin , Gentle rhythmic water flow"
+    },
+    "89": {
+      "name": "Tapınak Bonsho çanı",
+      "note": "Tapınak Bonsho çanı. Zenkō-ji bronze temple bell , Deep monumental resonance"
+    },
+    "90": {
+      "name": "Japon Suikinkutsu",
+      "note": "Japon Suikinkutsu. Subterranean ceramic water harp , Crystalline Japanese drops"
+    },
+    "91": {
+      "name": "Bahar çiçeklerinde arılar",
+      "note": "Bahar çiçeklerinde arılar. Warm gentle hum of honeybees among blooming cherry blossoms"
+    },
+    "92": {
+      "name": "Japon bambu korusu",
+      "note": "Japon bambu korusu. Swaying bamboo stalks & quiet twilight rustle in Shiga"
+    },
+    "93": {
+      "name": "Kyoto meditasyon çanı",
+      "note": "Kyoto meditasyon çanı. Resonant Zen meditation bell , Serene temple decay"
+    },
+    "94": {
+      "name": "Dağ alacakaranlığında baykuşlar",
+      "note": "Dağ alacakaranlığında baykuşlar. Nocturnal forest owls calling softly in quiet twilight air"
+    }
+  },
+  "vi": {
+    "0": {
+      "name": "Sinh thể",
+      "note": "Sinh thể. Living generative harmonic"
+    },
+    "1": {
+      "name": "Chuông xoay",
+      "note": "Chuông xoay. Warm resonant bowl"
+    },
+    "2": {
+      "name": "Chuông chùa",
+      "note": "Chuông chùa. Gentle Vipassana bell"
+    },
+    "3": {
+      "name": "Mưa",
+      "note": "Mưa. Steady natural rainfall"
+    },
+    "4": {
+      "name": "Nhiễu hồng",
+      "note": "Nhiễu hồng. Recorded 1/f noise"
+    },
+    "5": {
+      "name": "Nhiễu trắng",
+      "note": "Nhiễu trắng. Full-spectrum masking"
+    },
+    "6": {
+      "name": "Quán cà phê",
+      "note": "Quán cà phê. Soft ambient murmur"
+    },
+    "7": {
+      "name": "Giông",
+      "note": "Giông. Distant rolling thunder"
+    },
+    "8": {
+      "name": "Sóng biển",
+      "note": "Sóng biển. Rhythmic coastal surf"
+    },
+    "9": {
+      "name": "Lò sưởi",
+      "note": "Lò sưởi. Crackling hearth warmth"
+    },
+    "10": {
+      "name": "Chim rừng",
+      "note": "Chim rừng. Dawn woodland chorus"
+    },
+    "11": {
+      "name": "Suối",
+      "note": "Suối. Flowing mountain brook"
+    },
+    "12": {
+      "name": "Nhiễu nâu",
+      "note": "Nhiễu nâu. Recorded deep rumble"
+    },
+    "13": {
+      "name": "Theta 6 Hz",
+      "note": "Theta 6 Hz. 174/180 Hz , Deep Vipassana (headphones)"
+    },
+    "14": {
+      "name": "Alpha 10 Hz",
+      "note": "Alpha 10 Hz. 216/226 Hz , Calm focus (headphones)"
+    },
+    "15": {
+      "name": "Gamma 40 Hz",
+      "note": "Gamma 40 Hz. 256/296 Hz , Cognitive clarity (headphones)"
+    },
+    "16": {
+      "name": "Nhiễu hồng 1/f",
+      "note": "Nhiễu hồng 1/f. Calibrated stereo 1/f , Sleep & focus"
+    },
+    "17": {
+      "name": "Nhiễu nâu 1/f²",
+      "note": "Nhiễu nâu 1/f². Deep warm 1/f² , Calming & grounding"
+    },
+    "18": {
+      "name": "Chuông xoay Tây Tạng",
+      "note": "Chuông xoay Tây Tạng. Multi-partial overtones + slow strikes"
+    },
+    "19": {
+      "name": "Hơi thở 4-7-8",
+      "note": "Hơi thở 4-7-8. 4s inhale , 7s hold , 8s exhale guide"
+    },
+    "20": {
+      "name": "Hơi thở hộp",
+      "note": "Hơi thở hộp. 4-4-4-4 rhythmic breath reset"
+    },
+    "21": {
+      "name": "Delta 2 Hz",
+      "note": "Delta 2 Hz. 136.1/138.1 Hz Om , Deep sleep (headphones)"
+    },
+    "22": {
+      "name": "Hòa âm 432 Hz",
+      "note": "Hòa âm 432 Hz. Warm 432 Hz acoustic drone (no headphones)"
+    },
+    "23": {
+      "name": "Solfeggio 528 Hz",
+      "note": "Solfeggio 528 Hz. 528 Hz harmonic resonance (no headphones)"
+    },
+    "24": {
+      "name": "Om thiêng 136.1 Hz",
+      "note": "Om thiêng 136.1 Hz. Warm tanpura Om drone (no headphones)"
+    },
+    "25": {
+      "name": "Dế đêm",
+      "note": "Dế đêm. Gentle nocturnal cricket chorus"
+    },
+    "26": {
+      "name": "Gió thông",
+      "note": "Gió thông. Soft wind through pine canopy"
+    },
+    "27": {
+      "name": "Tĩnh lặng mùa đông",
+      "note": "Tĩnh lặng mùa đông. Muffled winter snowfall hush"
+    },
+    "28": {
+      "name": "Hang sâu",
+      "note": "Hang sâu. Subterranean acoustic resonance"
+    },
+    "29": {
+      "name": "Chiêng tu viện",
+      "note": "Chiêng tu viện. Deep bronze Vipassana gong"
+    },
+    "30": {
+      "name": "Hơi thở Anapana",
+      "note": "Hơi thở Anapana. Gentle nostril-breath acoustic pacer"
+    },
+    "31": {
+      "name": "Schumann 7.83 Hz",
+      "note": "Schumann 7.83 Hz. Earth ELF resonance (headphones)"
+    },
+    "32": {
+      "name": "Theta đẳng thời 5.5 Hz",
+      "note": "Theta đẳng thời 5.5 Hz. Deep theta pulse (no headphones)"
+    },
+    "33": {
+      "name": "174 Hz neo mình",
+      "note": "174 Hz neo mình. Low body-scan grounding drone"
+    },
+    "34": {
+      "name": "396 Hz buông",
+      "note": "396 Hz buông. Warm tension-release harmonic drone"
+    },
+    "35": {
+      "name": "Tập trung SMR 14 Hz",
+      "note": "Tập trung SMR 14 Hz. 14 Hz sensorimotor rhythm , Calm sustained attention (headphones)"
+    },
+    "36": {
+      "name": "Theta sâu 4.5 Hz",
+      "note": "Theta sâu 4.5 Hz. 160/164.5 Hz , Deep Vipassana insight (headphones)"
+    },
+    "37": {
+      "name": "Epsilon 0.5 Hz",
+      "note": "Epsilon 0.5 Hz. 120/120.5 Hz , Ultra-deep stillness (headphones)"
+    },
+    "38": {
+      "name": "40 Hz với lớp hồng",
+      "note": "40 Hz với lớp hồng. MIT GENUS 40 Hz + 1/f pink mask (headphones)"
+    },
+    "39": {
+      "name": "285 Hz phục hồi",
+      "note": "285 Hz phục hồi. Warm 285 Hz harmonic overtone drone"
+    },
+    "40": {
+      "name": "852 Hz trong trẻo",
+      "note": "852 Hz trong trẻo. Soft warm crystalline 852 Hz overtone pad"
+    },
+    "41": {
+      "name": "Chuông pha lê",
+      "note": "Chuông pha lê. Pure quartz singing bowl with lush decay"
+    },
+    "42": {
+      "name": "Hơi thở shakuhachi",
+      "note": "Hơi thở shakuhachi. Zen bamboo flute airy pentatonic drone"
+    },
+    "43": {
+      "name": "Giọt nước thiền",
+      "note": "Giọt nước thiền. Resonant cavern water droplets"
+    },
+    "44": {
+      "name": "Tanpura sâu",
+      "note": "Tanpura sâu. Classic Sa-Pa-Sa-Sa jawari drone"
+    },
+    "45": {
+      "name": "Cực quang",
+      "note": "Cực quang. Sub-zero stratospheric wind & shimmer"
+    },
+    "46": {
+      "name": "Mưa trên tre",
+      "note": "Mưa trên tre. Crisp rainfall on hollow bamboo leaves"
+    },
+    "47": {
+      "name": "Đại dương nửa đêm",
+      "note": "Đại dương nửa đêm. Slow heavy deep-bass nocturnal swells"
+    },
+    "48": {
+      "name": "Sương núi cao",
+      "note": "Sương núi cao. High-altitude quiet mountain air"
+    },
+    "49": {
+      "name": "Suối nước nóng",
+      "note": "Suối nước nóng. Warm subterranean mineral water flow"
+    },
+    "50": {
+      "name": "Shishi-odoshi",
+      "note": "Shishi-odoshi. Japanese bamboo water fountain clack & trickle"
+    },
+    "51": {
+      "name": "Rừng tre Kyoto",
+      "note": "Rừng tre Kyoto. Gentle breeze rustling tall Kyoto bamboo stalks"
+    },
+    "52": {
+      "name": "Mưa trên mái chùa",
+      "note": "Mưa trên mái chùa. Warm rain on wooden temple eaves & garden stones"
+    },
+    "53": {
+      "name": "Chuông gió Fūrin",
+      "note": "Chuông gió Fūrin. Crystalline Japanese glass chimes in summer breeze"
+    },
+    "54": {
+      "name": "Chuông xoay Tây Tạng nhỏ",
+      "note": "Chuông xoay Tây Tạng nhỏ. 128 mm hand-forged Nepalese bowl , High crystalline overtones"
+    },
+    "55": {
+      "name": "Suối onsen xanh",
+      "note": "Suối onsen xanh. Gentle bubbling azure geothermal mineral pool"
+    },
+    "56": {
+      "name": "Đêm vườn thiền",
+      "note": "Đêm vườn thiền. Summer evening crickets, pond ripples & cicadas"
+    },
+    "57": {
+      "name": "Sáng tu viện",
+      "note": "Sáng tu viện. Mountain dawn wind, birdsong & distant temple bell"
+    },
+    "58": {
+      "name": "Quét thân Vipassana",
+      "note": "Quét thân Vipassana. Mindful head-to-toe body scan with meditation bell"
+    },
+    "59": {
+      "name": "Metta Bhavana",
+      "note": "Metta Bhavana. Warm loving-kindness practice & gentle prompts"
+    },
+    "60": {
+      "name": "Đếm hơi thiền 1-10",
+      "note": "Đếm hơi thiền 1-10. Classic Susokukan counting 1-10 with breath pacer"
+    },
+    "61": {
+      "name": "Hơi thở đồng bộ 5.5 giây",
+      "note": "Hơi thở đồng bộ 5.5 giây. 5.5s inhale , 5.5s exhale heart-rate coherence"
+    },
+    "62": {
+      "name": "Chuông xoay Tây Tạng vừa",
+      "note": "Chuông xoay Tây Tạng vừa. 160 mm hand-forged Nepalese bowl , Warm balanced resonance"
+    },
+    "63": {
+      "name": "Chuông xoay Tây Tạng lớn",
+      "note": "Chuông xoay Tây Tạng lớn. 301 mm hand-forged Nepalese bowl , Deep low fundamental"
+    },
+    "64": {
+      "name": "Hoa anh đào",
+      "note": "Hoa anh đào. Spring cherry blossom breeze & gentle morning birdsong"
+    },
+    "65": {
+      "name": "Gió sa mạc",
+      "note": "Gió sa mạc. Open Sahara dunes , Natural acoustic desert wind"
+    },
+    "66": {
+      "name": "Chuông cách quãng Vipassana (5 phút)",
+      "note": "Chuông cách quãng Vipassana (5 phút). Pure silence with real Buddhist bell every 5 minutes"
+    },
+    "67": {
+      "name": "Nadi Shodhana",
+      "note": "Nadi Shodhana. Alternate-nostril pranayama , Calm autonomic balance"
+    },
+    "68": {
+      "name": "Thở dài sinh lý",
+      "note": "Thở dài sinh lý. Stanford double-inhale + long exhale , Rapid stress reset"
+    },
+    "69": {
+      "name": "Chiêng Shamatha",
+      "note": "Chiêng Shamatha. Real bronze monastery gong , Calm-abiding single focus"
+    },
+    "70": {
+      "name": "Thiền đi (Chankrama)",
+      "note": "Thiền đi (Chankrama). Mindful slow step cadence , Lift , Move , Place"
+    },
+    "71": {
+      "name": "Xung Gamma 40 Hz (không tai nghe)",
+      "note": "Xung Gamma 40 Hz (không tai nghe). MIT GENUS-style 40 Hz auditory pulse , Works on speakers"
+    },
+    "72": {
+      "name": "Alpha 10 Hz đẳng thời (không tai nghe)",
+      "note": "Alpha 10 Hz đẳng thời (không tai nghe). 10 Hz ASSR calm-focus pulse , Works on speakers"
+    },
+    "73": {
+      "name": "Cổ cầm Trung Hoa",
+      "note": "Cổ cầm Trung Hoa. Real pentatonic Guqin zither"
+    },
+    "74": {
+      "name": "Tranh Trung Hoa",
+      "note": "Tranh Trung Hoa. Solo acoustic Guzheng"
+    },
+    "75": {
+      "name": "Mõ và tụng kinh",
+      "note": "Mõ và tụng kinh. Japanese wooden fish drum & temple chanting"
+    },
+    "76": {
+      "name": "Rừng tuyết tùng Nhật",
+      "note": "Rừng tuyết tùng Nhật. Real forest bathing (Shinrin-yoku)"
+    },
+    "77": {
+      "name": "Tụng Om thiêng",
+      "note": "Tụng Om thiêng. Layered resonant Om mantra"
+    },
+    "78": {
+      "name": "Bát Nhã Tâm Kinh (Tây Tạng)",
+      "note": "Bát Nhã Tâm Kinh (Tây Tạng). Authentic Tibetan monastery Prajna Paramita chanting"
+    },
+    "79": {
+      "name": "Om tu viện sâu",
+      "note": "Om tu viện sâu. Deep monastic overtone Om drone"
+    },
+    "80": {
+      "name": "Koto Nhật cổ điển",
+      "note": "Koto Nhật cổ điển. Traditional solo acoustic Koto"
+    },
+    "81": {
+      "name": "Sáo trúc độc tấu",
+      "note": "Sáo trúc độc tấu. Soft acoustic bamboo flute , Slow meditative breath"
+    },
+    "82": {
+      "name": "Nhị Trung Hoa và thiên nhiên",
+      "note": "Nhị Trung Hoa và thiên nhiên. Lyrical solo Erhu over soft forest rain"
+    },
+    "83": {
+      "name": "Om Mani Padme Hum",
+      "note": "Om Mani Padme Hum. Authentic Tibetan compassion mantra , Quiet focus"
+    },
+    "84": {
+      "name": "Sakura, Sakura",
+      "note": "Sakura, Sakura. Traditional Japanese cherry blossom Koto melody"
+    },
+    "85": {
+      "name": "Dây trà thiền",
+      "note": "Dây trà thiền. Delicate Asian strings for tea ceremony & mindful stillness"
+    },
+    "86": {
+      "name": "Ao ếch lúc chiều",
+      "note": "Ao ếch lúc chiều. Warm natural pond frog chorus at twilight"
+    },
+    "87": {
+      "name": "Ve giữa hè",
+      "note": "Ve giữa hè. Bright rhythmic East Asian summer cicada chorus"
+    },
+    "88": {
+      "name": "Bồn đá Tsukubai",
+      "note": "Bồn đá Tsukubai. Real Kyoto temple stone basin , Gentle rhythmic water flow"
+    },
+    "89": {
+      "name": "Chuông Bonsho chùa",
+      "note": "Chuông Bonsho chùa. Zenkō-ji bronze temple bell , Deep monumental resonance"
+    },
+    "90": {
+      "name": "Suikinkutsu Nhật",
+      "note": "Suikinkutsu Nhật. Subterranean ceramic water harp , Crystalline Japanese drops"
+    },
+    "91": {
+      "name": "Ong giữa hoa xuân",
+      "note": "Ong giữa hoa xuân. Warm gentle hum of honeybees among blooming cherry blossoms"
+    },
+    "92": {
+      "name": "Rừng tre Nhật",
+      "note": "Rừng tre Nhật. Swaying bamboo stalks & quiet twilight rustle in Shiga"
+    },
+    "93": {
+      "name": "Chuông thiền Kyoto",
+      "note": "Chuông thiền Kyoto. Resonant Zen meditation bell , Serene temple decay"
+    },
+    "94": {
+      "name": "Cú lúc hoàng hôn trên núi",
+      "note": "Cú lúc hoàng hôn trên núi. Nocturnal forest owls calling softly in quiet twilight air"
+    }
+  },
+  "th": {
+    "0": {
+      "name": "ออร์แกนิซึม",
+      "note": "ออร์แกนิซึม. Living generative harmonic"
+    },
+    "1": {
+      "name": "ขันร้อง",
+      "note": "ขันร้อง. Warm resonant bowl"
+    },
+    "2": {
+      "name": "ระฆังวัด",
+      "note": "ระฆังวัด. Gentle Vipassana bell"
+    },
+    "3": {
+      "name": "ฝน",
+      "note": "ฝน. Steady natural rainfall"
+    },
+    "4": {
+      "name": "เสียงชมพู",
+      "note": "เสียงชมพู. Recorded 1/f noise"
+    },
+    "5": {
+      "name": "เสียงขาว",
+      "note": "เสียงขาว. Full-spectrum masking"
+    },
+    "6": {
+      "name": "คาเฟ่",
+      "note": "คาเฟ่. Soft ambient murmur"
+    },
+    "7": {
+      "name": "พายุฝนฟ้าคะนอง",
+      "note": "พายุฝนฟ้าคะนอง. Distant rolling thunder"
+    },
+    "8": {
+      "name": "คลื่นทะเล",
+      "note": "คลื่นทะเล. Rhythmic coastal surf"
+    },
+    "9": {
+      "name": "เตาผิง",
+      "note": "เตาผิง. Crackling hearth warmth"
+    },
+    "10": {
+      "name": "นกในป่า",
+      "note": "นกในป่า. Dawn woodland chorus"
+    },
+    "11": {
+      "name": "ลำธาร",
+      "note": "ลำธาร. Flowing mountain brook"
+    },
+    "12": {
+      "name": "เสียงน้ำตาล",
+      "note": "เสียงน้ำตาล. Recorded deep rumble"
+    },
+    "13": {
+      "name": "Theta 6 Hz",
+      "note": "Theta 6 Hz. 174/180 Hz , Deep Vipassana (headphones)"
+    },
+    "14": {
+      "name": "Alpha 10 Hz",
+      "note": "Alpha 10 Hz. 216/226 Hz , Calm focus (headphones)"
+    },
+    "15": {
+      "name": "Gamma 40 Hz",
+      "note": "Gamma 40 Hz. 256/296 Hz , Cognitive clarity (headphones)"
+    },
+    "16": {
+      "name": "เสียงชมพู 1/f",
+      "note": "เสียงชมพู 1/f. Calibrated stereo 1/f , Sleep & focus"
+    },
+    "17": {
+      "name": "เสียงน้ำตาล 1/f²",
+      "note": "เสียงน้ำตาล 1/f². Deep warm 1/f² , Calming & grounding"
+    },
+    "18": {
+      "name": "ขันร้องทิเบต",
+      "note": "ขันร้องทิเบต. Multi-partial overtones + slow strikes"
+    },
+    "19": {
+      "name": "ลมหายใจ 4-7-8",
+      "note": "ลมหายใจ 4-7-8. 4s inhale , 7s hold , 8s exhale guide"
+    },
+    "20": {
+      "name": "ลมหายใจกล่อง",
+      "note": "ลมหายใจกล่อง. 4-4-4-4 rhythmic breath reset"
+    },
+    "21": {
+      "name": "Delta 2 Hz",
+      "note": "Delta 2 Hz. 136.1/138.1 Hz Om , Deep sleep (headphones)"
+    },
+    "22": {
+      "name": "ฮาร์มอนิก 432 Hz",
+      "note": "ฮาร์มอนิก 432 Hz. Warm 432 Hz acoustic drone (no headphones)"
+    },
+    "23": {
+      "name": "โซลเฟจโจ 528 Hz",
+      "note": "โซลเฟจโจ 528 Hz. 528 Hz harmonic resonance (no headphones)"
+    },
+    "24": {
+      "name": "โอมศักดิ์สิทธิ์ 136.1 Hz",
+      "note": "โอมศักดิ์สิทธิ์ 136.1 Hz. Warm tanpura Om drone (no headphones)"
+    },
+    "25": {
+      "name": "จิ้งหรีดยามค่ำ",
+      "note": "จิ้งหรีดยามค่ำ. Gentle nocturnal cricket chorus"
+    },
+    "26": {
+      "name": "ลมในป่าสน",
+      "note": "ลมในป่าสน. Soft wind through pine canopy"
+    },
+    "27": {
+      "name": "ความเงียบของฤดูหนาว",
+      "note": "ความเงียบของฤดูหนาว. Muffled winter snowfall hush"
+    },
+    "28": {
+      "name": "ถ้ำลึก",
+      "note": "ถ้ำลึก. Subterranean acoustic resonance"
+    },
+    "29": {
+      "name": "ฆ้องอาราม",
+      "note": "ฆ้องอาราม. Deep bronze Vipassana gong"
+    },
+    "30": {
+      "name": "ลมหายใจอานาปานะ",
+      "note": "ลมหายใจอานาปานะ. Gentle nostril-breath acoustic pacer"
+    },
+    "31": {
+      "name": "Schumann 7.83 Hz",
+      "note": "Schumann 7.83 Hz. Earth ELF resonance (headphones)"
+    },
+    "32": {
+      "name": "ทีตาจังหวะเท่า 5.5 Hz",
+      "note": "ทีตาจังหวะเท่า 5.5 Hz. Deep theta pulse (no headphones)"
+    },
+    "33": {
+      "name": "174 Hz หยั่งราก",
+      "note": "174 Hz หยั่งราก. Low body-scan grounding drone"
+    },
+    "34": {
+      "name": "396 Hz ปล่อยวาง",
+      "note": "396 Hz ปล่อยวาง. Warm tension-release harmonic drone"
+    },
+    "35": {
+      "name": "โฟกัส SMR 14 Hz",
+      "note": "โฟกัส SMR 14 Hz. 14 Hz sensorimotor rhythm , Calm sustained attention (headphones)"
+    },
+    "36": {
+      "name": "ทีตาลึก 4.5 Hz",
+      "note": "ทีตาลึก 4.5 Hz. 160/164.5 Hz , Deep Vipassana insight (headphones)"
+    },
+    "37": {
+      "name": "Epsilon 0.5 Hz",
+      "note": "Epsilon 0.5 Hz. 120/120.5 Hz , Ultra-deep stillness (headphones)"
+    },
+    "38": {
+      "name": "40 Hz กับหน้ากากชมพู",
+      "note": "40 Hz กับหน้ากากชมพู. MIT GENUS 40 Hz + 1/f pink mask (headphones)"
+    },
+    "39": {
+      "name": "285 Hz ฟื้นฟู",
+      "note": "285 Hz ฟื้นฟู. Warm 285 Hz harmonic overtone drone"
+    },
+    "40": {
+      "name": "852 Hz ความชัด",
+      "note": "852 Hz ความชัด. Soft warm crystalline 852 Hz overtone pad"
+    },
+    "41": {
+      "name": "ขันคริสตัล",
+      "note": "ขันคริสตัล. Pure quartz singing bowl with lush decay"
+    },
+    "42": {
+      "name": "ลมหายใจชาคุฮาจิ",
+      "note": "ลมหายใจชาคุฮาจิ. Zen bamboo flute airy pentatonic drone"
+    },
+    "43": {
+      "name": "หยดน้ำเซน",
+      "note": "หยดน้ำเซน. Resonant cavern water droplets"
+    },
+    "44": {
+      "name": "ตันปุระลึก",
+      "note": "ตันปุระลึก. Classic Sa-Pa-Sa-Sa jawari drone"
+    },
+    "45": {
+      "name": "แสงออโรราอาร์กติก",
+      "note": "แสงออโรราอาร์กติก. Sub-zero stratospheric wind & shimmer"
+    },
+    "46": {
+      "name": "ฝนบนไผ่",
+      "note": "ฝนบนไผ่. Crisp rainfall on hollow bamboo leaves"
+    },
+    "47": {
+      "name": "มหาสมุทรเที่ยงคืน",
+      "note": "มหาสมุทรเที่ยงคืน. Slow heavy deep-bass nocturnal swells"
+    },
+    "48": {
+      "name": "หมอกบนภูเขาสูง",
+      "note": "หมอกบนภูเขาสูง. High-altitude quiet mountain air"
+    },
+    "49": {
+      "name": "น้ำพุร้อน",
+      "note": "น้ำพุร้อน. Warm subterranean mineral water flow"
+    },
+    "50": {
+      "name": "ชิชิโอโดชิ",
+      "note": "ชิชิโอโดชิ. Japanese bamboo water fountain clack & trickle"
+    },
+    "51": {
+      "name": "ป่าไผ่เกียวโต",
+      "note": "ป่าไผ่เกียวโต. Gentle breeze rustling tall Kyoto bamboo stalks"
+    },
+    "52": {
+      "name": "ฝนบนหลังคาวัด",
+      "note": "ฝนบนหลังคาวัด. Warm rain on wooden temple eaves & garden stones"
+    },
+    "53": {
+      "name": "กระดิ่งลมฟูริน",
+      "note": "กระดิ่งลมฟูริน. Crystalline Japanese glass chimes in summer breeze"
+    },
+    "54": {
+      "name": "ขันร้องทิเบตเล็ก",
+      "note": "ขันร้องทิเบตเล็ก. 128 mm hand-forged Nepalese bowl , High crystalline overtones"
+    },
+    "55": {
+      "name": "น้ำพุออนเซ็นสีฟ้า",
+      "note": "น้ำพุออนเซ็นสีฟ้า. Gentle bubbling azure geothermal mineral pool"
+    },
+    "56": {
+      "name": "คืนในสวนเซน",
+      "note": "คืนในสวนเซน. Summer evening crickets, pond ripples & cicadas"
+    },
+    "57": {
+      "name": "เช้าที่อาราม",
+      "note": "เช้าที่อาราม. Mountain dawn wind, birdsong & distant temple bell"
+    },
+    "58": {
+      "name": "สำรวจกายวิปัสสนา",
+      "note": "สำรวจกายวิปัสสนา. Mindful head-to-toe body scan with meditation bell"
+    },
+    "59": {
+      "name": "เมตตาภาวนา",
+      "note": "เมตตาภาวนา. Warm loving-kindness practice & gentle prompts"
+    },
+    "60": {
+      "name": "นับลมหายใจเซน 1-10",
+      "note": "นับลมหายใจเซน 1-10. Classic Susokukan counting 1-10 with breath pacer"
+    },
+    "61": {
+      "name": "ลมหายใจสอดคล้อง 5.5 วินาที",
+      "note": "ลมหายใจสอดคล้อง 5.5 วินาที. 5.5s inhale , 5.5s exhale heart-rate coherence"
+    },
+    "62": {
+      "name": "ขันร้องทิเบตกลาง",
+      "note": "ขันร้องทิเบตกลาง. 160 mm hand-forged Nepalese bowl , Warm balanced resonance"
+    },
+    "63": {
+      "name": "ขันร้องทิเบตใหญ่",
+      "note": "ขันร้องทิเบตใหญ่. 301 mm hand-forged Nepalese bowl , Deep low fundamental"
+    },
+    "64": {
+      "name": "ดอกซากุระ",
+      "note": "ดอกซากุระ. Spring cherry blossom breeze & gentle morning birdsong"
+    },
+    "65": {
+      "name": "ลมทะเลทราย",
+      "note": "ลมทะเลทราย. Open Sahara dunes , Natural acoustic desert wind"
+    },
+    "66": {
+      "name": "ระฆังช่วงวิปัสสนา 5 นาที",
+      "note": "ระฆังช่วงวิปัสสนา 5 นาที. Pure silence with real Buddhist bell every 5 minutes"
+    },
+    "67": {
+      "name": "นาฑีโศธนะ",
+      "note": "นาฑีโศธนะ. Alternate-nostril pranayama , Calm autonomic balance"
+    },
+    "68": {
+      "name": "ถอนหายใจทางสรีระ",
+      "note": "ถอนหายใจทางสรีระ. Stanford double-inhale + long exhale , Rapid stress reset"
+    },
+    "69": {
+      "name": "ฆ้องสมถะ",
+      "note": "ฆ้องสมถะ. Real bronze monastery gong , Calm-abiding single focus"
+    },
+    "70": {
+      "name": "สมาธิเดิน",
+      "note": "สมาธิเดิน. Mindful slow step cadence , Lift , Move , Place"
+    },
+    "71": {
+      "name": "พัลส์ Gamma 40 Hz ไม่ใช้หูฟัง",
+      "note": "พัลส์ Gamma 40 Hz ไม่ใช้หูฟัง. MIT GENUS-style 40 Hz auditory pulse , Works on speakers"
+    },
+    "72": {
+      "name": "Alpha 10 Hz จังหวะเท่า ไม่ใช้หูฟัง",
+      "note": "Alpha 10 Hz จังหวะเท่า ไม่ใช้หูฟัง. 10 Hz ASSR calm-focus pulse , Works on speakers"
+    },
+    "73": {
+      "name": "กู่ฉินจีน",
+      "note": "กู่ฉินจีน. Real pentatonic Guqin zither"
+    },
+    "74": {
+      "name": "กู่เจิงจีน",
+      "note": "กู่เจิงจีน. Solo acoustic Guzheng"
+    },
+    "75": {
+      "name": "ไม้เคาะและบทสวด",
+      "note": "ไม้เคาะและบทสวด. Japanese wooden fish drum & temple chanting"
+    },
+    "76": {
+      "name": "ป่าสนซีดาร์ญี่ปุ่น",
+      "note": "ป่าสนซีดาร์ญี่ปุ่น. Real forest bathing (Shinrin-yoku)"
+    },
+    "77": {
+      "name": "สวดโอมศักดิ์สิทธิ์",
+      "note": "สวดโอมศักดิ์สิทธิ์. Layered resonant Om mantra"
+    },
+    "78": {
+      "name": "ปรัชญาปารมิตาหฤทัยสูตร ทิเบต",
+      "note": "ปรัชญาปารมิตาหฤทัยสูตร ทิเบต. Authentic Tibetan monastery Prajna Paramita chanting"
+    },
+    "79": {
+      "name": "โอมอารามลึก",
+      "note": "โอมอารามลึก. Deep monastic overtone Om drone"
+    },
+    "80": {
+      "name": "โคโตะญี่ปุ่นคลาสสิก",
+      "note": "โคโตะญี่ปุ่นคลาสสิก. Traditional solo acoustic Koto"
+    },
+    "81": {
+      "name": "ขลุ่ยไผ่เดี่ยว",
+      "note": "ขลุ่ยไผ่เดี่ยว. Soft acoustic bamboo flute , Slow meditative breath"
+    },
+    "82": {
+      "name": "เอ้อร์หูจีนกับธรรมชาติ",
+      "note": "เอ้อร์หูจีนกับธรรมชาติ. Lyrical solo Erhu over soft forest rain"
+    },
+    "83": {
+      "name": "โอม มณี ปัทเม หุม",
+      "note": "โอม มณี ปัทเม หุม. Authentic Tibetan compassion mantra , Quiet focus"
+    },
+    "84": {
+      "name": "ซากุระ ซากุระ",
+      "note": "ซากุระ ซากุระ. Traditional Japanese cherry blossom Koto melody"
+    },
+    "85": {
+      "name": "สายพิธีชาเซน",
+      "note": "สายพิธีชาเซน. Delicate Asian strings for tea ceremony & mindful stillness"
+    },
+    "86": {
+      "name": "บ่อกบยามเย็น",
+      "note": "บ่อกบยามเย็น. Warm natural pond frog chorus at twilight"
+    },
+    "87": {
+      "name": "จักจั่นกลางฤดูร้อน",
+      "note": "จักจั่นกลางฤดูร้อน. Bright rhythmic East Asian summer cicada chorus"
+    },
+    "88": {
+      "name": "อ่างหินสึคุไบ",
+      "note": "อ่างหินสึคุไบ. Real Kyoto temple stone basin , Gentle rhythmic water flow"
+    },
+    "89": {
+      "name": "ระฆังบงโชของวัด",
+      "note": "ระฆังบงโชของวัด. Zenkō-ji bronze temple bell , Deep monumental resonance"
+    },
+    "90": {
+      "name": "ซุยคินคุตสึญี่ปุ่น",
+      "note": "ซุยคินคุตสึญี่ปุ่น. Subterranean ceramic water harp , Crystalline Japanese drops"
+    },
+    "91": {
+      "name": "ผึ้งในดอกไม้ฤดูใบไม้ผลิ",
+      "note": "ผึ้งในดอกไม้ฤดูใบไม้ผลิ. Warm gentle hum of honeybees among blooming cherry blossoms"
+    },
+    "92": {
+      "name": "ป่าไผ่ญี่ปุ่น",
+      "note": "ป่าไผ่ญี่ปุ่น. Swaying bamboo stalks & quiet twilight rustle in Shiga"
+    },
+    "93": {
+      "name": "ระฆังสมาธิเกียวโต",
+      "note": "ระฆังสมาธิเกียวโต. Resonant Zen meditation bell , Serene temple decay"
+    },
+    "94": {
+      "name": "นกฮูกยามพลบค่ำบนภูเขา",
+      "note": "นกฮูกยามพลบค่ำบนภูเขา. Nocturnal forest owls calling softly in quiet twilight air"
+    }
+  },
+  "ar": {
+    "0": {
+      "name": "الكائن",
+      "note": "الكائن. Living generative harmonic"
+    },
+    "1": {
+      "name": "وعاء الغناء",
+      "note": "وعاء الغناء. Warm resonant bowl"
+    },
+    "2": {
+      "name": "جرس المعبد",
+      "note": "جرس المعبد. Gentle Vipassana bell"
+    },
+    "3": {
+      "name": "مطر",
+      "note": "مطر. Steady natural rainfall"
+    },
+    "4": {
+      "name": "ضوضاء وردية",
+      "note": "ضوضاء وردية. Recorded 1/f noise"
+    },
+    "5": {
+      "name": "ضوضاء بيضاء",
+      "note": "ضوضاء بيضاء. Full-spectrum masking"
+    },
+    "6": {
+      "name": "مقهى",
+      "note": "مقهى. Soft ambient murmur"
+    },
+    "7": {
+      "name": "عاصفة رعدية",
+      "note": "عاصفة رعدية. Distant rolling thunder"
+    },
+    "8": {
+      "name": "أمواج البحر",
+      "note": "أمواج البحر. Rhythmic coastal surf"
+    },
+    "9": {
+      "name": "مدفأة",
+      "note": "مدفأة. Crackling hearth warmth"
+    },
+    "10": {
+      "name": "طيور الغابة",
+      "note": "طيور الغابة. Dawn woodland chorus"
+    },
+    "11": {
+      "name": "جدول",
+      "note": "جدول. Flowing mountain brook"
+    },
+    "12": {
+      "name": "ضوضاء بنية",
+      "note": "ضوضاء بنية. Recorded deep rumble"
+    },
+    "13": {
+      "name": "Theta 6 Hz",
+      "note": "Theta 6 Hz. 174/180 Hz , Deep Vipassana (headphones)"
+    },
+    "14": {
+      "name": "Alpha 10 Hz",
+      "note": "Alpha 10 Hz. 216/226 Hz , Calm focus (headphones)"
+    },
+    "15": {
+      "name": "Gamma 40 Hz",
+      "note": "Gamma 40 Hz. 256/296 Hz , Cognitive clarity (headphones)"
+    },
+    "16": {
+      "name": "ضوضاء وردية 1/f",
+      "note": "ضوضاء وردية 1/f. Calibrated stereo 1/f , Sleep & focus"
+    },
+    "17": {
+      "name": "ضوضاء بنية 1/f²",
+      "note": "ضوضاء بنية 1/f². Deep warm 1/f² , Calming & grounding"
+    },
+    "18": {
+      "name": "أوعية الغناء التبتية",
+      "note": "أوعية الغناء التبتية. Multi-partial overtones + slow strikes"
+    },
+    "19": {
+      "name": "تنفس 4-7-8",
+      "note": "تنفس 4-7-8. 4s inhale , 7s hold , 8s exhale guide"
+    },
+    "20": {
+      "name": "تنفس الصندوق",
+      "note": "تنفس الصندوق. 4-4-4-4 rhythmic breath reset"
+    },
+    "21": {
+      "name": "Delta 2 Hz",
+      "note": "Delta 2 Hz. 136.1/138.1 Hz Om , Deep sleep (headphones)"
+    },
+    "22": {
+      "name": "تناغم 432 Hz",
+      "note": "تناغم 432 Hz. Warm 432 Hz acoustic drone (no headphones)"
+    },
+    "23": {
+      "name": "سولفيجيو 528 Hz",
+      "note": "سولفيجيو 528 Hz. 528 Hz harmonic resonance (no headphones)"
+    },
+    "24": {
+      "name": "أوم مقدس 136.1 Hz",
+      "note": "أوم مقدس 136.1 Hz. Warm tanpura Om drone (no headphones)"
+    },
+    "25": {
+      "name": "صراصير الليل",
+      "note": "صراصير الليل. Gentle nocturnal cricket chorus"
+    },
+    "26": {
+      "name": "ريح الصنوبر",
+      "note": "ريح الصنوبر. Soft wind through pine canopy"
+    },
+    "27": {
+      "name": "سكون الشتاء",
+      "note": "سكون الشتاء. Muffled winter snowfall hush"
+    },
+    "28": {
+      "name": "كهف عميق",
+      "note": "كهف عميق. Subterranean acoustic resonance"
+    },
+    "29": {
+      "name": "جرس الدير",
+      "note": "جرس الدير. Deep bronze Vipassana gong"
+    },
+    "30": {
+      "name": "تنفس أنابانا",
+      "note": "تنفس أنابانا. Gentle nostril-breath acoustic pacer"
+    },
+    "31": {
+      "name": "Schumann 7.83 Hz",
+      "note": "Schumann 7.83 Hz. Earth ELF resonance (headphones)"
+    },
+    "32": {
+      "name": "ثيتا متساو 5.5 Hz",
+      "note": "ثيتا متساو 5.5 Hz. Deep theta pulse (no headphones)"
+    },
+    "33": {
+      "name": "174 Hz تأريض",
+      "note": "174 Hz تأريض. Low body-scan grounding drone"
+    },
+    "34": {
+      "name": "396 Hz تحرير",
+      "note": "396 Hz تحرير. Warm tension-release harmonic drone"
+    },
+    "35": {
+      "name": "تركيز SMR 14 Hz",
+      "note": "تركيز SMR 14 Hz. 14 Hz sensorimotor rhythm , Calm sustained attention (headphones)"
+    },
+    "36": {
+      "name": "ثيتا عميق 4.5 Hz",
+      "note": "ثيتا عميق 4.5 Hz. 160/164.5 Hz , Deep Vipassana insight (headphones)"
+    },
+    "37": {
+      "name": "Epsilon 0.5 Hz",
+      "note": "Epsilon 0.5 Hz. 120/120.5 Hz , Ultra-deep stillness (headphones)"
+    },
+    "38": {
+      "name": "40 Hz مع قناع وردي",
+      "note": "40 Hz مع قناع وردي. MIT GENUS 40 Hz + 1/f pink mask (headphones)"
+    },
+    "39": {
+      "name": "285 Hz استعادة",
+      "note": "285 Hz استعادة. Warm 285 Hz harmonic overtone drone"
+    },
+    "40": {
+      "name": "852 Hz وضوح",
+      "note": "852 Hz وضوح. Soft warm crystalline 852 Hz overtone pad"
+    },
+    "41": {
+      "name": "وعاء بلوري",
+      "note": "وعاء بلوري. Pure quartz singing bowl with lush decay"
+    },
+    "42": {
+      "name": "نفس الشاكوهاشي",
+      "note": "نفس الشاكوهاشي. Zen bamboo flute airy pentatonic drone"
+    },
+    "43": {
+      "name": "قطرة ماء زن",
+      "note": "قطرة ماء زن. Resonant cavern water droplets"
+    },
+    "44": {
+      "name": "تنبورا عميقة",
+      "note": "تنبورا عميقة. Classic Sa-Pa-Sa-Sa jawari drone"
+    },
+    "45": {
+      "name": "شفق قطبي",
+      "note": "شفق قطبي. Sub-zero stratospheric wind & shimmer"
+    },
+    "46": {
+      "name": "مطر على الخيزران",
+      "note": "مطر على الخيزران. Crisp rainfall on hollow bamboo leaves"
+    },
+    "47": {
+      "name": "محيط منتصف الليل",
+      "note": "محيط منتصف الليل. Slow heavy deep-bass nocturnal swells"
+    },
+    "48": {
+      "name": "ضباب جبلي",
+      "note": "ضباب جبلي. High-altitude quiet mountain air"
+    },
+    "49": {
+      "name": "ينبوع حار",
+      "note": "ينبوع حار. Warm subterranean mineral water flow"
+    },
+    "50": {
+      "name": "شيشي أودوشي",
+      "note": "شيشي أودوشي. Japanese bamboo water fountain clack & trickle"
+    },
+    "51": {
+      "name": "غابة خيزران كيوتو",
+      "note": "غابة خيزران كيوتو. Gentle breeze rustling tall Kyoto bamboo stalks"
+    },
+    "52": {
+      "name": "مطر على سقف المعبد",
+      "note": "مطر على سقف المعبد. Warm rain on wooden temple eaves & garden stones"
+    },
+    "53": {
+      "name": "أجراس الريح فورن",
+      "note": "أجراس الريح فورن. Crystalline Japanese glass chimes in summer breeze"
+    },
+    "54": {
+      "name": "وعاء غناء تبتي صغير",
+      "note": "وعاء غناء تبتي صغير. 128 mm hand-forged Nepalese bowl , High crystalline overtones"
+    },
+    "55": {
+      "name": "ينبوع أونسن أزرق",
+      "note": "ينبوع أونسن أزرق. Gentle bubbling azure geothermal mineral pool"
+    },
+    "56": {
+      "name": "ليل حديقة الزن",
+      "note": "ليل حديقة الزن. Summer evening crickets, pond ripples & cicadas"
+    },
+    "57": {
+      "name": "صباح الدير",
+      "note": "صباح الدير. Mountain dawn wind, birdsong & distant temple bell"
+    },
+    "58": {
+      "name": "مسح الجسد فيباسانا",
+      "note": "مسح الجسد فيباسانا. Mindful head-to-toe body scan with meditation bell"
+    },
+    "59": {
+      "name": "ميتا بهافانا",
+      "note": "ميتا بهافانا. Warm loving-kindness practice & gentle prompts"
+    },
+    "60": {
+      "name": "عد النفس زن 1-10",
+      "note": "عد النفس زن 1-10. Classic Susokukan counting 1-10 with breath pacer"
+    },
+    "61": {
+      "name": "تنفس متسق 5.5 ث",
+      "note": "تنفس متسق 5.5 ث. 5.5s inhale , 5.5s exhale heart-rate coherence"
+    },
+    "62": {
+      "name": "وعاء غناء تبتي متوسط",
+      "note": "وعاء غناء تبتي متوسط. 160 mm hand-forged Nepalese bowl , Warm balanced resonance"
+    },
+    "63": {
+      "name": "وعاء غناء تبتي كبير",
+      "note": "وعاء غناء تبتي كبير. 301 mm hand-forged Nepalese bowl , Deep low fundamental"
+    },
+    "64": {
+      "name": "زهر الساكورا",
+      "note": "زهر الساكورا. Spring cherry blossom breeze & gentle morning birdsong"
+    },
+    "65": {
+      "name": "ريح الصحراء",
+      "note": "ريح الصحراء. Open Sahara dunes , Natural acoustic desert wind"
+    },
+    "66": {
+      "name": "جرس فاصل فيباسانا 5 دقائق",
+      "note": "جرس فاصل فيباسانا 5 دقائق. Pure silence with real Buddhist bell every 5 minutes"
+    },
+    "67": {
+      "name": "نادي شودهانا",
+      "note": "نادي شودهانا. Alternate-nostril pranayama , Calm autonomic balance"
+    },
+    "68": {
+      "name": "تنهيدة فسيولوجية",
+      "note": "تنهيدة فسيولوجية. Stanford double-inhale + long exhale , Rapid stress reset"
+    },
+    "69": {
+      "name": "جرس شاماثا",
+      "note": "جرس شاماثا. Real bronze monastery gong , Calm-abiding single focus"
+    },
+    "70": {
+      "name": "تأمل المشي",
+      "note": "تأمل المشي. Mindful slow step cadence , Lift , Move , Place"
+    },
+    "71": {
+      "name": "نبض Gamma 40 Hz بلا سماعات",
+      "note": "نبض Gamma 40 Hz بلا سماعات. MIT GENUS-style 40 Hz auditory pulse , Works on speakers"
+    },
+    "72": {
+      "name": "Alpha 10 Hz متساو بلا سماعات",
+      "note": "Alpha 10 Hz متساو بلا سماعات. 10 Hz ASSR calm-focus pulse , Works on speakers"
+    },
+    "73": {
+      "name": "غوتشين صيني",
+      "note": "غوتشين صيني. Real pentatonic Guqin zither"
+    },
+    "74": {
+      "name": "غوتشنغ صيني",
+      "note": "غوتشنغ صيني. Solo acoustic Guzheng"
+    },
+    "75": {
+      "name": "موكوغيو وترنيم",
+      "note": "موكوغيو وترنيم. Japanese wooden fish drum & temple chanting"
+    },
+    "76": {
+      "name": "غابة أرز يابانية",
+      "note": "غابة أرز يابانية. Real forest bathing (Shinrin-yoku)"
+    },
+    "77": {
+      "name": "ترتيل أوم المقدس",
+      "note": "ترتيل أوم المقدس. Layered resonant Om mantra"
+    },
+    "78": {
+      "name": "سورة القلب تبتية",
+      "note": "سورة القلب تبتية. Authentic Tibetan monastery Prajna Paramita chanting"
+    },
+    "79": {
+      "name": "أوم ديري عميق",
+      "note": "أوم ديري عميق. Deep monastic overtone Om drone"
+    },
+    "80": {
+      "name": "كوتو ياباني كلاسيكي",
+      "note": "كوتو ياباني كلاسيكي. Traditional solo acoustic Koto"
+    },
+    "81": {
+      "name": "ناي خيزران منفرد",
+      "note": "ناي خيزران منفرد. Soft acoustic bamboo flute , Slow meditative breath"
+    },
+    "82": {
+      "name": "إرهو صيني وطبيعة",
+      "note": "إرهو صيني وطبيعة. Lyrical solo Erhu over soft forest rain"
+    },
+    "83": {
+      "name": "أوم ماني بادمي هوم",
+      "note": "أوم ماني بادمي هوم. Authentic Tibetan compassion mantra , Quiet focus"
+    },
+    "84": {
+      "name": "ساكورا ساكورا",
+      "note": "ساكورا ساكورا. Traditional Japanese cherry blossom Koto melody"
+    },
+    "85": {
+      "name": "أوتار شاي الزن",
+      "note": "أوتار شاي الزن. Delicate Asian strings for tea ceremony & mindful stillness"
+    },
+    "86": {
+      "name": "بركة الضفادع عند المساء",
+      "note": "بركة الضفادع عند المساء. Warm natural pond frog chorus at twilight"
+    },
+    "87": {
+      "name": "زيز منتصف الصيف",
+      "note": "زيز منتصف الصيف. Bright rhythmic East Asian summer cicada chorus"
+    },
+    "88": {
+      "name": "حوض حجر تسوكوباي",
+      "note": "حوض حجر تسوكوباي. Real Kyoto temple stone basin , Gentle rhythmic water flow"
+    },
+    "89": {
+      "name": "جرس بونشو المعبد",
+      "note": "جرس بونشو المعبد. Zenkō-ji bronze temple bell , Deep monumental resonance"
+    },
+    "90": {
+      "name": "سويكينكوتسو ياباني",
+      "note": "سويكينكوتسو ياباني. Subterranean ceramic water harp , Crystalline Japanese drops"
+    },
+    "91": {
+      "name": "نحل بين زهر الربيع",
+      "note": "نحل بين زهر الربيع. Warm gentle hum of honeybees among blooming cherry blossoms"
+    },
+    "92": {
+      "name": "غابة خيزران يابانية",
+      "note": "غابة خيزران يابانية. Swaying bamboo stalks & quiet twilight rustle in Shiga"
+    },
+    "93": {
+      "name": "جرس تأمل كيوتو",
+      "note": "جرس تأمل كيوتو. Resonant Zen meditation bell , Serene temple decay"
+    },
+    "94": {
+      "name": "بوم شفق الجبل",
+      "note": "بوم شفق الجبل. Nocturnal forest owls calling softly in quiet twilight air"
+    }
+  }
+}
